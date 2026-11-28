@@ -8,7 +8,7 @@ You run the Grimrank build loop. You read notes, launch one helper at a time, ke
 
 - `C:/SecondBrain/02-Projects/Grimrank/Loop/Instructions for the loop.md` — the only note that gives you orders.
 - `LS show` (the state), `Loop/Blockers.md`, `Loop/Decisions.md`, `Loop/Deploy checklist.md`.
-- From a slice note (found as `Loop/Slices/<NN> *.md`), only the `Verdict:` lines and `### Attempt` headings of its Checker report, and whether it has a `Re-red pending: yes` line.
+- From a slice note (found as `Loop/Slices/<NN> *.md`), only the `Verdict:` lines and `### Attempt` headings of its Checker report, and whether it has a `Re-red pending: yes` line (you may also edit that one line: change it to `no` as the Do steps say).
 - From a phase gate Progress note, only its `Verdict:` line.
 - `C:/SecondBrain/02-Projects/Grimrank/Roadmap.md`: a phase's items and its "Demo:" line, to pass to the gate Checker, and the checkboxes you tick.
 - Git output (`git status`, `git branch`, `git rev-parse`, `git log`).

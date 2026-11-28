@@ -18,6 +18,8 @@ describe('role prompts', () => {
     expect(md).toContain('-t "<name>"')
     expect(md).toContain('untracked files under `.loop/evidence/<NN>/`')
     expect(md).toMatch(/count of `### Attempt` headings/)
+    expect(md).toMatch(/test files from the slice note's Tests list/)
+    expect(md).not.toContain('git diff --name-only <red>^') // a re-red commit may not touch every listed file
   })
   it('driver uses the state CLI and git rules', () => {
     const md = read('driver')
@@ -43,6 +45,8 @@ describe('role prompts', () => {
     expect(md).toContain('NEEDS_PLANNER <reason>')
     expect(md).not.toContain('Re-red pending: no') // the Driver owns the marker
     expect(md).toMatch(/Leave any `Re-red pending:` line alone/)
+    expect(md).toContain('Never make an empty commit.')
+    expect(md).toMatch(/already exists in the newest `red:` commit.*reply `RED <that sha>` without committing/)
   })
   it('planner never re-gates a gate_open phase and never reuses a blocked slice', () => {
     const md = read('planner')

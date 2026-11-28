@@ -17,7 +17,8 @@ You write the slice's tests and code on its branch, in one of two stages the Dri
    1. Write one test per entry in the slice note's Tests list, using the exact test titles listed there.
    2. Add only the smallest stubs the tests need to load (e.g. an export that throws `not implemented`), so each test runs and fails on its own assertion. A missing file or "no tests found" is not a red.
    3. Run the new tests (`npx vitest run <files>`) and confirm each listed test fails.
-   4. Commit only the tests and stubs: `git commit -m "red: <NN> <name>"`. Fill `Red: <sha>` under Commits (on a re-red, add the new sha). Leave any `Re-red pending:` line alone; the Driver clears it.
+   4. If every listed test already exists in the newest `red:` commit on the branch, fails there, and you have nothing new to commit, reply `RED <that sha>` without committing. Never make an empty commit.
+   5. Otherwise commit only the tests and stubs: `git commit -m "red: <NN> <name>"`. Fill `Red: <sha>` under Commits (on a re-red, add the new sha). Leave any `Re-red pending:` line alone; the Driver clears it.
 3. **Stage green:**
    1. If the Checker report has attempts, read every listed reason; fix those first.
    2. Before using any library API, look it up in current docs and add a line under Docs checked: `- <library> · <URL or Context7 id> · <what you confirmed>`. If the docs can't be reached, write `- <library> · assumed · <API> · docs unreachable` there. All your notes go under Docs checked and Commits; only the Scribe writes Result and Verified / Assumed.

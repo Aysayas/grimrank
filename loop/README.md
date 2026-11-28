@@ -31,6 +31,8 @@ Write them in `Instructions for the loop.md`. That is the only place the loop ta
 
 To retry a phase after fixing a blocker (its gate is left open when a slice is blocked or the gate fails), write `re-gate phase <n>` there. The loop sets that phase back to in progress, plans what is left in it as new slices (a blocked slice's branch and note are kept as they are, and the new slice links to it), and runs its gate again.
 
+If the loop keeps stopping because the Planner picks a slice number that was blocked before, write an order such as `plan <item> as a new slice` there, or change the call in `Decisions`.
+
 ## Where things live
 
 - Vault `C:\SecondBrain\02-Projects\Grimrank\Loop\`: `Loop State` (where it is), `Slices/` (one note per slice), `Progress/` (daily notes), `Decisions` (loop calls you can overrule), `Blockers` (what needs you), `Deploy checklist` (cloud steps for you).

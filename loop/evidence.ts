@@ -13,7 +13,8 @@ const WIN = process.platform === 'win32'
 export function redact(text: string): string {
   return text
     .replace(/Bearer\s+\S+/gi, 'Bearer [redacted]')
-    .replace(/((?:key|token|secret|password|passwd|api_key)\s*[=:]\s*)\S+/gi, '$1[redacted]')
+    .replace(/--(?:password|token|secret|api-key)\s+\S+/gi, (m) => m.replace(/\s+\S+$/, ' [redacted]'))
+    .replace(/([\w-]*(?:key|token|secret|password|passwd)[\w-]*["']?\s*[=:]\s*["']?)[^\s"',}]+/gi, '$1[redacted]')
     .replace(/eyJ[\w-]+\.[\w-]+\.[\w-]+/g, '[redacted]')
 }
 
@@ -28,13 +29,15 @@ function headSha(cwd: string): string | null {
 export async function runCheck(o: { label: string; cmd: string; args: string[]; cwd: string; timeoutMs: number; outDir: string }): Promise<Evidence> {
   const startedAt = new Date().toISOString()
   const t0 = Date.now()
-  // Node refuses to spawn .cmd files without a shell (EINVAL), so npm/npx on Windows run via
-  // shell:true with every arg double-quoted. Everything else spawns with no shell.
-  // shortcut: quoting only escapes `"`; fine for loop-authored args, not for untrusted input.
-  const cmdShim = WIN && (o.cmd === 'npm' || o.cmd === 'npx')
-  const cmd = cmdShim ? `${o.cmd}.cmd` : o.cmd
-  const args = cmdShim ? o.args.map((a) => `"${a.replace(/"/g, '\\"')}"`) : o.args
-  const child = spawn(cmd, args, { cwd: o.cwd, shell: cmdShim, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] })
+  // npm/npx: run their own CLI script under this node, so no shell and no .cmd (EINVAL) is involved.
+  // Fallback (npm not found beside node): shell:true, refusing args cmd.exe could interpret.
+  const cli = (o.cmd === 'npm' || o.cmd === 'npx') ? path.join(path.dirname(process.execPath), 'node_modules', 'npm', 'bin', `${o.cmd}-cli.js`) : null
+  const viaNode = !!cli && fs.existsSync(cli)
+  const useShell = WIN && !!cli && !viaNode
+  if (useShell && o.args.some((a) => /["%^&|<>\r\n]/.test(a))) throw new Error(`unsafe arg for ${o.cmd}.cmd shell fallback`)
+  const cmd = viaNode ? process.execPath : useShell ? `${o.cmd}.cmd` : o.cmd
+  const args = viaNode ? [cli!, ...o.args] : o.args
+  const child = spawn(cmd, args, { cwd: o.cwd, shell: useShell, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] })
 
   let out = ''
   child.stdout.on('data', (d) => { out += d })
@@ -80,7 +83,9 @@ async function main(argv: string[]) {
     console.error('usage: node loop/evidence.ts --label <label> --out <dir> [--timeout <ms>] -- <cmd> <args...>')
     process.exit(2)
   }
-  const ev = await runCheck({ label, cmd, args, cwd: process.cwd(), timeoutMs: Number(get('--timeout') ?? 600000), outDir: out })
+  const timeoutMs = Number(get('--timeout') ?? 600000)
+  if (!Number.isFinite(timeoutMs) || timeoutMs <= 0) { console.error('--timeout must be a positive number of ms'); process.exit(2) }
+  const ev = await runCheck({ label, cmd, args, cwd: process.cwd(), timeoutMs, outDir: out })
   console.log(path.join(out, `${ev.startedAt.replace(/[:.]/g, '-')}-${label}.json`))
   process.exit(ev.timedOut ? 1 : (ev.exitCode ?? 1))
 }

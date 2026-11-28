@@ -39,6 +39,22 @@ describe('runCheck', () => {
   })
 })
 
+describe('npm/npx without a shell', () => {
+  it('passes args with spaces and & through unchanged', { timeout: 60000 }, async () => {
+    // tsc echoes unresolvable file args back in its error, which proves each arg arrived intact
+    const ev = await runCheck({ label: 'a', cmd: 'npx', args: ['--no-install', 'tsc', '--ignoreConfig', 'a b.ts', 'x&y.ts', 'q"&echo INJECTED&".ts'], cwd: process.cwd(), timeoutMs: 60000, outDir: tmp() })
+    expect(ev.outputTail).toContain("'a b.ts'")
+    expect(ev.outputTail).toContain("'x&y.ts'")
+    expect(ev.outputTail).toContain('q"&echo INJECTED&".ts')
+    expect(ev.command.startsWith('npx --no-install tsc')).toBe(true)
+  })
+  it('npm --version runs via npm-cli.js with exit 0', { timeout: 60000 }, async () => {
+    const ev = await runCheck({ label: 'n', cmd: 'npm', args: ['--version'], cwd: process.cwd(), timeoutMs: 60000, outDir: tmp() })
+    expect(ev.exitCode).toBe(0)
+    expect(ev.outputTail).toMatch(/\d+\.\d+\.\d+/)
+  })
+})
+
 describe('tailLines', () => {
   it('keeps the last 60 of 500 lines', () => {
     const text = Array.from({ length: 500 }, (_, i) => `l${i}`).join('\n')
@@ -55,6 +71,11 @@ describe('redact', () => {
     expect(redact('Authorization: Bearer eyJhbGciOi.x.y')).toBe('Authorization: Bearer [redacted]')
     expect(redact('password=hunter2')).toBe('password=[redacted]')
     expect(redact('tok eyJhbGciOi.abc_d.ef-g end')).toBe('tok [redacted] end')
+    expect(redact('{"apiKey": "abc123"}')).not.toContain('abc123')
+    expect(redact('"password": "x"')).not.toMatch(/: "x"/)
+    expect(redact('run --password hunter2 now')).toBe('run --password [redacted] now')
+    expect(redact('GITHUB_TOKEN_X=abc')).toBe('GITHUB_TOKEN_X=[redacted]')
+    expect(redact('keyboard shortcuts')).toBe('keyboard shortcuts')
     expect(redact('plain text here')).toBe('plain text here')
   })
 })

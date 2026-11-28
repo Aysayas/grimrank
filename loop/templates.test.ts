@@ -28,4 +28,7 @@ describe('note templates', () => {
   it('Decisions pins Grimrank local Supabase ports', () => {
     expect(read('Decisions')).toMatch(/project_id `grimrank` and ports 55320–55329/)
   })
+  it('Decisions records the design call', () => {
+    expect(read('Decisions')).toContain("**Design (user, 2026-11-29):** the loop makes the initial design itself, in Ascend's System Blue look (near-black, cyan glow, square frames, condensed uppercase headings, plain fast logging list), and never stops to ask about design. The user redesigns in Phase 7.")
+  })
 })

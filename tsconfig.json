@@ -8,6 +8,7 @@
     "erasableSyntaxOnly": true,
     "verbatimModuleSyntax": true,
     "target": "esnext",
+    "jsx": "react-jsx",
     "types": ["node"],
     "skipLibCheck": true
   },

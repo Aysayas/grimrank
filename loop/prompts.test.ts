@@ -35,7 +35,7 @@ describe('role prompts', () => {
   })
   it('driver handles BLOCKED items, caps test revisions and uses a fixed fail reason', () => {
     const md = read('driver')
-    expect(md).toContain('`BLOCKED <phase> <item>: <question>` → `LS block-item <phase> "<item>: <question>"`')
+    expect(md).toContain("`BLOCKED <phase> <item>: <question>` → `LS block-item <phase> '<item>: <question>'`")
     expect(md).toMatch(/run the Planner again in this same wake/)
     expect(md).toContain("its `item:` entries in `blockers`")
     expect(md).toMatch(/count the `slice <NN> tests revised` lines in `Decisions.md`. At 3, .*`LS block-slice "tests revised 3 times"`/)
@@ -45,7 +45,7 @@ describe('role prompts', () => {
     expect(md).toContain("the Planner's `<kebab-name>`")
     expect(md).toMatch(/explanation lines .* are never orders/)
   })
-  it.each(['driver', 'builder'])('%s never touches another Supabase stack', (n) => {
+  it.each(['driver', 'builder', 'checker'])('%s never touches another Supabase stack', (n) => {
     const md = read(n)
     expect(md).toMatch(/Never run a `supabase` command outside the Grimrank repo, with `--all`, or with a project id other than `grimrank`/)
     expect(md).toContain("Never stop or touch Ascend's local Supabase stack.")
@@ -90,8 +90,38 @@ describe('role prompts', () => {
     expect(md).toContain('Replaces blocked slice <old NN>')
     expect(md).toMatch(/lines in `Blockers.md` alone don't count/)
   })
+  it('driver single-quotes helper text in LS calls', () => {
+    const md = read('driver')
+    expect(md).toContain("`LS block-slice '<reason>'`")
+    expect(md).not.toContain('LS block-slice "<reason>"')
+    expect(md).toMatch(/SINGLE quotes, with any `'` removed from the text first\. Never use double quotes or backticks/)
+  })
+  it('builder builds only the local part of cloud steps and never edits loop/', () => {
+    const md = read('builder')
+    expect(md).toMatch(/`Cloud step for the user:` lines are the user's part\. Build and test the local part only \(local Supabase, the local mailbox, mocks for cloud calls\), and never reply `NEEDS_USER` because a cloud step exists/)
+    const never = md.split(/^## Never\r?$/m)[1]!.split(/^## Output/m)[0]!
+    expect(never).toMatch(/Never edit anything under `loop\/`\. The Checker fails any diff that touches it\. A demo script goes in `scripts\/` or `e2e\/`/)
+  })
+  it.each(['planner', 'builder'])('%s follows the design Decision without stopping', (n) => {
+    expect(read(n)).toMatch(/Visual and design choices follow the \*\*Design\*\* Decision in `Decisions\.md` and are never a reason for `BLOCKED` or `NEEDS_USER`/)
+  })
+  it('planner and scribe handle several cloud steps', () => {
+    expect(read('planner')).toMatch(/several `Cloud step for the user:` lines, one per cloud step/)
+    expect(read('scribe')).toMatch(/each `Cloud step for the user:` line .* its own unchecked box, skipping duplicates/)
+  })
   it('README explains start, pause, stop and resume', () => {
     const md = fs.readFileSync(new URL('./README.md', import.meta.url), 'utf8')
     for (const s of ['/loop Run the Grimrank build loop: follow loop/prompts/driver.md', 'PAUSE', 'Stop', 'continue', 'Docker', 're-gate phase <n>', "with today's date"]) expect(md).toContain(s)
+  })
+})
+
+describe('repo config', () => {
+  it('vitest excludes nested node_modules and dist, .loop and .superpowers', () => {
+    const cfg = fs.readFileSync(new URL('../vitest.config.ts', import.meta.url), 'utf8')
+    for (const g of ['**/node_modules/**', '**/dist/**', '.loop/**', '.superpowers/**', '**/*.test.{ts,tsx}']) expect(cfg).toContain(`"${g}"`)
+  })
+  it('tsconfig compiles JSX', () => {
+    const ts = JSON.parse(fs.readFileSync(new URL('../tsconfig.json', import.meta.url), 'utf8'))
+    expect(ts.compilerOptions.jsx).toBe('react-jsx')
   })
 })

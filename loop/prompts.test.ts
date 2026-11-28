@@ -6,7 +6,7 @@ const read = (n: string) => fs.readFileSync(new URL(`./prompts/${n}.md`, import.
 describe('role prompts', () => {
   it.each(['driver', 'planner', 'builder', 'checker', 'scribe'])('%s has the four sections', (n) => {
     const md = read(n)
-    for (const h of ['Inputs', 'Do', 'Never', 'Output']) expect(md).toMatch(new RegExp(`^## ${h}$`, 'm'))
+    for (const h of ['Inputs', 'Do', 'Never', 'Output']) expect(md).toMatch(new RegExp(`^## ${h}\r?$`, 'm'))
   })
   it('checker proves red, runs evidence, ignores the Builder', () => {
     const md = read('checker')

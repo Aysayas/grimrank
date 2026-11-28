@@ -26,7 +26,8 @@ describe('role prompts', () => {
     expect(md).toContain('`stop: true`')
     for (const s of ['git clean -fd -e .loop/evidence/', 'git branch --show-current', 'advance red --commit', 'advance passed --commit', '--commit $(git rev-parse HEAD)', '| `checking` | Checker', 'LS set-phase <n+1>', 'NEEDS_PLANNER', 'git log --format=%H --grep="^red: " loop/main..<branch>']) expect(md).toContain(s)
     expect(md).not.toMatch(/LS set-commit <sha>`; `LS advance/) // never split a transition over two writes
-    for (const s of ['re-gate phase <n>', 'LS phase-status <n> in_progress', 'Re-red pending: yes', '**Guarded commits.**']) expect(md).toContain(s)
+    for (const s of ['re-gate phase <n>', 'LS phase-status <n> in_progress', 'Re-red pending: yes', '**Guarded commits.**', 'blocked slices\' branches and notes are never reused']) expect(md).toContain(s)
+    expect(md).toMatch(/Only after that `LS` call has succeeded, change `Re-red pending: yes` to `Re-red pending: no`/)
     expect(md).toMatch(/NEEDS_PLANNER <reason>.*git reset --hard <lastGoodCommit>.*git clean -fd -e \.loop\/evidence\//)
     expect(md).toMatch(/Phase gate: <n>[\s\S]*checker\.md|checker\.md[\s\S]*Phase gate: <n>/)
   })
@@ -38,12 +39,16 @@ describe('role prompts', () => {
   })
   it('builder cannot rewrite what the Checker reads', () => {
     const md = read('builder')
-    expect(md).toContain('Never edit Goal, Acceptance or Tests in the slice note; only the Planner writes them.')
+    expect(md).toContain('Never edit Goal, Acceptance or Tests in the slice note (including the `Re-red pending:` line); only the Planner writes them.')
     expect(md).toContain('NEEDS_PLANNER <reason>')
-    expect(md).toContain('Re-red pending: no')
+    expect(md).not.toContain('Re-red pending: no') // the Driver owns the marker
+    expect(md).toMatch(/Leave any `Re-red pending:` line alone/)
   })
-  it('planner never re-gates a gate_open phase', () => {
-    expect(read('planner')).toMatch(/`gate_open` phase .* never gets `PHASE_COMPLETE` again/)
+  it('planner never re-gates a gate_open phase and never reuses a blocked slice', () => {
+    const md = read('planner')
+    expect(md).toMatch(/`gate_open` phase .* never gets `PHASE_COMPLETE` again/)
+    expect(md).toContain('Replaces blocked slice <old NN>')
+    expect(md).toMatch(/lines in `Blockers.md` alone don't count/)
   })
   it('README explains start, pause, stop and resume', () => {
     const md = fs.readFileSync(new URL('./README.md', import.meta.url), 'utf8')

@@ -38,6 +38,7 @@ function run(cmd: string, a: string[], s: LoopState, note: string): [LoopState |
       if (s.slice) throw new StateError(`slice ${s.slice.id} is still active (step ${s.slice.step})`)
       const [id, name, branch, commit] = [need(a[0], 'id'), need(a[1], 'name'), need(a[2], 'branch'), need(a[3], 'lastGoodCommit')]
       if (!BRANCH.test(branch)) throw new StateError(`branch ${branch} must match loop/slice-NN-<kebab-name>`)
+      if (!branch.startsWith(`loop/slice-${id}-`)) throw new StateError(`branch ${branch} does not match slice id ${id}`)
       const key = String(s.phase)
       const p = s.phases[key] ?? { status: 'not_started' as PhaseStatus, blocked: [] }
       const phases = { ...s.phases, [key]: { ...p, status: p.status === 'not_started' ? 'in_progress' as PhaseStatus : p.status } }

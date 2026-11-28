@@ -78,6 +78,9 @@ describe('loop-state CLI', () => {
       expect(r.code, b).not.toBe(0)
       expect(r.err).toMatch(/must match/)
     }
+    const r = run('start-slice', '01', 'x', 'loop/slice-02-x', 'abc')
+    expect(r.code).not.toBe(0)
+    expect(r.err).toMatch(/does not match slice id 01/)
     expect(fs.readFileSync(note, 'utf8')).toBe(before)
   })
 

@@ -49,11 +49,36 @@ describe('loop-state CLI', () => {
     }
     const s = json('show')
     expect(s).toEqual(r!.state)
-    expect(s.slice).toMatchObject({ id: '02', strikes: 3, step: 'red', lastGoodCommit: 'ev2' }) // kept for the record
+    expect(s.slice).toBeNull() // the record is in blockers and phases[n].blocked
     expect(s.phases['1']).toEqual({ status: 'gate_open', blocked: ['02'] })
     expect(s.blockers).toEqual(['02: 3 strikes: reason 2'])
     expect(run('resume-action', 'abc').out.trim()).toBe('none')
     expect(json('start-slice', '03', 'y', 'loop/slice-03-y', 'def').slice.id).toBe('03')
+  })
+
+  it('a struck-out slice stays cleared after the phase changes', () => {
+    const { json, run } = setup()
+    json('start-slice', '02', 'x', 'loop/slice-02-x', 'abc')
+    json('advance', 'red')
+    for (let i = 0; i < 3; i++) { json('advance', 'green'); json('advance', 'checking'); json('fail', `r${i}`) }
+    expect(json('set-phase', '2').phase).toBe(2)
+    expect(run('resume-action', 'abc').out.trim()).toBe('none')
+    expect(json('start-slice', '05', 'y', 'loop/slice-05-y', 'def').slice).toMatchObject({ id: '05', step: 'planned' })
+    expect(json('show').phases['2'].status).toBe('in_progress')
+    json('advance', 'red', '--commit', 'r5') // sanity: the new slice is the live one
+    expect(json('show').phases['1']).toEqual({ status: 'gate_open', blocked: ['02'] })
+    expect(json('phase-status', '1', 'in_progress').phases['1']).toEqual({ status: 'in_progress', blocked: [] }) // re-gate
+  })
+
+  it('start-slice rejects a badly named branch', () => {
+    const { run, note } = setup()
+    const before = fs.readFileSync(note, 'utf8')
+    for (const b of ['main', 'loop/main', 'loop/slice-1-x', 'loop/slice-01-Bad_Name']) {
+      const r = run('start-slice', '01', 'x', b, 'abc')
+      expect(r.code, b).not.toBe(0)
+      expect(r.err).toMatch(/must match/)
+    }
+    expect(fs.readFileSync(note, 'utf8')).toBe(before)
   })
 
   it('advance --commit sets step and lastGoodCommit in one write', () => {

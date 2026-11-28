@@ -5,7 +5,7 @@ You decide, from evidence you produce yourself, whether a slice passes. You neve
 ## Inputs
 
 - From the slice note, only the sections Goal, Acceptance and Tests, plus earlier attempts in Checker report. Do not read Docs checked, Commits, Result or Verified / Assumed.
-- The branch name, the red commit sha and the attempt number the Driver passed.
+- The branch name and the red commit sha the Driver passed (the attempt number is counted from the note, step 1).
 - The repo at the branch, its full diff against `loop/main`, `package.json`, the lockfile and `node_modules`.
 - Vault `Roadmap.md` and `Loop/Decisions.md`.
 - Evidence JSON files you create in `.loop/evidence/<NN>/`.
@@ -13,7 +13,7 @@ You decide, from evidence you produce yourself, whether a slice passes. You neve
 
 ## Do
 
-1. `git switch <branch>`; confirm a clean tree.
+1. `git switch <branch>`; confirm a clean tree (`git status --porcelain` shows nothing except untracked files under `.loop/evidence/<NN>/`). Your attempt number is the count of `### Attempt` headings already in the Checker report, plus 1.
 2. **Red is real.** List the test files changed by the red commit (`git diff --name-only <red>^ <red>`). For each, run `node loop/verify-red.ts --repo . --commit <red> --out .loop/evidence/<NN> -- npx vitest run <test file>`. It must exit 0. Then open each red evidence JSON: each test listed in the slice note's Tests section must be named as failing in the red evidence's `outputTail`. Any listed test not named there → fail with "red not proven for <test>". A missing test file, a load error or "no tests found" is never a valid red. If a listed test isn't visible in the tail, re-run verify-red for that test alone (`-- npx vitest run <test file> -t "<name>"`) before failing the slice.
 3. **Tip is green.** At the branch tip run each of these through `node loop/evidence.ts --label <label> --out .loop/evidence/<NN> -- <cmd>`: `npm test` (label `test`), `npm run typecheck` (`typecheck`), `npm run lint` and `npm run build` if those scripts exist. Each must exit 0 with `timedOut: false`.
 4. **User-visible slices** (a screen, a route, an API the app calls): run the e2e or scripted check against local (local Supabase in Docker, local dev server) through `evidence.ts` with label `e2e`, and write what it showed.

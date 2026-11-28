@@ -15,9 +15,7 @@ function need<T>(v: T | undefined, what: string): T {
   return v
 }
 
-// a slice that hit 3 strikes stays in state for the record but no longer counts as active
-const blockedSlice = (s: LoopState) => !!s.slice && (s.phases[String(s.phase)]?.blocked ?? []).includes(s.slice.id)
-const active = (s: LoopState) => (s.slice && !blockedSlice(s) ? s.slice : null)
+const BRANCH = /^loop\/slice-\d{2}-[a-z0-9-]+$/
 
 // splits off an optional `--commit <sha>`
 function commitFlag(a: string[]): [string[], string | undefined] {
@@ -34,12 +32,12 @@ function run(cmd: string, a: string[], s: LoopState, note: string): [LoopState |
     case 'paused': return [null, isPaused(fs.readFileSync(path.join(path.dirname(note), 'Instructions for the loop.md'), 'utf8'))]
     case 'resume-action': {
       const tip = need(a[0], 'branchTip')
-      return [null, active(s) ? resumeAction(s, tip === 'none' ? null : tip) : 'none']
+      return [null, resumeAction(s, tip === 'none' ? null : tip)]
     }
     case 'start-slice': {
-      const cur = active(s)
-      if (cur) throw new StateError(`slice ${cur.id} is still active (step ${cur.step})`)
+      if (s.slice) throw new StateError(`slice ${s.slice.id} is still active (step ${s.slice.step})`)
       const [id, name, branch, commit] = [need(a[0], 'id'), need(a[1], 'name'), need(a[2], 'branch'), need(a[3], 'lastGoodCommit')]
+      if (!BRANCH.test(branch)) throw new StateError(`branch ${branch} must match loop/slice-NN-<kebab-name>`)
       const key = String(s.phase)
       const p = s.phases[key] ?? { status: 'not_started' as PhaseStatus, blocked: [] }
       const phases = { ...s.phases, [key]: { ...p, status: p.status === 'not_started' ? 'in_progress' as PhaseStatus : p.status } }
@@ -57,13 +55,13 @@ function run(cmd: string, a: string[], s: LoopState, note: string): [LoopState |
       const [rest, sha] = commitFlag(a)
       const reason = need(rest.join(' '), 'reason')
       const r = fail(s, reason)
-      const state = withCommit(r.blocked ? { ...r.state, blockers: [...r.state.blockers, `${s.slice!.id}: 3 strikes: ${reason}`] } : r.state, sha)
+      // struck out: the record lives in blockers and phases[n].blocked, so the slice is cleared like block-slice
+      const state = r.blocked ? { ...r.state, slice: null, blockers: [...r.state.blockers, `${s.slice!.id}: 3 strikes: ${reason}`] } : withCommit(r.state, sha)
       return [state, { state, blocked: r.blocked }]
     }
     case 'block-slice': { // NEEDS_USER: park the active slice; phase gate stays open, later work goes on
-      const cur = active(s)
-      if (!cur) throw new StateError('no active slice')
-      const reason = need(a.join(' '), 'reason'), key = String(s.phase), id = cur.id
+      if (!s.slice) throw new StateError('no active slice')
+      const reason = need(a.join(' '), 'reason'), key = String(s.phase), id = s.slice.id
       const p = s.phases[key] ?? { status: 'in_progress' as PhaseStatus, blocked: [] }
       const blocked = p.blocked.includes(id) ? p.blocked : [...p.blocked, id]
       return save({ ...s, slice: null, phases: { ...s.phases, [key]: { status: 'gate_open', blocked } }, blockers: [...s.blockers, `${id}: ${reason}`] })
@@ -73,8 +71,7 @@ function run(cmd: string, a: string[], s: LoopState, note: string): [LoopState |
       return save({ ...s, slice: null })
     }
     case 'set-phase': {
-      const cur = active(s)
-      if (cur) throw new StateError(`slice ${cur.id} is still active`)
+      if (s.slice) throw new StateError(`slice ${s.slice.id} is still active`)
       const n = need(a[0], 'n')
       if (!s.phases[n]) throw new StateError(`unknown phase ${n}`)
       return save({ ...s, phase: Number(n) })
@@ -83,7 +80,9 @@ function run(cmd: string, a: string[], s: LoopState, note: string): [LoopState |
       const [n, st] = [need(a[0], 'n'), need(a[1], 'status') as PhaseStatus]
       if (!s.phases[n]) throw new StateError(`unknown phase ${n}`)
       if (!STATUSES.includes(st)) throw new StateError(`unknown status ${st} (use ${STATUSES.join(', ')})`)
-      return save({ ...s, phases: { ...s.phases, [n]: { ...s.phases[n]!, status: st } } })
+      // back to in_progress = the user cleared the blockers (re-gate), so the blocked list is cleared too
+      const blocked = st === 'in_progress' ? [] : s.phases[n]!.blocked
+      return save({ ...s, phases: { ...s.phases, [n]: { status: st, blocked } } })
     }
     case 'next-action': return save({ ...s, nextAction: need(a.join(' '), 'text') })
     case 'wake': return save({ ...s, lastWake: new Date().toISOString() })

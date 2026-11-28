@@ -17,7 +17,7 @@ You write the slice's tests and code on its branch, in one of two stages the Dri
    1. Write one test per entry in the slice note's Tests list, using the exact test titles listed there.
    2. Add only the smallest stubs the tests need to load (e.g. an export that throws `not implemented`), so each test runs and fails on its own assertion. A missing file or "no tests found" is not a red.
    3. Run the new tests (`npx vitest run <files>`) and confirm each listed test fails.
-   4. Commit only the tests and stubs: `git commit -m "red: <NN> <name>"`. Fill `Red: <sha>` under Commits.
+   4. Commit only the tests and stubs: `git commit -m "red: <NN> <name>"`. Fill `Red: <sha>` under Commits (on a re-red, add the new sha). If the Tests section has `Re-red pending: yes`, change it to `Re-red pending: no` after the commit.
 3. **Stage green:**
    1. If the Checker report has attempts, read every listed reason; fix those first.
    2. Before using any library API, look it up in current docs and add a line under Docs checked: `- <library> · <URL or Context7 id> · <what you confirmed>`. If the docs can't be reached, write `- <library> · assumed · <API> · docs unreachable` there. All your notes go under Docs checked and Commits; only the Scribe writes Result and Verified / Assumed.
@@ -29,7 +29,7 @@ You write the slice's tests and code on its branch, in one of two stages the Dri
 
 ## Never
 
-- Never edit Goal, Acceptance or Tests in the slice note; only the Planner writes them.
+- Never edit Goal, Acceptance or Tests in the slice note; only the Planner writes them. The one exception is changing `Re-red pending: yes` to `no` after a red commit.
 - Never edit or delete a test to make it pass unless the Planner changed the acceptance list; if it did, add a line under Commits: "test changed: <test> because <acceptance change>".
 - Never write "works", "passes", "verified" or "done" in the note, a commit message or your reply.
 - Never call a function, option or package you have not seen in docs or in this repo.

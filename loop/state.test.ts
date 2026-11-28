@@ -35,6 +35,26 @@ describe('parseState', () => {
   })
 })
 
+describe('parseState shape and CRLF', () => {
+  const wrap = (o: unknown) => '## Machine state\n```json\n' + JSON.stringify(o) + '\n```'
+  it('throws StateError when phases is missing', () => {
+    const { phases: _p, ...rest } = base()
+    expect(() => parseState(wrap(rest))).toThrow(StateError)
+  })
+  it('throws StateError when slice.step is not a valid step', () => {
+    const s = base(); s.slice!.step = 'bogus' as Step
+    expect(() => parseState(wrap(s))).toThrow(StateError)
+  })
+  it('reads a CRLF note', () => {
+    const crlf = note.replace(/\n/g, '\r\n')
+    expect(parseState(renderState(crlf, base()))).toEqual(base())
+  })
+  it('renderState keeps CRLF endings consistent', () => {
+    const out = renderState(note.replace(/\n/g, '\r\n'), base())
+    expect(/(?<!\r)\n/.test(out)).toBe(false)
+  })
+})
+
 describe('advance', () => {
   it('allows planned→red→green→checking→passed→merged→noted', () => {
     let s = base()
@@ -66,6 +86,14 @@ describe('fail', () => {
     expect(r.state.slice).toMatchObject({ step: 'red', strikes: 3 })
     expect(r.state.phases['2']).toEqual({ status: 'gate_open', blocked: ['s1'] })
   })
+  it('does not duplicate an id already in blocked', () => {
+    const s = at('checking', 2); s.phases['2']!.blocked = ['s1']
+    expect(fail(s, 'x').state.phases['2']!.blocked).toEqual(['s1'])
+  })
+  it('does not mutate its input', () => {
+    const s = at('checking', 2); fail(s, 'x')
+    expect(s).toEqual(at('checking', 2))
+  })
   it('throws unless step is checking', () => {
     expect(() => fail(at('green'), 'x')).toThrow(StateError)
   })
@@ -75,7 +103,7 @@ describe('isPaused', () => {
   it.each(['PAUSE', 'pause', '  PAUSE  ', '\n\nPAUSE — back at 6'])('true for %j', (t) => {
     expect(isPaused(t)).toBe(true)
   })
-  it.each(["Don't PAUSE yet", '', '# Notes\nPAUSE'])('false for %j', (t) => {
+  it.each(["Don't PAUSE yet", 'PAUSED', 'pauses', '', '# Notes\nPAUSE'])('false for %j', (t) => {
     expect(isPaused(t)).toBe(false)
   })
 })

@@ -20,12 +20,36 @@ export function parseState(md: string): LoopState {
   let s: LoopState
   try { s = JSON.parse(m[2]!) } catch (e) { throw new StateError(`invalid state JSON: ${(e as Error).message}`) }
   if (!s || typeof s !== 'object' || s.version !== 1) throw new StateError('unsupported state version')
+  const bad = checkShape(s)
+  if (bad) throw new StateError(`bad state shape: ${bad}`)
   return s
+}
+
+const isStr = (v: unknown) => typeof v === 'string'
+const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v)
+
+// returns the first problem found, or null
+function checkShape(s: LoopState): string | null {
+  if (typeof s.phase !== 'number') return 'phase'
+  if (!isObj(s.phases) || !Object.values(s.phases).every((p) => isObj(p) && isStr(p.status) && Array.isArray(p.blocked))) return 'phases'
+  const sl = s.slice
+  if (sl !== null) {
+    if (!isObj(sl) || !isStr(sl.id) || !isStr(sl.name) || !isStr(sl.branch)) return 'slice'
+    if (!ORDER.includes(sl.step)) return 'slice.step'
+    if (typeof sl.strikes !== 'number') return 'slice.strikes'
+    if (sl.lastGoodCommit !== null && !isStr(sl.lastGoodCommit)) return 'slice.lastGoodCommit'
+  }
+  if (!isStr(s.lastWake) || !isStr(s.nextAction)) return 'lastWake/nextAction'
+  if (!Array.isArray(s.blockers)) return 'blockers'
+  return null
 }
 
 export function renderState(md: string, s: LoopState): string {
   if (!BLOCK.test(md)) throw new StateError('missing "## Machine state" json block')
-  return md.replace(BLOCK, (_, a, _b, c) => a + JSON.stringify(s, null, 2) + c)
+  return md.replace(BLOCK, (_, a, _b, c) => {
+    const eol = a.endsWith('\r\n') ? '\r\n' : '\n'
+    return a + JSON.stringify(s, null, 2).replace(/\n/g, eol) + c
+  })
 }
 
 export function advance(s: LoopState, to: Step): LoopState {

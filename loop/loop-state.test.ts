@@ -1,0 +1,95 @@
+import { describe, it, expect } from 'vitest'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import { spawnSync } from 'node:child_process'
+
+const tpl = (n: string) => fs.readFileSync(new URL(`./templates/${n}.md`, import.meta.url), 'utf8')
+const cli = path.join(import.meta.dirname, 'loop-state.ts')
+
+function setup(stateMd = tpl('Loop State'), instr = tpl('Instructions for the loop')) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ls-'))
+  const note = path.join(dir, 'Loop State.md')
+  fs.writeFileSync(note, stateMd)
+  fs.writeFileSync(path.join(dir, 'Instructions for the loop.md'), instr)
+  const run = (...a: string[]) => {
+    const r = spawnSync(process.execPath, [cli, '--note', note, ...a], { encoding: 'utf8' })
+    return { code: r.status, out: r.stdout, err: r.stderr }
+  }
+  const json = (...a: string[]) => {
+    const r = run(...a)
+    expect(r.code, r.err).toBe(0)
+    return JSON.parse(r.out)
+  }
+  return { note, run, json }
+}
+
+describe('loop-state CLI', () => {
+  it('runs a slice from start to finish', () => {
+    const { json } = setup()
+    let s = json('start-slice', '01', 'repo init', 'loop/slice-01-repo-init', 'abc123')
+    expect(s.slice).toEqual({ id: '01', name: 'repo init', branch: 'loop/slice-01-repo-init', step: 'planned', strikes: 0, lastGoodCommit: 'abc123' })
+    expect(s.phases['1'].status).toBe('in_progress')
+    for (const step of ['red', 'green', 'checking', 'passed', 'merged', 'noted']) s = json('advance', step)
+    expect(s.slice.step).toBe('noted')
+    expect(json('set-commit', 'def456').slice.lastGoodCommit).toBe('def456')
+    expect(json('finish-slice').slice).toBeNull()
+    expect(json('show').slice).toBeNull() // persisted
+  })
+
+  it('blocks after three fails', () => {
+    const { json } = setup()
+    json('start-slice', '02', 'x', 'loop/slice-02-x', 'abc')
+    json('advance', 'red') // fail() returns the slice to red, so later rounds start there
+    let r: { blocked: boolean; state: { slice: { strikes: number }; phases: Record<string, { status: string; blocked: string[] }> } } | undefined
+    for (let i = 0; i < 3; i++) {
+      json('advance', 'green'); json('advance', 'checking')
+      r = json('fail', `reason ${i}`)
+      expect(r!.blocked).toBe(i === 2)
+    }
+    expect(r!.state.slice.strikes).toBe(3)
+    expect(r!.state.phases['1']).toEqual({ status: 'gate_open', blocked: ['02'] })
+    const b = json('block-slice', '3 strikes')
+    expect(b.slice).toBeNull()
+    expect(b.phases['1']).toEqual({ status: 'gate_open', blocked: ['02'] })
+    expect(b.blockers).toEqual(['02: 3 strikes'])
+  })
+
+  it('refuses start-slice while a slice is active', () => {
+    const { json, run } = setup()
+    json('start-slice', '01', 'a', 'loop/slice-01-a', 'abc')
+    const r = run('start-slice', '02', 'b', 'loop/slice-02-b', 'abc')
+    expect(r.code).not.toBe(0)
+    expect(r.err).toMatch(/active/)
+    expect(run('finish-slice').code).not.toBe(0) // only from 'noted'
+  })
+
+  it('exits non-zero on an invalid note and leaves it unchanged', () => {
+    const bad = tpl('Loop State').replace('"version": 1,', '"version": 1,,')
+    const { note, run } = setup(bad)
+    const r = run('advance', 'red')
+    expect(r.code).not.toBe(0)
+    expect(r.err).toMatch(/invalid state JSON/)
+    expect(fs.readFileSync(note, 'utf8')).toBe(bad)
+  })
+
+  it('reports paused from the Instructions note', () => {
+    expect(setup().run('paused').out.trim()).toBe('false')
+    const p = setup(undefined, 'PAUSE\n\n## Handled\n').run('paused')
+    expect(p.code).toBe(0)
+    expect(p.out.trim()).toBe('true')
+  })
+
+  it('answers resume-action, next-action, phase-status and wake', () => {
+    const { json, run } = setup()
+    expect(run('resume-action', 'none').out.trim()).toBe('none')
+    json('start-slice', '01', 'a', 'loop/slice-01-a', 'abc')
+    expect(run('resume-action', 'abc').out.trim()).toBe('continue')
+    expect(run('resume-action', 'zzz').out.trim()).toBe('reset')
+    expect(run('resume-action', 'none').out.trim()).toBe('reset')
+    expect(json('next-action', 'run the Builder').nextAction).toBe('run the Builder')
+    expect(json('phase-status', '2', 'gate_passed').phases['2'].status).toBe('gate_passed')
+    expect(run('phase-status', '2', 'bogus').code).not.toBe(0)
+    expect(Date.parse(json('wake').lastWake)).toBeGreaterThan(Date.now() - 60000)
+  })
+})

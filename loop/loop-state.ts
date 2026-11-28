@@ -7,13 +7,24 @@ import type { LoopState, PhaseStatus, Step } from './state.ts'
 const STATUSES: PhaseStatus[] = ['not_started', 'in_progress', 'gate_passed', 'gate_open']
 const USAGE = `usage: node loop/loop-state.ts [--note <Loop State.md>] <command>
   show | paused | resume-action <branchTip|none>
-  start-slice <id> <name> <branch> <lastGoodCommit> | set-commit <sha> | advance <step>
-  fail <reason> | block-slice <reason> | finish-slice | set-phase <n> | phase-status <n> <status> | next-action <text> | wake`
+  start-slice <id> <name> <branch> <lastGoodCommit> | set-commit <sha> | advance <step> [--commit <sha>]
+  fail <reason> [--commit <sha>] | block-slice <reason> | finish-slice | set-phase <n> | phase-status <n> <status> | next-action <text> | wake`
 
 function need<T>(v: T | undefined, what: string): T {
   if (v === undefined || v === '') throw new StateError(`missing ${what}\n${USAGE}`)
   return v
 }
+
+// a slice that hit 3 strikes stays in state for the record but no longer counts as active
+const blockedSlice = (s: LoopState) => !!s.slice && (s.phases[String(s.phase)]?.blocked ?? []).includes(s.slice.id)
+const active = (s: LoopState) => (s.slice && !blockedSlice(s) ? s.slice : null)
+
+// splits off an optional `--commit <sha>`
+function commitFlag(a: string[]): [string[], string | undefined] {
+  const i = a.indexOf('--commit')
+  return i < 0 ? [a, undefined] : [[...a.slice(0, i), ...a.slice(i + 2)], need(a[i + 1], 'commit sha')]
+}
+const withCommit = (s: LoopState, sha: string | undefined): LoopState => (sha && s.slice ? { ...s, slice: { ...s.slice, lastGoodCommit: sha } } : s)
 
 // returns [new state to save or null, what to print]
 function run(cmd: string, a: string[], s: LoopState, note: string): [LoopState | null, unknown] {
@@ -23,10 +34,11 @@ function run(cmd: string, a: string[], s: LoopState, note: string): [LoopState |
     case 'paused': return [null, isPaused(fs.readFileSync(path.join(path.dirname(note), 'Instructions for the loop.md'), 'utf8'))]
     case 'resume-action': {
       const tip = need(a[0], 'branchTip')
-      return [null, resumeAction(s, tip === 'none' ? null : tip)]
+      return [null, active(s) ? resumeAction(s, tip === 'none' ? null : tip) : 'none']
     }
     case 'start-slice': {
-      if (s.slice) throw new StateError(`slice ${s.slice.id} is still active (step ${s.slice.step})`)
+      const cur = active(s)
+      if (cur) throw new StateError(`slice ${cur.id} is still active (step ${cur.step})`)
       const [id, name, branch, commit] = [need(a[0], 'id'), need(a[1], 'name'), need(a[2], 'branch'), need(a[3], 'lastGoodCommit')]
       const key = String(s.phase)
       const p = s.phases[key] ?? { status: 'not_started' as PhaseStatus, blocked: [] }
@@ -37,14 +49,21 @@ function run(cmd: string, a: string[], s: LoopState, note: string): [LoopState |
       if (!s.slice) throw new StateError('no active slice')
       return save({ ...s, slice: { ...s.slice, lastGoodCommit: need(a[0], 'sha') } })
     }
-    case 'advance': return save(advance(s, need(a[0], 'step') as Step))
-    case 'fail': {
-      const r = fail(s, need(a.join(' '), 'reason'))
-      return [r.state, r]
+    case 'advance': { // --commit sets lastGoodCommit in the same write, so a stop can't split the pair
+      const [rest, sha] = commitFlag(a)
+      return save(withCommit(advance(s, need(rest[0], 'step') as Step), sha))
     }
-    case 'block-slice': { // park the active slice: phase gate stays open, later work goes on
-      if (!s.slice) throw new StateError('no active slice')
-      const reason = need(a.join(' '), 'reason'), key = String(s.phase), id = s.slice.id
+    case 'fail': { // at MAX_STRIKES state.ts blocks the phase; the blocker is recorded in the same write
+      const [rest, sha] = commitFlag(a)
+      const reason = need(rest.join(' '), 'reason')
+      const r = fail(s, reason)
+      const state = withCommit(r.blocked ? { ...r.state, blockers: [...r.state.blockers, `${s.slice!.id}: 3 strikes: ${reason}`] } : r.state, sha)
+      return [state, { state, blocked: r.blocked }]
+    }
+    case 'block-slice': { // NEEDS_USER: park the active slice; phase gate stays open, later work goes on
+      const cur = active(s)
+      if (!cur) throw new StateError('no active slice')
+      const reason = need(a.join(' '), 'reason'), key = String(s.phase), id = cur.id
       const p = s.phases[key] ?? { status: 'in_progress' as PhaseStatus, blocked: [] }
       const blocked = p.blocked.includes(id) ? p.blocked : [...p.blocked, id]
       return save({ ...s, slice: null, phases: { ...s.phases, [key]: { status: 'gate_open', blocked } }, blockers: [...s.blockers, `${id}: ${reason}`] })
@@ -54,7 +73,8 @@ function run(cmd: string, a: string[], s: LoopState, note: string): [LoopState |
       return save({ ...s, slice: null })
     }
     case 'set-phase': {
-      if (s.slice) throw new StateError(`slice ${s.slice.id} is still active`)
+      const cur = active(s)
+      if (cur) throw new StateError(`slice ${cur.id} is still active`)
       const n = need(a[0], 'n')
       if (!s.phases[n]) throw new StateError(`unknown phase ${n}`)
       return save({ ...s, phase: Number(n) })
@@ -73,14 +93,17 @@ function run(cmd: string, a: string[], s: LoopState, note: string): [LoopState |
 
 function main(argv: string[]) {
   const i = argv.indexOf('--note')
-  let note: string
-  if (i >= 0) { note = argv[i + 1] ?? ''; argv = [...argv.slice(0, i), ...argv.slice(i + 2)] }
-  else note = path.join(JSON.parse(fs.readFileSync(new URL('./config.json', import.meta.url), 'utf8')).loopDir, 'Loop State.md')
+  let note = i >= 0 ? argv[i + 1] ?? '' : ''
+  if (i >= 0) argv = [...argv.slice(0, i), ...argv.slice(i + 2)]
   const [cmd = '', ...args] = argv
   try {
+    if (i < 0) note = path.join(JSON.parse(fs.readFileSync(new URL('./config.json', import.meta.url), 'utf8')).loopDir, 'Loop State.md')
     const md = fs.readFileSync(note, 'utf8')
     const [next, out] = run(cmd, args, parseState(md), note)
-    if (next) fs.writeFileSync(note, renderState(md, next)) // only reached when every rule passed
+    if (next) { // only reached when every rule passed; tmp + rename so a stop mid-write can't truncate the note
+      fs.writeFileSync(`${note}.tmp`, renderState(md, next))
+      fs.renameSync(`${note}.tmp`, note)
+    }
     console.log(typeof out === 'string' || typeof out === 'boolean' ? String(out) : JSON.stringify(out, null, 2))
   } catch (e) {
     console.error(`loop-state: ${(e as Error).message}`)

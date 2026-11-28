@@ -22,10 +22,23 @@ describe('role prompts', () => {
     for (const s of ['loop-state.ts', 'paused', 'resume-action', 'set-commit', '--no-ff']) expect(md).toContain(s)
     expect(md).toMatch(/never push main/i)
     expect(md).toContain('`stop: true`')
+    for (const s of ['git clean -fd -e .loop/evidence/', 'git branch --show-current', 'advance red --commit', 'advance passed --commit', '--commit $(git rev-parse HEAD)', '| `checking` | Checker', 'LS set-phase <n+1>', 'NEEDS_PLANNER', 'git log --format=%H --grep="^red: " loop/main..<branch>']) expect(md).toContain(s)
+    expect(md).not.toMatch(/LS set-commit <sha>`; `LS advance/) // never split a transition over two writes
     expect(md).toMatch(/Phase gate: <n>[\s\S]*checker\.md|checker\.md[\s\S]*Phase gate: <n>/)
   })
-  it('scribe quotes only from evidence files', () => {
-    expect(read('scribe')).toMatch(/quote .*only from evidence files/i)
+  it('scribe quotes only from evidence files and never claims', () => {
+    const md = read('scribe')
+    expect(md).toMatch(/quote .*only from evidence files/i)
+    expect(md).toMatch(/Never write "works", "passes" or "done", in any note/)
+    expect(md).toMatch(/replace it instead of adding another/)
+  })
+  it('builder cannot rewrite what the Checker reads', () => {
+    const md = read('builder')
+    expect(md).toContain('Never edit Goal, Acceptance or Tests in the slice note; only the Planner writes them.')
+    expect(md).toContain('NEEDS_PLANNER <reason>')
+  })
+  it('planner never re-gates a gate_open phase', () => {
+    expect(read('planner')).toMatch(/`gate_open` phase .* never gets `PHASE_COMPLETE` again/)
   })
   it('README explains start, pause, stop and resume', () => {
     const md = fs.readFileSync(new URL('./README.md', import.meta.url), 'utf8')

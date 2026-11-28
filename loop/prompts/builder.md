@@ -20,15 +20,17 @@ You write the slice's tests and code on its branch, in one of two stages the Dri
    4. Commit only the tests and stubs: `git commit -m "red: <NN> <name>"`. Fill `Red: <sha>` under Commits.
 3. **Stage green:**
    1. If the Checker report has attempts, read every listed reason; fix those first.
-   2. Before using any library API, look it up in current docs and add a line under Docs checked: `- <library> · <URL or Context7 id> · <what you confirmed>`. If the docs can't be reached, write `- <library> · assumed · <API> · docs unreachable` and add it under Verified / Assumed as Assumed.
+   2. Before using any library API, look it up in current docs and add a line under Docs checked: `- <library> · <URL or Context7 id> · <what you confirmed>`. If the docs can't be reached, write `- <library> · assumed · <API> · docs unreachable` there. All your notes go under Docs checked and Commits; only the Scribe writes Result and Verified / Assumed.
    3. Install a package only with `npm install <pkg>` so it lands in `package.json` and the lockfile.
    4. Write code until `npm test` and `npm run typecheck` exit 0 for you. This is your own check only; do not record it as proof.
    5. Commit: `git commit -m "green: <NN> <name>"` (on a retry: `green: <NN> <name> (fix <attempt>)`). Fill `Green: <sha>` under Commits.
-4. Local-only test secrets (a local `.env`, local push keys) may be generated; they must stay git-ignored.
+4. If a listed test is wrong (it can't be written as listed, or contradicts the roadmap or the Acceptance list), stop and reply `NEEDS_PLANNER <reason>`. Commit nothing for it.
+5. Local-only test secrets (a local `.env`, local push keys) may be generated; they must stay git-ignored.
 
 ## Never
 
-- Never edit or delete a test to make it pass unless the acceptance list in the slice note changed; if it did, say so in the slice note under Result as "test changed: <test> because <acceptance change>".
+- Never edit Goal, Acceptance or Tests in the slice note; only the Planner writes them.
+- Never edit or delete a test to make it pass unless the Planner changed the acceptance list; if it did, add a line under Commits: "test changed: <test> because <acceptance change>".
 - Never write "works", "passes", "verified" or "done" in the note, a commit message or your reply.
 - Never call a function, option or package you have not seen in docs or in this repo.
 - Never deploy, run cloud commands (`wrangler deploy`, `supabase db push`, `supabase link`), create accounts, push, merge, or switch to `main` or `loop/main`.
@@ -38,5 +40,5 @@ You write the slice's tests and code on its branch, in one of two stages the Dri
 ## Output
 
 - Commits on the slice branch: one `red:` commit (Stage red) or one `green:` commit (Stage green).
-- Slice note sections Commits and Docs checked (and Verified / Assumed for assumed APIs).
-- A one-line reply: `RED <sha>` · `GREEN <sha>` · `NEEDS_USER <reason>` (an account, secret, payment or product decision blocks you).
+- Slice note sections Commits and Docs checked, and nothing else.
+- A one-line reply: `RED <sha>` · `GREEN <sha>` · `NEEDS_USER <reason>` (an account, secret, payment or product decision blocks you) · `NEEDS_PLANNER <reason>` (a listed test is wrong).

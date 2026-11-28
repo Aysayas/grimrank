@@ -37,22 +37,40 @@ describe('loop-state CLI', () => {
     expect(json('show').slice).toBeNull() // persisted
   })
 
-  it('blocks after three fails', () => {
-    const { json } = setup()
+  it('blocks after three fails with no other call', () => {
+    const { json, run } = setup()
     json('start-slice', '02', 'x', 'loop/slice-02-x', 'abc')
     json('advance', 'red') // fail() returns the slice to red, so later rounds start there
-    let r: { blocked: boolean; state: { slice: { strikes: number }; phases: Record<string, { status: string; blocked: string[] }> } } | undefined
+    let r: { blocked: boolean; state: { slice: { id: string; strikes: number }; blockers: string[]; phases: Record<string, { status: string; blocked: string[] }> } } | undefined
     for (let i = 0; i < 3; i++) {
       json('advance', 'green'); json('advance', 'checking')
-      r = json('fail', `reason ${i}`)
+      r = json('fail', `reason ${i}`, '--commit', `ev${i}`)
       expect(r!.blocked).toBe(i === 2)
     }
-    expect(r!.state.slice.strikes).toBe(3)
-    expect(r!.state.phases['1']).toEqual({ status: 'gate_open', blocked: ['02'] })
-    const b = json('block-slice', '3 strikes')
+    const s = json('show')
+    expect(s).toEqual(r!.state)
+    expect(s.slice).toMatchObject({ id: '02', strikes: 3, step: 'red', lastGoodCommit: 'ev2' }) // kept for the record
+    expect(s.phases['1']).toEqual({ status: 'gate_open', blocked: ['02'] })
+    expect(s.blockers).toEqual(['02: 3 strikes: reason 2'])
+    expect(run('resume-action', 'abc').out.trim()).toBe('none')
+    expect(json('start-slice', '03', 'y', 'loop/slice-03-y', 'def').slice.id).toBe('03')
+  })
+
+  it('advance --commit sets step and lastGoodCommit in one write', () => {
+    const { json, note } = setup()
+    json('start-slice', '01', 'a', 'loop/slice-01-a', 'abc')
+    expect(json('advance', 'red', '--commit', 'r3d').slice).toMatchObject({ step: 'red', lastGoodCommit: 'r3d' })
+    expect(json('show').slice).toMatchObject({ step: 'red', lastGoodCommit: 'r3d' })
+    expect(fs.existsSync(`${note}.tmp`)).toBe(false)
+  })
+
+  it('block-slice parks a NEEDS_USER slice', () => {
+    const { json } = setup()
+    json('start-slice', '04', 'z', 'loop/slice-04-z', 'abc')
+    const b = json('block-slice', 'needs a key')
     expect(b.slice).toBeNull()
-    expect(b.phases['1']).toEqual({ status: 'gate_open', blocked: ['02'] })
-    expect(b.blockers).toEqual(['02: 3 strikes'])
+    expect(b.phases['1']).toEqual({ status: 'gate_open', blocked: ['04'] })
+    expect(b.blockers).toEqual(['04: needs a key'])
   })
 
   it('refuses start-slice while a slice is active', () => {
@@ -71,6 +89,7 @@ describe('loop-state CLI', () => {
     expect(r.code).not.toBe(0)
     expect(r.err).toMatch(/invalid state JSON/)
     expect(fs.readFileSync(note, 'utf8')).toBe(bad)
+    expect(fs.existsSync(`${note}.tmp`)).toBe(false)
   })
 
   it('reports paused from the Instructions note', () => {

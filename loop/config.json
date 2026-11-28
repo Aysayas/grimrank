@@ -1,0 +1,1 @@
+{ "repo": "C:/dev/projects/grimrank", "vault": "C:/SecondBrain/02-Projects/Grimrank", "loopDir": "C:/SecondBrain/02-Projects/Grimrank/Loop", "remote": "Aysayas/grimrank", "mainBranch": "loop/main", "maxStrikes": 3, "evidenceTailLines": 60, "defaultTimeoutMs": 600000 }

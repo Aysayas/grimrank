@@ -10,7 +10,7 @@
 
 One per acceptance item, by test name.
 
-1.
+1. `<file>` — `<test title>`
 
 ## Files expected
 
@@ -24,10 +24,6 @@ One per acceptance item, by test name.
 - Green: <sha>
 
 ## Checker report
-
-- Evidence files: <paths>
-- Exit codes: <code per command>
-- Verdict: <pass | fail>
 
 ## Result
 

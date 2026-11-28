@@ -11,5 +11,5 @@
     "types": ["node"],
     "skipLibCheck": true
   },
-  "include": ["loop", "vitest.config.ts"]
+  "include": ["loop", "src", "worker", "web", "supabase/functions", "vitest.config.ts", "*.ts"]
 }

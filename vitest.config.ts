@@ -1,3 +1,5 @@
 import { defineConfig } from "vitest/config";
 
-export default defineConfig({ test: { include: ["loop/**/*.test.ts"] } });
+export default defineConfig({
+  test: { include: ["**/*.test.{ts,tsx}"], exclude: [".loop/**", "node_modules/**", ".superpowers/**", "dist/**"] },
+});

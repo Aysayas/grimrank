@@ -8,7 +8,7 @@ const STATUSES: PhaseStatus[] = ['not_started', 'in_progress', 'gate_passed', 'g
 const USAGE = `usage: node loop/loop-state.ts [--note <Loop State.md>] <command>
   show | paused | resume-action <branchTip|none>
   start-slice <id> <name> <branch> <lastGoodCommit> | set-commit <sha> | advance <step> [--commit <sha>]
-  fail <reason> [--commit <sha>] | block-slice <reason> | finish-slice | set-phase <n> | phase-status <n> <status> | next-action <text> | wake`
+  fail <reason> [--commit <sha>] | block-slice <reason> | block-item <phase> <item: question> | finish-slice | set-phase <n> | phase-status <n> <status> | next-action <text> | wake`
 
 function need<T>(v: T | undefined, what: string): T {
   if (v === undefined || v === '') throw new StateError(`missing ${what}\n${USAGE}`)
@@ -23,6 +23,9 @@ function commitFlag(a: string[]): [string[], string | undefined] {
   return i < 0 ? [a, undefined] : [[...a.slice(0, i), ...a.slice(i + 2)], need(a[i + 1], 'commit sha')]
 }
 const withCommit = (s: LoopState, sha: string | undefined): LoopState => (sha && s.slice ? { ...s, slice: { ...s.slice, lastGoodCommit: sha } } : s)
+
+// `item: <item>: <question> · phase <n>`: the Planner skips the item, re-gate of phase n removes the entry
+const phaseTag = (n: string) => ` · phase ${n}`
 
 // returns [new state to save or null, what to print]
 function run(cmd: string, a: string[], s: LoopState, note: string): [LoopState | null, unknown] {
@@ -67,6 +70,11 @@ function run(cmd: string, a: string[], s: LoopState, note: string): [LoopState |
       const blocked = p.blocked.includes(id) ? p.blocked : [...p.blocked, id]
       return save({ ...s, slice: null, phases: { ...s.phases, [key]: { status: 'gate_open', blocked } }, blockers: [...s.blockers, `${id}: ${reason}`] })
     }
+    case 'block-item': { // Planner BLOCKED: the item never gets a slice, so it is parked in blockers and the gate stays open
+      const n = need(a[0], 'phase'), text = need(a.slice(1).join(' '), 'item: question')
+      if (!s.phases[n]) throw new StateError(`unknown phase ${n}`)
+      return save({ ...s, phases: { ...s.phases, [n]: { ...s.phases[n]!, status: 'gate_open' } }, blockers: [...s.blockers, `item: ${text}${phaseTag(n)}`] })
+    }
     case 'finish-slice': {
       if (s.slice?.step !== 'noted') throw new StateError(`finish-slice needs step 'noted' (is ${s.slice?.step ?? 'no slice'})`)
       return save({ ...s, slice: null })
@@ -81,9 +89,11 @@ function run(cmd: string, a: string[], s: LoopState, note: string): [LoopState |
       const [n, st] = [need(a[0], 'n'), need(a[1], 'status') as PhaseStatus]
       if (!s.phases[n]) throw new StateError(`unknown phase ${n}`)
       if (!STATUSES.includes(st)) throw new StateError(`unknown status ${st} (use ${STATUSES.join(', ')})`)
-      // back to in_progress = the user cleared the blockers (re-gate), so the blocked list is cleared too
-      const blocked = st === 'in_progress' ? [] : s.phases[n]!.blocked
-      return save({ ...s, phases: { ...s.phases, [n]: { status: st, blocked } } })
+      // back to in_progress = the user cleared the blockers (re-gate), so the blocked list and the phase's item: entries go too
+      const regate = st === 'in_progress'
+      const blocked = regate ? [] : s.phases[n]!.blocked
+      const blockers = regate ? s.blockers.filter((b) => !(b.startsWith('item: ') && b.endsWith(phaseTag(n)))) : s.blockers
+      return save({ ...s, phases: { ...s.phases, [n]: { status: st, blocked } }, blockers })
     }
     case 'next-action': return save({ ...s, nextAction: need(a.join(' '), 'text') })
     case 'wake': return save({ ...s, lastWake: new Date().toISOString() })

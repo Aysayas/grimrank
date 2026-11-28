@@ -101,6 +101,21 @@ describe('loop-state CLI', () => {
     expect(b.blockers).toEqual(['04: needs a key'])
   })
 
+  it('block-item parks a Planner BLOCKED item and re-gate clears only that phase', () => {
+    const { json, run } = setup()
+    let s = json('block-item', '1', 'New Supabase project: which region?')
+    expect(s.phases['1']).toEqual({ status: 'gate_open', blocked: [] })
+    expect(s.blockers).toEqual(['item: New Supabase project: which region? · phase 1'])
+    json('start-slice', '04', 'z', 'loop/slice-04-z', 'abc')
+    json('block-slice', 'needs a key')
+    json('block-item', '2', 'Guilds: max size?')
+    expect(run('block-item', '9', 'x: y').code).not.toBe(0)
+    s = json('phase-status', '1', 'in_progress') // re-gate phase 1
+    expect(s.phases['1']).toEqual({ status: 'in_progress', blocked: [] })
+    expect(s.blockers).toEqual(['04: needs a key', 'item: Guilds: max size? · phase 2'])
+    expect(json('phase-status', '2', 'gate_open').blockers).toHaveLength(2) // only in_progress clears
+  })
+
   it('refuses start-slice while a slice is active', () => {
     const { json, run } = setup()
     json('start-slice', '01', 'a', 'loop/slice-01-a', 'abc')

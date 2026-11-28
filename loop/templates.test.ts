@@ -22,5 +22,10 @@ describe('note templates', () => {
     for (const h of ['Goal', 'Acceptance', 'Tests', 'Files expected', 'Docs checked', 'Commits', 'Checker report', 'Result', 'Verified / Assumed']) {
       expect(md).toMatch(new RegExp(`^## ${h.replace('/', '\/')}$`, 'm'))
     }
+    expect(md).toContain('1. `<file>` — `<test title>`')
+    expect(md).not.toMatch(/Verdict:/) // the Driver reads the newest Verdict: line; no placeholder may match
+  })
+  it('Decisions pins Grimrank local Supabase ports', () => {
+    expect(read('Decisions')).toMatch(/project_id `grimrank` and ports 55320–55329/)
   })
 })

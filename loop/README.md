@@ -27,7 +27,7 @@ It wakes itself every one to two minutes and stops on its own when Phase 6's gat
 
 ## Giving orders
 
-Write them in `Instructions for the loop.md`. That is the only place the loop takes orders from; it logs what it did with each one under `## Handled`.
+Write them in `Instructions for the loop.md`. That is the only place the loop takes orders from; it logs what it did with each one under `## Handled`. An order already logged there with the same text and date is not run again, so to repeat an order, write it again with today's date (e.g. `2026-12-03 re-gate phase 2`).
 
 To retry a phase after fixing a blocker (its gate is left open when a slice is blocked or the gate fails), write `re-gate phase <n>` there. The loop sets that phase back to in progress, plans what is left in it as new slices (a blocked slice's branch and note are kept as they are, and the new slice links to it), and runs its gate again.
 

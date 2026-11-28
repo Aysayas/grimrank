@@ -26,18 +26,54 @@ describe('role prompts', () => {
     for (const s of ['loop-state.ts', 'paused', 'resume-action', 'set-commit', '--no-ff']) expect(md).toContain(s)
     expect(md).toMatch(/never push main/i)
     expect(md).toContain('`stop: true`')
-    for (const s of ['git clean -fd -e .loop/evidence/', 'git branch --show-current', 'advance red --commit', 'advance passed --commit', '--commit $(git rev-parse HEAD)', '| `checking` | Checker', 'LS set-phase <n+1>', 'NEEDS_PLANNER', 'git log --format=%H --grep="^red: " loop/main..<branch>']) expect(md).toContain(s)
+    for (const s of ['git clean -fd -e .loop/evidence/', 'git branch --show-current', 'advance red --commit', 'advance passed --commit', '--commit $(git rev-parse HEAD)', '| `checking` | Checker', "max(the state's phase, `n`+1)", 'NEEDS_PLANNER', 'git log --format=%H --grep="^red: " loop/main..<branch>']) expect(md).toContain(s)
     expect(md).not.toMatch(/LS set-commit <sha>`; `LS advance/) // never split a transition over two writes
     for (const s of ['re-gate phase <n>', 'LS phase-status <n> in_progress', 'Re-red pending: yes', '**Guarded commits.**', 'blocked slices\' branches and notes are never reused']) expect(md).toContain(s)
     expect(md).toMatch(/Only after that `LS` call has succeeded, change `Re-red pending: yes` to `Re-red pending: no`/)
     expect(md).toMatch(/NEEDS_PLANNER <reason>.*git reset --hard <lastGoodCommit>.*git clean -fd -e \.loop\/evidence\//)
     expect(md).toMatch(/Phase gate: <n>[\s\S]*checker\.md|checker\.md[\s\S]*Phase gate: <n>/)
   })
+  it('driver handles BLOCKED items, caps test revisions and uses a fixed fail reason', () => {
+    const md = read('driver')
+    expect(md).toContain('`BLOCKED <phase> <item>: <question>` → `LS block-item <phase> "<item>: <question>"`')
+    expect(md).toMatch(/run the Planner again in this same wake/)
+    expect(md).toContain("its `item:` entries in `blockers`")
+    expect(md).toMatch(/count the `slice <NN> tests revised` lines in `Decisions.md`. At 3, .*`LS block-slice "tests revised 3 times"`/)
+    expect(md).toContain('`LS fail "checker attempt <n> failed; see slice note" --commit $(git rev-parse HEAD)`')
+    expect(md).not.toContain('LS fail "<reasons>"')
+    expect(md).toMatch(/Right before each helper launch .*run `LS paused` again/)
+    expect(md).toContain("the Planner's `<kebab-name>`")
+    expect(md).toMatch(/explanation lines .* are never orders/)
+  })
+  it.each(['driver', 'builder'])('%s never touches another Supabase stack', (n) => {
+    const md = read(n)
+    expect(md).toMatch(/Never run a `supabase` command outside the Grimrank repo, with `--all`, or with a project id other than `grimrank`/)
+    expect(md).toContain("Never stop or touch Ascend's local Supabase stack.")
+  })
+  it.each(['planner', 'builder', 'checker', 'scribe'])('%s never writes Instructions or Roadmap', (n) => {
+    const never = read(n).split(/^## Never\r?$/m)[1]!.split(/^## Output/m)[0]!
+    expect(never).toContain('Never write `Instructions for the loop.md` or `Roadmap.md`; only the Driver ticks `Roadmap.md`.')
+  })
+  it('checker reads the diff before running anything from the branch', () => {
+    const md = read('checker')
+    const diff = md.indexOf('**Read the whole diff first**')
+    expect(diff).toBeGreaterThan(-1)
+    expect(diff).toBeLessThan(md.indexOf('verify-red.ts --repo'))
+    expect(diff).toBeLessThan(md.indexOf('npm test'))
+    for (const s of ['wrangler deploy', 'supabase db push', 'supabase link', 'vercel', 'netlify', 'C:/dev/projects/fitness-app', 'without running anything else']) expect(md).toContain(s)
+    expect(md).toMatch(/overwrite the whole note; never append/)
+  })
+  it('planner skips BLOCKED items and plans account items locally', () => {
+    const md = read('planner')
+    expect(md).toMatch(/Skip every roadmap item that starts an `item:` entry/)
+    expect(md).toMatch(/needs an account .* never `BLOCKED`/)
+  })
   it('scribe quotes only from evidence files and never claims', () => {
     const md = read('scribe')
     expect(md).toMatch(/quote .*only from evidence files/i)
     expect(md).toMatch(/Never write "works", "passes" or "done", in any note/)
     expect(md).toMatch(/replace it instead of adding another/)
+    expect(md).toContain('Never append to or edit a `Loop/Progress/* Phase * gate.md` note.')
   })
   it('builder cannot rewrite what the Checker reads', () => {
     const md = read('builder')
@@ -56,6 +92,6 @@ describe('role prompts', () => {
   })
   it('README explains start, pause, stop and resume', () => {
     const md = fs.readFileSync(new URL('./README.md', import.meta.url), 'utf8')
-    for (const s of ['/loop Run the Grimrank build loop: follow loop/prompts/driver.md', 'PAUSE', 'Stop', 'continue', 'Docker', 're-gate phase <n>']) expect(md).toContain(s)
+    for (const s of ['/loop Run the Grimrank build loop: follow loop/prompts/driver.md', 'PAUSE', 'Stop', 'continue', 'Docker', 're-gate phase <n>', "with today's date"]) expect(md).toContain(s)
   })
 })

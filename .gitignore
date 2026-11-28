@@ -3,3 +3,12 @@ node_modules/
 .loop/tmp/
 supabase/.temp/
 .superpowers/
+dist/
+build/
+coverage/
+test-results/
+playwright-report/
+.wrangler/
+.vite/
+*.log
+supabase/.branches/

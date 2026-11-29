@@ -1,0 +1,11 @@
+{
+  "label": "red-57b060b",
+  "command": "npx vitest run scripts/smoke.test.ts",
+  "cwd": "C:\\dev\\projects\\grimrank\\.loop\\tmp\\red-57b060b-7b783eeb",
+  "commit": "57b060b31b35bbe00c72eaea5e63197570a30d20",
+  "exitCode": 1,
+  "timedOut": false,
+  "startedAt": "2026-11-29T02:20:15.527Z",
+  "durationMs": 5119,
+  "outputTail": "\n RUN  v4.1.12 C:/dev/projects/grimrank/.loop/tmp/red-57b060b-7b783eeb\n\n ❯ scripts/smoke.test.ts (2 tests | 1 failed) 10ms\n   × smokeTwo returns two 6ms\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  scripts/smoke.test.ts > smokeTwo returns two\nError: not implemented\n ❯ smokeTwo scripts/smoke.ts:6:9\n      4|\n      5| export function smokeTwo(): 'two' {\n      6|   throw new Error('not implemented');\n       |         ^\n      7| }\n      8|\n ❯ scripts/smoke.test.ts:9:10\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\n\n Test Files  1 failed (1)\n      Tests  1 failed | 1 passed (2)\n   Start at  10:20:19\n   Duration  628ms (transform 60ms, setup 0ms, import 109ms, tests 10ms, environment 0ms)\n\n"
+}

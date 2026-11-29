@@ -105,6 +105,10 @@ describe('role prompts', () => {
   it.each(['planner', 'builder'])('%s follows the design Decision without stopping', (n) => {
     expect(read(n)).toMatch(/Visual and design choices follow the \*\*Design\*\* Decision in `Decisions\.md` and are never a reason for `BLOCKED` or `NEEDS_USER`/)
   })
+  it('planner always replies a numeric phase, the current one for a no-roadmap user order', () => {
+    // dry run 2026-11-29: a no-roadmap order got `SLICE 01 - …` and the driver stopped
+    expect(read('planner')).toMatch(/`<phase>` is always a number[^\n]*no roadmap item[^\n]*phase in `LS show`/)
+  })
   it('planner and scribe handle several cloud steps', () => {
     expect(read('planner')).toMatch(/several `Cloud step for the user:` lines, one per cloud step/)
     expect(read('scribe')).toMatch(/each `Cloud step for the user:` line .* its own unchecked box, skipping duplicates/)

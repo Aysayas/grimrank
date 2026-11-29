@@ -33,3 +33,4 @@ You pick the next piece of Grimrank to build and write its slice note. You do no
 
 - The file `Loop/Slices/<NN> <Name>.md`, in the template's shape.
 - A one-line reply, exactly one of: `SLICE <NN> <phase> <kebab-name> <note path>` · `PHASE_COMPLETE <n>` · `BLOCKED <phase> <item>: <question>` · `NONE_LEFT`.
+- `<phase>` is always a number, never `-` or blank; for a `User order:` slice that takes no roadmap item, use the phase in `LS show`.

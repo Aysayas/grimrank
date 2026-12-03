@@ -1,0 +1,11 @@
+{
+  "label": "prosecdef",
+  "command": "docker exec supabase_db_grimrank psql -U postgres -tAc select proname, prosecdef, proacl from pg_proc where pronamespace = 'public'::regnamespace and proname in ('tier_for','level_for_xp','session_xp','xp_until','tiers_until','progress','session_reward') order by 1",
+  "cwd": "C:\\dev\\projects\\grimrank",
+  "commit": "8c2ebea171411eb669710ddca32d40174286af40",
+  "exitCode": 0,
+  "timedOut": false,
+  "startedAt": "2026-12-03T23:08:30.332Z",
+  "durationMs": 433,
+  "outputTail": "level_for_xp|f|{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}\nprogress|f|{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}\nsession_reward|f|{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}\nsession_xp|f|{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}\ntier_for|f|{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}\ntiers_until|f|{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}\nxp_until|f|{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}\n"
+}

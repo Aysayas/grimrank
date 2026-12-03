@@ -1,0 +1,7 @@
+supabase/migrations/20261204000004_progress.sql
+supabase/progress.test.ts
+web/progress-source.test.ts
+web/progress.test.ts
+web/src/progress.ts
+web/src/screens/History.tsx
+web/src/screens/Status.tsx

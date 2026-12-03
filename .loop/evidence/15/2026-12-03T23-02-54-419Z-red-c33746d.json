@@ -1,0 +1,11 @@
+{
+  "label": "red-c33746d",
+  "command": "bash -c set -o pipefail; npx vitest run web/progress-source.test.ts --reporter=json | node -e \"let s=\\\"\\\";process.stdin.on(\\\"data\\\",d=>s+=d).on(\\\"end\\\",()=>{for(const f of JSON.parse(s).testResults)for(const a of f.assertionResults)console.log(a.status+\\\": \\\"+a.fullName)})\"",
+  "cwd": "C:\\dev\\projects\\grimrank\\.loop\\tmp\\red-c33746d-95178e23",
+  "commit": "c33746d8a0357469fb9c664e347232e4a2974321",
+  "exitCode": 1,
+  "timedOut": false,
+  "startedAt": "2026-12-03T23:02:54.419Z",
+  "durationMs": 5029,
+  "outputTail": "failed: screens read progress from the database\n"
+}

@@ -1,0 +1,11 @@
+{
+  "label": "red-829b463",
+  "command": "npx vitest run supabase/reminders.test.ts",
+  "cwd": "C:\\dev\\projects\\grimrank\\.loop\\tmp\\red-829b463-c10302ec",
+  "commit": "829b4637c52e330a655bdecf10c5bf4d252c106f",
+  "exitCode": 0,
+  "timedOut": false,
+  "startedAt": "2026-12-03T23:46:25.350Z",
+  "durationMs": 12661,
+  "outputTail": "\n RUN  v4.1.12 C:/dev/projects/grimrank/.loop/tmp/red-829b463-c10302ec\n\n\n Test Files  1 passed (1)\n      Tests  2 passed (2)\n   Start at  07:46:28\n   Duration  9.25s (transform 73ms, setup 0ms, import 6.04s, tests 2.79s, environment 0ms)\n\n"
+}

@@ -1,0 +1,11 @@
+{
+  "label": "red-829b463",
+  "command": "npx vitest run worker/src/reminders.test.ts",
+  "cwd": "C:\\dev\\projects\\grimrank\\.loop\\tmp\\red-829b463-09daa3ce",
+  "commit": "829b4637c52e330a655bdecf10c5bf4d252c106f",
+  "exitCode": 1,
+  "timedOut": false,
+  "startedAt": "2026-12-03T23:46:39.197Z",
+  "durationMs": 4005,
+  "outputTail": "\n RUN  v4.1.12 C:/dev/projects/grimrank/.loop/tmp/red-829b463-09daa3ce\n\n ❯ |unit| worker/src/reminders.test.ts (2 tests | 2 failed) 67ms\n   × send reminders pushes each due endpoint with a signed vapid header and drops gone ones 23ms\n   × scheduled runs reminders hourly and keep-alive daily 41ms\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  |unit| worker/src/reminders.test.ts > send reminders pushes each due endpoint with a signed vapid header and drops gone ones\nAssertionError: promise rejected \"Error: not implemented\" instead of resolving\n ❯ worker/src/reminders.test.ts:61:40\n     59|   const now = new Date()\n     60|   const calls = mockFetch([OK, OK2, GONE, MISSING], { [OK]: 201, [OK2]…\n     61|   await expect(sendReminders(env, now)).resolves.toBeUndefined()\n       |                                        ^\n     62|   const sent = await calls()\n     63|\n\nCaused by: Error: not implemented\n ❯ sendReminders worker/src/reminders.ts:10:9\n ❯ worker/src/reminders.test.ts:61:16\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯\n\n FAIL  |unit| worker/src/reminders.test.ts > scheduled runs reminders hourly and keep-alive daily\nAssertionError: expected [ Array(1) ] to include 'https://example.supabase.co/rest/v1/r…'\n ❯ worker/src/reminders.test.ts:115:31\n    113|   await worker.scheduled({ cron: '0 * * * *' }, env, ctx)\n    114|   const h = await hourly()\n    115|   expect(h.map((c) => c.url)).toContain('https://example.supabase.co/r…\n       |                               ^\n    116|   expect(h.map((c) => c.url)).not.toContain('https://example.supabase.…\n    117|\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯\n\n\n Test Files  1 failed (1)\n      Tests  2 failed (2)\n   Start at  07:46:42\n   Duration  625ms (transform 93ms, setup 0ms, import 138ms, tests 67ms, environment 0ms)\n\n"
+}

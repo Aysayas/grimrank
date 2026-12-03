@@ -8,6 +8,7 @@
     "dev": "vite --config web/vite.config.ts",
     "e2e": "playwright test",
     "demo:phase-1": "playwright test e2e/demo-phase-1.spec.ts",
+    "demo:phase-2": "playwright test e2e/demo-phase-2.spec.ts",
     "build": "vite build --config web/vite.config.ts"
   },
   "devDependencies": {

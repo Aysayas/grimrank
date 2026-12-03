@@ -1,0 +1,11 @@
+{
+  "label": "e2e",
+  "command": "npm run demo:phase-2",
+  "cwd": "C:\\dev\\projects\\grimrank",
+  "commit": "5b0ecdfeffbbe1634f6854ac5d6ac98a57beff95",
+  "exitCode": 0,
+  "timedOut": false,
+  "startedAt": "2026-12-03T22:12:27.316Z",
+  "durationMs": 19145,
+  "outputTail": "\n> demo:phase-2\n> playwright test e2e/demo-phase-2.spec.ts\n\n\nRunning 1 test using 1 worker\n\n  ok 1 [chromium] › e2e\\demo-phase-2.spec.ts:25:1 › phase 2 demo: a lifter logs a full workout from a routine, offline in the middle, and sees the summary and history (2.7s)\n\n  1 passed (12.1s)\n"
+}

@@ -5,3 +5,7 @@ export function smoke(): 'ok' {
 export function smokeTwo(): 'two' {
   return 'two';
 }
+
+export function smokeThree(): 'three' {
+  return 'three';
+}

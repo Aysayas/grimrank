@@ -1,0 +1,11 @@
+{
+  "label": "e2e",
+  "command": "npm run e2e",
+  "cwd": "C:\\dev\\projects\\grimrank",
+  "commit": "4ef45813b425dcdb72d223a7b8f6d5dfec48f4ad",
+  "exitCode": 0,
+  "timedOut": false,
+  "startedAt": "2026-12-03T20:25:15.813Z",
+  "durationMs": 23843,
+  "outputTail": "\n> e2e\n> playwright test\n\n\nRunning 9 tests using 2 workers\n\n  ok 1 [chromium] › e2e\\auth.spec.ts:41:1 › sign up lands on the empty status screen (934ms)\n  ok 2 [chromium] › e2e\\privacy.spec.ts:16:1 › privacy page states the draft privacy baseline (641ms)\n  ok 3 [chromium] › e2e\\auth.spec.ts:47:1 › sign out then sign in, wrong password shows an error (1.6s)\n  ok 4 [chromium] › e2e\\privacy.spec.ts:31:1 › privacy page opens signed out and signed in (1.0s)\n  ok 5 [chromium] › e2e\\auth.spec.ts:60:1 › signed-out visitor is sent from status to sign in (434ms)\n  ok 6 [chromium] › e2e\\privacy.spec.ts:42:1 › sign in, sign up and status link to the privacy page (1.3s)\n  ok 7 [chromium] › e2e\\auth.spec.ts:65:1 › password reset through local mailpit sets a new password (2.3s)\n  ok 8 [chromium] › e2e\\privacy.spec.ts:56:1 › app makes no requests to third-party hosts (1.3s)\n  ok 9 [chromium] › e2e\\auth.spec.ts:89:1 › status screen uses the system blue look (803ms)\n\n  9 passed (16.4s)\n"
+}

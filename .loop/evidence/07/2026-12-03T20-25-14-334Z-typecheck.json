@@ -1,0 +1,11 @@
+{
+  "label": "typecheck",
+  "command": "npm run typecheck",
+  "cwd": "C:\\dev\\projects\\grimrank",
+  "commit": "4ef45813b425dcdb72d223a7b8f6d5dfec48f4ad",
+  "exitCode": 0,
+  "timedOut": false,
+  "startedAt": "2026-12-03T20:25:14.334Z",
+  "durationMs": 1292,
+  "outputTail": "\n> typecheck\n> tsc --noEmit\n\n"
+}

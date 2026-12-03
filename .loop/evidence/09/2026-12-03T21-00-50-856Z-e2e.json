@@ -1,0 +1,11 @@
+{
+  "label": "e2e",
+  "command": "npx playwright test",
+  "cwd": "C:\\dev\\projects\\grimrank",
+  "commit": "321eb885535d979692693ee7f9c3d0423d3e0024",
+  "exitCode": 0,
+  "timedOut": false,
+  "startedAt": "2026-12-03T21:00:50.856Z",
+  "durationMs": 37717,
+  "outputTail": "\nRunning 14 tests using 4 workers\n\n  ok  2 [chromium] › e2e\\auth.spec.ts:41:1 › sign up lands on the empty status screen (1.4s)\n  ok  1 [chromium] › e2e\\privacy.spec.ts:16:1 › privacy page states the draft privacy baseline (1.3s)\n  ok  4 [chromium] › e2e\\routines.spec.ts:63:1 › create a routine from exercise templates (2.6s)\n  ok  6 [chromium] › e2e\\privacy.spec.ts:31:1 › privacy page opens signed out and signed in (1.4s)\n  ok  3 [chromium] › e2e\\demo-phase-1.spec.ts:34:1 › phase 1 demo: a stranger signs up, resets the password through the local mailbox and lands on the empty status screen (3.2s)\n  ok  5 [chromium] › e2e\\auth.spec.ts:47:1 › sign out then sign in, wrong password shows an error (2.1s)\n  ok  9 [chromium] › e2e\\auth.spec.ts:60:1 › signed-out visitor is sent from status to sign in (452ms)\n  ok  8 [chromium] › e2e\\privacy.spec.ts:42:1 › sign in, sign up and status link to the privacy page (1.5s)\n  ok  7 [chromium] › e2e\\routines.spec.ts:73:1 › start a workout from a routine or empty in one tap (1.9s)\n  ok 11 [chromium] › e2e\\privacy.spec.ts:56:1 › app makes no requests to third-party hosts (1.4s)\n  ok 12 [chromium] › e2e\\routines.spec.ts:86:1 › repeat last workout copies the last session (1.6s)\n  ok 10 [chromium] › e2e\\auth.spec.ts:65:1 › password reset through local mailpit sets a new password (2.3s)\n  ok 14 [chromium] › e2e\\auth.spec.ts:89:1 › status screen uses the system blue look (789ms)\n  ok 13 [chromium] › e2e\\routines.spec.ts:101:1 › routines and sessions are private to their owner (9.1s)\n\n  14 passed (27.2s)\n"
+}

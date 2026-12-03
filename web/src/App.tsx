@@ -8,6 +8,10 @@ import { ForgotPassword } from './screens/ForgotPassword.tsx'
 import { ResetPassword } from './screens/ResetPassword.tsx'
 import { Status } from './screens/Status.tsx'
 import { Privacy } from './screens/Privacy.tsx'
+import { Routines } from './screens/Routines.tsx'
+import { Workout } from './screens/Workout.tsx'
+
+const SIGNED_IN_ONLY = ['/status', '/routines', '/workout']
 
 export function App() {
   const path = usePath()
@@ -19,7 +23,7 @@ export function App() {
   }, [])
 
   const target = session === undefined ? null
-    : path === '/status' && !session ? '/sign-in'
+    : SIGNED_IN_ONLY.includes(path) && !session ? '/sign-in'
     : (path === '/' || path === '/sign-in' || path === '/sign-up') && session ? '/status'
     : path === '/' ? '/sign-in'
     : null
@@ -33,6 +37,8 @@ export function App() {
     case '/reset-password': return <ResetPassword />
     case '/status': return <Status />
     case '/privacy': return <Privacy />
+    case '/routines': return <Routines />
+    case '/workout': return <Workout />
     default: return <main className="frame"><h1>Not found</h1><a href="/sign-in">Sign in</a></main>
   }
 }

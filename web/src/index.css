@@ -1,0 +1,87 @@
+/* System Blue tokens, copied from Ascend's web/src/index.css */
+:root {
+  --font-head: Rajdhani, "Arial Narrow", system-ui, sans-serif;
+  --font-body: Inter, system-ui, -apple-system, sans-serif;
+  --color-bg: #02050b;
+  --color-edge: #5cc6f2;
+  --color-glow: #3fa9ff;
+  --color-panel: #0b1020;
+  --color-line: #1c2a44;
+  --color-text: #e8eefc;
+  --color-muted: #7d8aa8;
+  --color-btn: #0b2f8c;
+  --color-input: #082275;
+  --color-key-r: #ff5d6c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-family: var(--font-head);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow: 0 0 8px var(--color-glow);
+}
+
+.frame {
+  max-width: 420px;
+  margin: 48px auto;
+  padding: 24px;
+  background: var(--color-panel);
+  border: 1px solid var(--color-edge);
+  border-radius: 0;
+  box-shadow: 0 0 16px var(--color-glow);
+}
+
+form { display: grid; gap: 14px; }
+
+label {
+  display: grid;
+  gap: 6px;
+  font-family: var(--font-head);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-muted);
+}
+
+input {
+  padding: 10px;
+  border: 1px solid var(--color-line);
+  border-radius: 0;
+  background: var(--color-input);
+  color: var(--color-text);
+  font: inherit;
+  font-family: var(--font-body);
+  text-transform: none;
+}
+
+input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--color-edge); outline-offset: 2px; }
+
+button {
+  padding: 10px;
+  border: 1px solid var(--color-edge);
+  border-radius: 0;
+  background: var(--color-btn);
+  color: var(--color-text);
+  font-family: var(--font-head);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+button:disabled { opacity: 0.6; cursor: wait; }
+
+a { color: var(--color-edge); }
+
+.error { margin: 0; color: var(--color-key-r); }

@@ -1,0 +1,11 @@
+{
+  "label": "test",
+  "command": "npm test",
+  "cwd": "C:\\dev\\projects\\grimrank",
+  "commit": "271dc36e2a5fc14f8485f09997d842281fdf8a31",
+  "exitCode": 0,
+  "timedOut": false,
+  "startedAt": "2026-12-03T21:58:33.932Z",
+  "durationMs": 47672,
+  "outputTail": "\n> test\n> vitest run\n\n\n RUN  v4.1.12 C:/dev/projects/grimrank\n\nwarning: in the working copy of 'check.mjs', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'check.mjs', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'check.mjs', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'check.mjs', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'check.mjs', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'check.mjs', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'check.mjs', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'check.mjs', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'check.mjs', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'check.mjs', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'check.mjs', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'check.mjs', LF will be replaced by CRLF the next time Git touches it\n\n Test Files  17 passed (17)\n      Tests  108 passed (108)\n   Start at  05:58:35\n   Duration  45.87s (transform 1.42s, setup 0ms, import 2.68s, tests 132.51s, environment 12ms)\n\n"
+}

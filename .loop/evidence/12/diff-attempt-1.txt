@@ -1,0 +1,7 @@
+e2e/history.spec.ts
+web/src/App.tsx
+web/src/screens/History.tsx
+web/src/screens/Status.tsx
+web/src/screens/Workout.tsx
+web/src/summary.ts
+web/summary.test.ts

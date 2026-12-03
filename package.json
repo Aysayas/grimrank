@@ -4,12 +4,16 @@
   "type": "module",
   "scripts": {
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "dev": "vite --config web/vite.config.ts",
+    "e2e": "playwright test"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",
     "supabase": "^3.4.0",
     "typescript": "^7.0.2",
+    "vite": "^8.4.1",
     "vitest": "^4.1.12"
   }
 }

@@ -7,6 +7,7 @@ import { SignIn } from './screens/SignIn.tsx'
 import { ForgotPassword } from './screens/ForgotPassword.tsx'
 import { ResetPassword } from './screens/ResetPassword.tsx'
 import { Status } from './screens/Status.tsx'
+import { Privacy } from './screens/Privacy.tsx'
 
 export function App() {
   const path = usePath()
@@ -31,6 +32,7 @@ export function App() {
     case '/forgot-password': return <ForgotPassword />
     case '/reset-password': return <ResetPassword />
     case '/status': return <Status />
+    case '/privacy': return <Privacy />
     default: return <main className="frame"><h1>Not found</h1><a href="/sign-in">Sign in</a></main>
   }
 }

@@ -13,6 +13,7 @@ export function SignUp() {
       onSubmit={async ({ email, password }) => (await supabase.auth.signUp({ email, password })).error?.message ?? null}
     >
       <p><a href="/sign-in">Have an account? Sign in</a></p>
+      <p><a href="/privacy">Privacy</a></p>
     </AuthForm>
   )
 }

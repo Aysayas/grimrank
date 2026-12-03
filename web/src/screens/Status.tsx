@@ -6,6 +6,7 @@ export function Status() {
       <h1>STATUS</h1>
       <p data-testid="empty-state">Nothing logged yet. Your stats will show here.</p>
       <button type="button" onClick={() => supabase.auth.signOut()}>Sign out</button>
+      <p><a href="/privacy">Privacy</a></p>
     </main>
   )
 }

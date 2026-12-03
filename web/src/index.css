@@ -104,3 +104,7 @@ h2 { margin: 0 0 8px; font-family: var(--font-head); letter-spacing: 0.06em; tex
 .orc img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .orc .glow { filter: drop-shadow(0 0 6px var(--color-glow)) drop-shadow(0 0 12px var(--color-glow)); }
 .orc .glow.indirect { opacity: 0.45; filter: drop-shadow(0 0 4px var(--color-glow)); }
+
+/* status: muscle ranks in two columns, quest radios inline */
+.ranks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; }
+.quest { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; color: var(--color-text); text-transform: none; }

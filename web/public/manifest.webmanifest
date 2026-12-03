@@ -1,0 +1,11 @@
+{
+  "name": "Grimrank",
+  "short_name": "Grimrank",
+  "start_url": "/status",
+  "display": "standalone",
+  "background_color": "#02050b",
+  "theme_color": "#02050b",
+  "icons": [
+    { "src": "/orc/front_base.webp", "sizes": "any", "type": "image/webp", "purpose": "any", "label": "Placeholder icon (orc layer) until real app icons" }
+  ]
+}

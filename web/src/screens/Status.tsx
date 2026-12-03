@@ -9,6 +9,82 @@ type Motivation = { days_since: number | null; week_start: string; week_days: nu
 const SCALE = ['1', '2', '3', '4', '5']
 
 const QUEST_KEY = 'grimrank:quest'
+const HOURS = Array.from({ length: 24 }, (_, h) => h)
+const hh = (h: number) => `${String(h).padStart(2, '0')}:00`
+const BLOCKED = 'Reminders need notifications allowed on an installed Grimrank app.'
+
+// Daily workout reminder: one push subscription per browser, its row in push_subscription.
+function Reminders() {
+  const [hour, setHour] = useState(18)
+  const [on, setOn] = useState<number | null>(null)
+  const [blocked, setBlocked] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    let stale = false
+    if (!('serviceWorker' in navigator) || typeof PushManager === 'undefined') return
+    navigator.serviceWorker.ready
+      .then((reg) => reg.pushManager.getSubscription())
+      .then(async (sub) => {
+        if (!sub) return
+        const { data } = await supabase.from('push_subscription').select('remind_hour').eq('endpoint', sub.endpoint).maybeSingle()
+        if (!stale && data) setOn(data.remind_hour as number)
+      })
+    return () => { stale = true }
+  }, [])
+
+  async function turnOn() {
+    setError(null)
+    if (!('serviceWorker' in navigator) || typeof PushManager === 'undefined' || await Notification.requestPermission() !== 'granted') {
+      setBlocked(true)
+      return
+    }
+    setBusy(true)
+    try {
+      const reg = await navigator.serviceWorker.ready
+      await (await reg.pushManager.getSubscription())?.unsubscribe()
+      const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: import.meta.env.VITE_VAPID_PUBLIC_KEY })
+      const { keys } = sub.toJSON()
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone
+      const { error: err } = await supabase.from('push_subscription')
+        .insert({ endpoint: sub.endpoint, p256dh: keys?.p256dh, auth: keys?.auth, tz, remind_hour: hour })
+      if (err) { await sub.unsubscribe(); setError(err.message) } else { setBlocked(false); setOn(hour) }
+    } catch (e) {
+      setError(String(e))
+    }
+    setBusy(false)
+  }
+
+  async function turnOff() {
+    setBusy(true)
+    const sub = await (await navigator.serviceWorker.ready).pushManager.getSubscription()
+    const { error: err } = sub ? await supabase.from('push_subscription').delete().eq('endpoint', sub.endpoint) : { error: null }
+    await sub?.unsubscribe()
+    setBusy(false)
+    if (err) setError(err.message)
+    else setOn(null)
+  }
+
+  return (
+    <section className="card" data-testid="reminders">
+      <h2>Workout reminders</h2>
+      {error && <p className="error" role="alert">{error}</p>}
+      {on !== null ? <>
+        <p data-testid="reminders-on">{`Reminders on at ${hh(on)}`}</p>
+        <button type="button" disabled={busy} onClick={turnOff}>Turn off reminders</button>
+      </> : <>
+        <label>Reminder time
+          <select value={hour} onChange={(e) => setHour(Number(e.target.value))}>
+            {HOURS.map((h) => <option key={h} value={h}>{hh(h)}</option>)}
+          </select>
+        </label>
+        <button type="button" disabled={busy} onClick={turnOn}>Turn on reminders</button>
+        {blocked && <p data-testid="reminders-blocked">{BLOCKED}</p>}
+      </>}
+    </section>
+  )
+}
 
 export function Status() {
   const [progress, setProgress] = useState<Progress | null>(null)
@@ -116,6 +192,7 @@ export function Status() {
           <button type="button" disabled={busy || !picked} onClick={startQuest}>Start quest</button>
         </> : <p><a href="/routines">Make a routine to get quests</a></p>}
       </section>
+      <Reminders />
       <p><a href="/routines">Workouts</a></p>
       <p><a href="/exercises">Exercises</a></p>
       <p><a href="/history">History</a></p>

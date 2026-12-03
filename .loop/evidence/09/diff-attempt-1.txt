@@ -1,0 +1,10 @@
+e2e/routines.spec.ts
+supabase/data/exercises.json
+supabase/exercises.test.ts
+supabase/migrations/20261204000001_exercises.sql
+supabase/migrations/20261204000002_routines_sessions.sql
+web/src/App.tsx
+web/src/index.css
+web/src/screens/Routines.tsx
+web/src/screens/Status.tsx
+web/src/screens/Workout.tsx

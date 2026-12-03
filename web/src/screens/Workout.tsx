@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
 import { supabase } from '../supabase.ts'
 import { enqueue, flush, pending, readCache, writeCache, type SetRow } from '../outbox.ts'
+import { navigate } from '../router.ts'
+import { setLine } from '../summary.ts'
 
 type Ex = { position: number; rest_seconds: number; exercise: { id: string; name: string } }
 type Active = { id: string; session_exercise: Ex[] }
@@ -73,6 +75,16 @@ export function Workout() {
     void sync()
   }
 
+  // Only ends the session once every queued set reached the server, so the summary misses none.
+  async function finish() {
+    await sync()
+    if (pending().some((op) => op.kind === 'set')) { setError('Sync sets before finishing'); return }
+    const { error: err } = await supabase.from('workout_session').update({ ended_at: new Date().toISOString() }).eq('id', active!.id)
+    if (err) { setError(err.message); return }
+    writeCache(user!, { active: null, sets: [] })
+    navigate(`/history?id=${encodeURIComponent(active!.id)}`)
+  }
+
   const exercises = active?.session_exercise ?? []
   return (
     <main className="frame">
@@ -91,6 +103,7 @@ export function Workout() {
           ))}
         </>
         : <p>No exercises yet</p>)}
+      {active && <button type="button" onClick={() => { setError(null); void finish() }}>Finish workout</button>}
       <p><a href="/routines">Routines</a></p>
     </main>
   )
@@ -130,7 +143,7 @@ function Card({ ex, sets, onLog, onRest }: { ex: Ex; sets: SetRow[]; onLog: (wei
       <h2>{ex.exercise.name}</h2>
       <p><a href={`/exercises?id=${encodeURIComponent(ex.exercise.id)}`}>Form guide</a></p>
       <ol data-testid="sets">
-        {sets.map((s) => <li key={s.id}>{`${s.set_number} · ${s.weight_kg === null ? 'BW' : `${s.weight_kg} kg`} × ${s.reps}`}</li>)}
+        {sets.map((s) => <li key={s.id}>{setLine(s)}</li>)}
       </ol>
       <form onSubmit={log}>
         <label>Weight (kg)<input type="number" inputMode="decimal" min="0" step="any" value={weight} onChange={(e) => setWeight(e.target.value)} /></label>

@@ -1,0 +1,11 @@
+{
+  "label": "test-form-guide",
+  "command": "npx vitest run web/form-guide.test.ts --reporter=verbose",
+  "cwd": "C:\\dev\\projects\\grimrank",
+  "commit": "7160116c12965b4b96f9fd819d3c8f42359ec996",
+  "exitCode": 0,
+  "timedOut": false,
+  "startedAt": "2026-12-03T21:38:47.839Z",
+  "durationMs": 4129,
+  "outputTail": "\n RUN  v4.1.12 C:/dev/projects/grimrank\n\n ✓ web/form-guide.test.ts > orc layers are copied from ascend and cover every muscle 62ms\n ✓ web/form-guide.test.ts > every movement pattern has how-to steps 23ms\n\n Test Files  1 passed (1)\n      Tests  2 passed (2)\n   Start at  05:38:51\n   Duration  698ms (transform 81ms, setup 0ms, import 129ms, tests 89ms, environment 0ms)\n\n"
+}

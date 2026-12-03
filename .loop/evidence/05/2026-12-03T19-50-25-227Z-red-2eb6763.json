@@ -1,0 +1,11 @@
+{
+  "label": "red-2eb6763",
+  "command": "npx vitest run supabase/local-stack.test.ts",
+  "cwd": "C:\\dev\\projects\\grimrank\\.loop\\tmp\\red-2eb6763-0cdd4ab8",
+  "commit": "2eb6763000aebf791da4fa3f9febe4c1429b54b3",
+  "exitCode": 1,
+  "timedOut": false,
+  "startedAt": "2026-12-03T19:50:25.227Z",
+  "durationMs": 16851,
+  "outputTail": "\n RUN  v4.1.12 C:/dev/projects/grimrank/.loop/tmp/red-2eb6763-0cdd4ab8\n\n ❯ supabase/local-stack.test.ts (2 tests | 2 failed) 12617ms\n   × password reset email lands in local mailpit 6887ms\n   × anon can call keep_alive and gets 1 5727ms\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  supabase/local-stack.test.ts > password reset email lands in local mailpit\nAssertionError: expected 401 to be 200 // Object.is equality\n\n- Expected\n+ Received\n\n- 200\n+ 401\n\n ❯ supabase/local-stack.test.ts:21:25\n     19|   const email = `reset-${Date.now()}@example.com`\n     20|   const signup = await fetch(`${env.API_URL}/auth/v1/signup`, { method…\n     21|   expect(signup.status).toBe(200)\n       |                         ^\n     22|   const recover = await fetch(`${env.API_URL}/auth/v1/recover`, { meth…\n     23|   expect(recover.status).toBe(200)\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯\n\n FAIL  supabase/local-stack.test.ts > anon can call keep_alive and gets 1\nAssertionError: expected 401 to be 200 // Object.is equality\n\n- Expected\n+ Received\n\n- 200\n+ 401\n\n ❯ supabase/local-stack.test.ts:41:20\n     39|     body: '{}',\n     40|   })\n     41|   expect(r.status).toBe(200)\n       |                    ^\n     42|   expect((await r.text()).trim()).toBe('1')\n     43|   // anon must not be able to select from any table in public\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯\n\n\n Test Files  1 failed (1)\n      Tests  2 failed (2)\n   Start at  03:50:28\n   Duration  13.24s (transform 56ms, setup 0ms, import 101ms, tests 12.62s, environment 0ms)\n\n"
+}

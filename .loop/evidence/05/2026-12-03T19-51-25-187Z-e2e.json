@@ -1,0 +1,11 @@
+{
+  "label": "e2e",
+  "command": "npx vitest run supabase/local-stack.test.ts supabase/config.test.ts worker/src/keep-alive.test.ts --reporter=verbose",
+  "cwd": "C:\\dev\\projects\\grimrank",
+  "commit": "7ea5acd722d16cf741762ff1a6ef24b1a94c4c95",
+  "exitCode": 0,
+  "timedOut": false,
+  "startedAt": "2026-12-03T19:51:25.187Z",
+  "durationMs": 16430,
+  "outputTail": "\n RUN  v4.1.12 C:/dev/projects/grimrank\n\n ✓ supabase/config.test.ts > config.toml uses project grimrank and ports 55320-55329 6ms\n ✓ worker/src/keep-alive.test.ts > scheduled ping posts keep_alive with the key and accepts 1 52ms\n ✓ worker/src/keep-alive.test.ts > scheduled ping throws on a bad reply and wrangler config has one daily cron 6ms\n ✓ supabase/local-stack.test.ts > password reset email lands in local mailpit 6231ms\n ✓ supabase/local-stack.test.ts > anon can call keep_alive and gets 1 5926ms\n\n Test Files  3 passed (3)\n      Tests  5 passed (5)\n   Start at  03:51:28\n   Duration  12.77s (transform 188ms, setup 0ms, import 324ms, tests 12.23s, environment 1ms)\n\n"
+}

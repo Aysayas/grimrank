@@ -1,0 +1,11 @@
+{
+  "label": "red-1f419fc",
+  "command": "bash -c npx supabase db reset --local && npx vitest run supabase/sets.test.ts",
+  "cwd": "C:\\dev\\projects\\grimrank\\.loop\\tmp\\red-1f419fc-7d9f9ef6",
+  "commit": "1f419fc6b6f42fc67e24f5197ac883d41966c638",
+  "exitCode": 1,
+  "timedOut": false,
+  "startedAt": "2026-12-03T21:15:54.874Z",
+  "durationMs": 62747,
+  "outputTail": "Warning: --local isn't needed (local is the default) and will be removed in v4\nTarget: local stack (127.0.0.1:55322)\nResetting local database...\nRecreating database...\nInitialising schema...\nSeeding globals from roles.sql...\nApplying migration 20261204000000_keep_alive.sql...\nApplying migration 20261204000001_exercises.sql...\nApplying migration 20261204000002_routines_sessions.sql...\nno files matched pattern: supabase/seed.sql\nRestarting containers...\nFinished supabase db reset.\n{\"version\":\"\",\"message\":\"Reset local database.\",\"target\":{\"kind\":\"local\",\"host\":\"127.0.0.1\",\"port\":55322}}\nA new version of Supabase CLI is available: v3.5.0 (currently installed v3.4.0)\nWe recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli\n\n RUN  v4.1.12 C:/dev/projects/grimrank/.loop/tmp/red-1f419fc-7d9f9ef6\n\n ❯ supabase/sets.test.ts (1 test | 1 failed) 6056ms\n   × session sets are private to their owner and upsert by id 6054ms\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  supabase/sets.test.ts > session sets are private to their owner and upsert by id\nAssertionError: owner inserts a set: expected 404 to be 201 // Object.is equality\n\n- Expected\n+ Received\n\n- 201\n+ 404\n\n ❯ supabase/sets.test.ts:53:48\n     51|   const set = { id: randomUUID(), session_id: sessionId, position: 0, …\n     52|   const insert = await fetch(`${rest}/session_set`, { method: 'POST', …\n     53|   expect(insert.status, 'owner inserts a set').toBe(201)\n       |                                                ^\n     54|   // A set queued offline and sent twice: upsert by id leaves one row.\n     55|   const again = await fetch(`${rest}/session_set`, { method: 'POST', h…\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\n\n Test Files  1 failed (1)\n      Tests  1 failed (1)\n   Start at  05:16:50\n   Duration  6.57s (transform 54ms, setup 0ms, import 98ms, tests 6.06s, environment 0ms)\n\n"
+}

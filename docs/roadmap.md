@@ -39,9 +39,9 @@ A public, social, game-style lifting app on the web: anyone signs up, logs worko
 
 ## Phases
 ### Phase 1 — Foundation (target: TBD)
-- [ ] New repo, new Supabase project, Gmail SMTP and keep-alive cron set up
-- [ ] Sign up / sign in / password reset, deployed on workers.dev, empty Status screen in the System Blue look
-- [ ] Privacy baseline in place from day one (no trackers, privacy page draft)
+- [x] New repo, new Supabase project, Gmail SMTP and keep-alive cron set up
+- [x] Sign up / sign in / password reset, deployed on workers.dev, empty Status screen in the System Blue look
+- [x] Privacy baseline in place from day one (no trackers, privacy page draft)
 - Demo: a stranger can create an account, reset the password through the local mailbox, and land on the empty Status screen.
 ### Phase 2 — Logging and routines
 - [ ] Build reusable routines from exercise templates; start a workout in one tap (a routine, the last session, or empty)

@@ -1,0 +1,11 @@
+{
+  "label": "demo-phase-1",
+  "command": "npm run demo:phase-1",
+  "cwd": "C:\\dev\\projects\\grimrank",
+  "commit": "7f840d96d223ac4c50efcc83411d368327d306ad",
+  "exitCode": 0,
+  "timedOut": false,
+  "startedAt": "2026-12-03T20:40:15.533Z",
+  "durationMs": 20125,
+  "outputTail": "\n> demo:phase-1\n> playwright test e2e/demo-phase-1.spec.ts\n\n\nRunning 1 test using 1 worker\n\n  ok 1 [chromium] › e2e\\demo-phase-1.spec.ts:34:1 › phase 1 demo: a stranger signs up, resets the password through the local mailbox and lands on the empty status screen (2.3s)\n\n  1 passed (12.6s)\n"
+}

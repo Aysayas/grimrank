@@ -7,5 +7,5 @@ export function smokeTwo(): 'two' {
 }
 
 export function smokeThree(): 'three' {
-  throw new Error('not implemented');
+  return 'three';
 }

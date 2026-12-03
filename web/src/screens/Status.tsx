@@ -1,14 +1,13 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../supabase.ts'
 import { navigate } from '../router.ts'
-import { credits, dayStreak, level, MUSCLES, muscleLabel, tier, totalXp, type MuscleMap, type ProgressSession } from '../progress.ts'
-import { loadProgress } from './History.tsx'
+import { muscleLabel, type Progress } from '../progress.ts'
 
 const QUEST_KEY = 'grimrank:quest'
 
 export function Status() {
-  const [sessions, setSessions] = useState<ProgressSession[]>([])
-  const [muscles, setMuscles] = useState<MuscleMap>({})
+  const [progress, setProgress] = useState<Progress | null>(null)
+  const [empty, setEmpty] = useState(false)
   const [routines, setRoutines] = useState<{ id: string; name: string }[]>([])
   const [picked, setPicked] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
@@ -16,10 +15,14 @@ export function Status() {
 
   useEffect(() => {
     let stale = false
-    Promise.all([loadProgress(), supabase.from('routine').select('id, name').order('created_at')]).then(([p, r]) => {
+    Promise.all([
+      supabase.rpc('progress', { tz: Intl.DateTimeFormat().resolvedOptions().timeZone }),
+      supabase.from('workout_session').select('id', { count: 'exact', head: true }).not('ended_at', 'is', null),
+      supabase.from('routine').select('id, name').order('created_at'),
+    ]).then(([p, f, r]) => {
       if (stale) return
-      setError(p.error ?? r.error?.message ?? null)
-      setSessions(p.sessions); setMuscles(p.muscles)
+      setError(p.error?.message ?? f.error?.message ?? r.error?.message ?? null)
+      setProgress(p.data as Progress | null); setEmpty(f.count === 0)
       const list = r.data ?? []
       setRoutines(list)
       const saved = localStorage.getItem(QUEST_KEY)
@@ -41,25 +44,24 @@ export function Status() {
     else navigate('/workout')
   }
 
-  const lv = level(totalXp(sessions))
-  const credit = credits(sessions, muscles)
-
   return (
     <main className="frame" data-testid="status-panel">
       <h1>STATUS</h1>
       {error && <p className="error" role="alert">{error}</p>}
-      {!sessions.length && <p data-testid="empty-state">Nothing logged yet. Your stats will show here.</p>}
-      <section className="card">
-        <h2>{`Level ${lv.level}`}</h2>
-        <p>{`${lv.into} / ${lv.next} XP`}</p>
-        <p>{`Day streak ${dayStreak(sessions.map((s) => s.started_at), new Date())}`}</p>
-      </section>
-      <section className="card">
-        <h2>Muscle ranks</h2>
-        <ul className="ranks">
-          {MUSCLES.map((m) => <li key={m} data-testid="muscle-rank">{`${muscleLabel(m)} ${tier(credit[m]) ?? '—'}`}</li>)}
-        </ul>
-      </section>
+      {empty && <p data-testid="empty-state">Nothing logged yet. Your stats will show here.</p>}
+      {progress && <>
+        <section className="card">
+          <h2>{`Level ${progress.level}`}</h2>
+          <p>{`${progress.xp_into} / ${progress.xp_next} XP`}</p>
+          <p>{`Day streak ${progress.streak}`}</p>
+        </section>
+        <section className="card">
+          <h2>Muscle ranks</h2>
+          <ul className="ranks">
+            {progress.ranks.map((r) => <li key={r.muscle} data-testid="muscle-rank">{`${muscleLabel(r.muscle)} ${r.tier ?? '—'}`}</li>)}
+          </ul>
+        </section>
+      </>}
       <section className="card" data-testid="quest-picker">
         <h2>Quests</h2>
         {routines.length ? <>

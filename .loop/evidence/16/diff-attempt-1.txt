@@ -1,0 +1,7 @@
+e2e/motivation.spec.ts
+supabase/checkins.test.ts
+supabase/migrations/20261204000005_checkins.sql
+web/orc.test.ts
+web/src/index.css
+web/src/orc.ts
+web/src/screens/Status.tsx

@@ -1,0 +1,11 @@
+{
+  "label": "red-7c5559a",
+  "command": "npx vitest run web/orc.test.ts",
+  "cwd": "C:\\dev\\projects\\grimrank\\.loop\\tmp\\red-7c5559a-73232f75",
+  "commit": "7c5559a8b484a74e194c25fa468908f7860addb1",
+  "exitCode": 1,
+  "timedOut": false,
+  "startedAt": "2026-12-03T23:23:10.895Z",
+  "durationMs": 3967,
+  "outputTail": "\n RUN  v4.1.12 C:/dev/projects/grimrank/.loop/tmp/red-7c5559a-73232f75\n\n ❯ |unit| web/orc.test.ts (1 test | 1 failed) 9ms\n   × orc prompt picks the message from days since training and streak 7ms\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  |unit| web/orc.test.ts > orc prompt picks the message from days since training and streak\nError: not implemented\n ❯ orcPrompt web/src/orc.ts:4:9\n      2|\n      3| export function orcPrompt(_: { days_since: number | null; streak: numb…\n      4|   throw new Error('not implemented')\n       |         ^\n      5| }\n      6|\n ❯ web/orc.test.ts:5:10\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\n\n Test Files  1 failed (1)\n      Tests  1 failed (1)\n   Start at  07:23:14\n   Duration  570ms (transform 62ms, setup 0ms, import 101ms, tests 9ms, environment 0ms)\n\n"
+}

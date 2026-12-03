@@ -9,3 +9,7 @@ export function smokeTwo(): 'two' {
 export function smokeThree(): 'three' {
   return 'three';
 }
+
+export function smokeFour(): 'four' {
+  return 'four';
+}

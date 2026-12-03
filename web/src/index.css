@@ -54,7 +54,7 @@ label {
   color: var(--color-muted);
 }
 
-input {
+input, select {
   padding: 10px;
   border: 1px solid var(--color-line);
   border-radius: 0;
@@ -65,7 +65,7 @@ input {
   text-transform: none;
 }
 
-input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--color-edge); outline-offset: 2px; }
+input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--color-edge); outline-offset: 2px; }
 
 button {
   padding: 10px;

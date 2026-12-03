@@ -1,0 +1,11 @@
+{
+  "label": "red-829b463",
+  "command": "npx playwright test e2e/reminders.spec.ts",
+  "cwd": "C:\\dev\\projects\\grimrank\\.loop\\tmp\\red-829b463-c460687f",
+  "commit": "829b4637c52e330a655bdecf10c5bf4d252c106f",
+  "exitCode": 1,
+  "timedOut": false,
+  "startedAt": "2026-12-03T23:48:05.150Z",
+  "durationMs": 24929,
+  "outputTail": "\nRunning 1 test using 1 worker\n\n  x  1 [chromium] › e2e\\reminders.spec.ts:39:1 › reminders turn on and off from status and explain when notifications are blocked (6.0s)\n\n\n  1) [chromium] › e2e\\reminders.spec.ts:39:1 › reminders turn on and off from status and explain when notifications are blocked \n\n    Error: expect(locator).toHaveAttribute(expected) failed\n\n    Locator: locator('link[rel=\"manifest\"]')\n    Expected: \"/manifest.webmanifest\"\n    Timeout: 5000ms\n    Error: element(s) not found\n\n    Call log:\n      - Expect \"toHaveAttribute\" locator('link[rel=\"manifest\"]') with timeout 5000ms\n      - waiting for locator('link[rel=\"manifest\"]')\n\n\n      42 |   await signUp(page)\n      43 |\n    > 44 |   await expect(page.locator('link[rel=\"manifest\"]')).toHaveAttribute('href', '/manifest.webmanifest')\n         |                                                      ^\n      45 |   await expect.poll(() => page.evaluate(async () => {\n      46 |     const reg = await navigator.serviceWorker.getRegistration('/')\n      47 |     return reg?.active ? reg.scope : null\n        at C:\\dev\\projects\\grimrank\\.loop\\tmp\\red-829b463-c460687f\\e2e\\reminders.spec.ts:44:54\n\n    Error Context: test-results\\reminders-reminders-turn-o-34cce-n-notifications-are-blocked-chromium\\error-context.md\n\n  1 failed\n    [chromium] › e2e\\reminders.spec.ts:39:1 › reminders turn on and off from status and explain when notifications are blocked \n"
+}

@@ -1,0 +1,11 @@
+{
+  "label": "red-829b463",
+  "command": "npx vitest run web/sw.test.ts",
+  "cwd": "C:\\dev\\projects\\grimrank\\.loop\\tmp\\red-829b463-64fc6eb5",
+  "commit": "829b4637c52e330a655bdecf10c5bf4d252c106f",
+  "exitCode": 1,
+  "timedOut": false,
+  "startedAt": "2026-12-03T23:46:44.455Z",
+  "durationMs": 4005,
+  "outputTail": "\n RUN  v4.1.12 C:/dev/projects/grimrank/.loop/tmp/red-829b463-64fc6eb5\n\n ❯ |unit| web/sw.test.ts (1 test | 1 failed) 17ms\n   × service worker shows the reminder and opens routines, and the manifest is installable 15ms\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  |unit| web/sw.test.ts > service worker shows the reminder and opens routines, and the manifest is installable\nAssertionError: expected [] to deeply equal ArrayContaining{…}\n\n- Expected\n+ Received\n\n- ArrayContaining [\n-   \"notificationclick\",\n-   \"push\",\n- ]\n+ []\n\n ❯ web/sw.test.ts:30:40\n     28| test('service worker shows the reminder and opens routines, and the ma…\n     29|   const { handlers, self, clients } = loadServiceWorker([])\n     30|   expect(Object.keys(handlers).sort()).toEqual(expect.arrayContaining(…\n       |                                        ^\n     31|\n     32|   const push = event({ data: null })\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\n\n Test Files  1 failed (1)\n      Tests  1 failed (1)\n   Start at  07:46:47\n   Duration  541ms (transform 62ms, setup 0ms, import 99ms, tests 17ms, environment 0ms)\n\n"
+}

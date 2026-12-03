@@ -1,0 +1,11 @@
+{
+  "label": "e2e",
+  "command": "npx playwright test",
+  "cwd": "C:\\dev\\projects\\grimrank",
+  "commit": "faa1ab92d54d435288bd812f6c90ab2ea21e802f",
+  "exitCode": 0,
+  "timedOut": false,
+  "startedAt": "2026-12-03T21:19:48.646Z",
+  "durationMs": 36855,
+  "outputTail": "\nRunning 18 tests using 5 workers\n\n  ok  1 [chromium] › e2e\\privacy.spec.ts:16:1 › privacy page states the draft privacy baseline (1.5s)\n  ok  2 [chromium] › e2e\\auth.spec.ts:41:1 › sign up lands on the empty status screen (1.9s)\n  ok  6 [chromium] › e2e\\privacy.spec.ts:31:1 › privacy page opens signed out and signed in (1.3s)\n  ok  3 [chromium] › e2e\\routines.spec.ts:63:1 › create a routine from exercise templates (2.8s)\n  ok  4 [chromium] › e2e\\workout.spec.ts:56:1 › log sets fast on the active session (3.5s)\n  ok  5 [chromium] › e2e\\demo-phase-1.spec.ts:34:1 › phase 1 demo: a stranger signs up, resets the password through the local mailbox and lands on the empty status screen (3.9s)\n  ok  7 [chromium] › e2e\\auth.spec.ts:47:1 › sign out then sign in, wrong password shows an error (2.0s)\n  ok 11 [chromium] › e2e\\auth.spec.ts:60:1 › signed-out visitor is sent from status to sign in (540ms)\n  ok  8 [chromium] › e2e\\privacy.spec.ts:42:1 › sign in, sign up and status link to the privacy page (1.7s)\n  ok  9 [chromium] › e2e\\routines.spec.ts:73:1 › start a workout from a routine or empty in one tap (2.1s)\n  ok 10 [chromium] › e2e\\workout.spec.ts:73:1 › rest timer counts down per exercise with sound and visual cue (2.2s)\n  ok 13 [chromium] › e2e\\privacy.spec.ts:56:1 › app makes no requests to third-party hosts (1.4s)\n  ok 14 [chromium] › e2e\\routines.spec.ts:86:1 › repeat last workout copies the last session (1.7s)\n  ok 12 [chromium] › e2e\\auth.spec.ts:65:1 › password reset through local mailpit sets a new password (2.6s)\n  ok 15 [chromium] › e2e\\workout.spec.ts:106:1 › rest time is set per exercise and kept (1.8s)\n  ok 17 [chromium] › e2e\\auth.spec.ts:89:1 › status screen uses the system blue look (821ms)\n  ok 18 [chromium] › e2e\\workout.spec.ts:123:1 › sets logged offline sync when back online (7.5s)\n  ok 16 [chromium] › e2e\\routines.spec.ts:101:1 › routines and sessions are private to their owner (9.0s)\n\n  18 passed (28.1s)\n"
+}

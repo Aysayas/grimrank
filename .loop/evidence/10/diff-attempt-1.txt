@@ -1,0 +1,5 @@
+e2e/workout.spec.ts
+supabase/migrations/20261204000003_session_sets.sql
+supabase/sets.test.ts
+web/src/outbox.ts
+web/src/screens/Workout.tsx

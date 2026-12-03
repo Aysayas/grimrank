@@ -1,0 +1,6 @@
+e2e/progress.spec.ts
+web/progress.test.ts
+web/src/index.css
+web/src/progress.ts
+web/src/screens/History.tsx
+web/src/screens/Status.tsx

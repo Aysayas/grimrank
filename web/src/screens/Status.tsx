@@ -1,7 +1,12 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { supabase } from '../supabase.ts'
 import { navigate } from '../router.ts'
 import { muscleLabel, type Progress } from '../progress.ts'
+import { orcPrompt } from '../orc.ts'
+
+type Checkin = { energy: number; soreness: number; plan_days: number }
+type Motivation = { days_since: number | null; week_start: string; week_days: number; checkin: Checkin | null }
+const SCALE = ['1', '2', '3', '4', '5']
 
 const QUEST_KEY = 'grimrank:quest'
 
@@ -12,17 +17,21 @@ export function Status() {
   const [picked, setPicked] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [motivation, setMotivation] = useState<Motivation | null>(null)
 
   useEffect(() => {
     let stale = false
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone
     Promise.all([
-      supabase.rpc('progress', { tz: Intl.DateTimeFormat().resolvedOptions().timeZone }),
+      supabase.rpc('progress', { tz }),
       supabase.from('workout_session').select('id', { count: 'exact', head: true }).not('ended_at', 'is', null),
       supabase.from('routine').select('id, name').order('created_at'),
-    ]).then(([p, f, r]) => {
+      supabase.rpc('motivation', { tz }),
+    ]).then(([p, f, r, m]) => {
       if (stale) return
-      setError(p.error?.message ?? f.error?.message ?? r.error?.message ?? null)
+      setError(p.error?.message ?? f.error?.message ?? r.error?.message ?? m.error?.message ?? null)
       setProgress(p.data as Progress | null); setEmpty(f.count === 0)
+      setMotivation(m.data as Motivation | null)
       const list = r.data ?? []
       setRoutines(list)
       const saved = localStorage.getItem(QUEST_KEY)
@@ -44,10 +53,44 @@ export function Status() {
     else navigate('/workout')
   }
 
+  async function saveCheckin(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    if (!motivation) return
+    const form = new FormData(e.currentTarget)
+    const checkin = { energy: Number(form.get('energy')), soreness: Number(form.get('soreness')), plan_days: Number(form.get('plan_days')) }
+    setBusy(true)
+    const { error: err } = await supabase.from('weekly_checkin').insert({ week_start: motivation.week_start, ...checkin })
+    setBusy(false)
+    if (err) setError(err.message)
+    else setMotivation({ ...motivation, checkin })
+  }
+
+  const prompt = motivation && orcPrompt({ days_since: motivation.days_since, streak: progress?.streak ?? 0 })
+
   return (
     <main className="frame" data-testid="status-panel">
       <h1>STATUS</h1>
       {error && <p className="error" role="alert">{error}</p>}
+      {prompt && <section className="card orc-card" data-testid="orc-prompt" data-kind={prompt.kind}>
+        <div className="orc-figure" role="img" aria-label="Orc">
+          <img src="/orc/front_base.webp" alt="" />
+          <img src="/orc/front_lines.webp" alt="" />
+        </div>
+        <p>{prompt.text}</p>
+      </section>}
+      {motivation && (motivation.checkin
+        ? <p data-testid="week-plan">{`This week ${motivation.week_days} / ${motivation.checkin.plan_days} days`}</p>
+        : <form className="card" data-testid="weekly-checkin" onSubmit={saveCheckin}>
+          <h2>Weekly check-in</h2>
+          {(['Energy', 'Soreness'] as const).map((g) => (
+            <div key={g} role="radiogroup" aria-label={g} className="scale">
+              <span>{g}</span>
+              {SCALE.map((v) => <label key={v} className="quest"><input type="radio" name={g.toLowerCase()} value={v} required />{v}</label>)}
+            </div>
+          ))}
+          <label>Days you plan to train<input type="number" name="plan_days" min={1} max={7} required /></label>
+          <button type="submit" disabled={busy}>Save check-in</button>
+        </form>)}
       {empty && <p data-testid="empty-state">Nothing logged yet. Your stats will show here.</p>}
       {progress && <>
         <section className="card">

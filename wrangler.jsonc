@@ -1,0 +1,7 @@
+{
+  "name": "grimrank",
+  "main": "worker/src/keep-alive.ts",
+  "compatibility_date": "2026-12-01",
+  // Daily keep-alive ping so the free Supabase project is not paused. Secrets: SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY.
+  "triggers": { "crons": ["0 3 * * *"] }
+}

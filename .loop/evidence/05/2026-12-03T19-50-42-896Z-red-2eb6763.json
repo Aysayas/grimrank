@@ -1,0 +1,11 @@
+{
+  "label": "red-2eb6763",
+  "command": "npx vitest run worker/src/keep-alive.test.ts",
+  "cwd": "C:\\dev\\projects\\grimrank\\.loop\\tmp\\red-2eb6763-df876ddf",
+  "commit": "2eb6763000aebf791da4fa3f9febe4c1429b54b3",
+  "exitCode": 1,
+  "timedOut": false,
+  "startedAt": "2026-12-03T19:50:42.896Z",
+  "durationMs": 4350,
+  "outputTail": "\n RUN  v4.1.12 C:/dev/projects/grimrank/.loop/tmp/red-2eb6763-df876ddf\n\n ❯ worker/src/keep-alive.test.ts (2 tests | 2 failed) 17ms\n   × scheduled ping posts keep_alive with the key and accepts 1 12ms\n   × scheduled ping throws on a bad reply and wrangler config has one daily cron 3ms\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  worker/src/keep-alive.test.ts > scheduled ping posts keep_alive with the key and accepts 1\nAssertionError: promise rejected \"Error: not implemented\" instead of resolving\n ❯ worker/src/keep-alive.test.ts:14:22\n     12|   const fetchMock = reply('1')\n     13|   vi.stubGlobal('fetch', fetchMock)\n     14|   await expect(run()).resolves.toBeUndefined()\n       |                      ^\n     15|   expect(fetchMock).toHaveBeenCalledTimes(1)\n     16|   const req = new Request(...(fetchMock.mock.calls[0] as unknown as [R…\n\nCaused by: Error: not implemented\n ❯ pingKeepAlive worker/src/keep-alive.ts:4:9\n ❯ Object.scheduled worker/src/keep-alive.ts:9:11\n ❯ run worker/src/keep-alive.test.ts:6:26\n ❯ worker/src/keep-alive.test.ts:14:16\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯\n\n FAIL  worker/src/keep-alive.test.ts > scheduled ping throws on a bad reply and wrangler config has one daily cron\nAssertionError: expected \"vi.fn()\" to be called 1 times, but got 0 times\n ❯ worker/src/keep-alive.test.ts:28:23\n     26|     vi.stubGlobal('fetch', fetchMock)\n     27|     await expect(run()).rejects.toThrow()\n     28|     expect(fetchMock).toHaveBeenCalledTimes(1)\n       |                       ^\n     29|   }\n     30|   // wrangler.jsonc allows // and /* */ comments and trailing commas\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯\n\n\n Test Files  1 failed (1)\n      Tests  2 failed (2)\n   Start at  03:50:46\n   Duration  617ms (transform 62ms, setup 0ms, import 110ms, tests 17ms, environment 0ms)\n\n"
+}

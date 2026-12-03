@@ -22,7 +22,8 @@ It wakes itself every one to two minutes and stops on its own when Phase 6's gat
 ## Pause, stop, resume
 
 - **Pause (gentle):** write `PAUSE` on the first line of `C:\SecondBrain\02-Projects\Grimrank\Loop\Instructions for the loop.md`. The loop finishes its current step, writes "paused at …" into Loop State, and stops waking.
-- **Hard stop:** press the Stop button in Claude Code at any time. Merged work is already pushed; unfinished work sits on its slice branch and Loop State names the step.
+- **Stop button:** it stops only the Driver's own turn. Helpers run as background agents while the Driver sits idle, so Stop usually lands on an idle session and the running helper finishes anyway. To stop the loop, use PAUSE: the Driver checks it before every helper launch. (Found in the 2026-12-04 hard-stop test.)
+- **Crash (PC restart, usage limit, killed process):** a helper can be cut off mid-edit. Merged work is already pushed; unfinished work sits on its slice branch and Loop State names the step. On resume the Driver resets the slice branch to the last recorded commit, cleans it, and redoes the step (tested 2026-12-04 with a faked cut-off Builder: a stray commit, a half edit and a stray file were all removed).
 - **Resume:** remove `PAUSE`, then say `continue` in the same session, or start a new session and run the same `/loop` line. The Driver checks the slice branch against the last recorded commit and either continues or resets the branch to it and redoes the step.
 
 ## Giving orders

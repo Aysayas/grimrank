@@ -1,0 +1,9 @@
+e2e/privacy.spec.ts
+web/privacy-guard.test.ts
+web/public/_headers
+web/src/App.tsx
+web/src/index.css
+web/src/screens/Privacy.tsx
+web/src/screens/SignIn.tsx
+web/src/screens/SignUp.tsx
+web/src/screens/Status.tsx

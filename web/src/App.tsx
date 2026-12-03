@@ -10,8 +10,9 @@ import { Status } from './screens/Status.tsx'
 import { Privacy } from './screens/Privacy.tsx'
 import { Routines } from './screens/Routines.tsx'
 import { Workout } from './screens/Workout.tsx'
+import { Exercises } from './screens/Exercises.tsx'
 
-const SIGNED_IN_ONLY = ['/status', '/routines', '/workout']
+const SIGNED_IN_ONLY = ['/status', '/routines', '/workout', '/exercises']
 
 export function App() {
   const path = usePath()
@@ -39,6 +40,7 @@ export function App() {
     case '/privacy': return <Privacy />
     case '/routines': return <Routines />
     case '/workout': return <Workout />
+    case '/exercises': return <Exercises />
     default: return <main className="frame"><h1>Not found</h1><a href="/sign-in">Sign in</a></main>
   }
 }

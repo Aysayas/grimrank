@@ -75,6 +75,9 @@ describe('role prompts', () => {
     expect(md).toMatch(/replace it instead of adding another/)
     expect(md).toContain('Never append to or edit a `Loop/Progress/* Phase * gate.md` note.')
   })
+  it('scribe writes notes with file tools, never through the shell', () => {
+    expect(read('scribe')).toMatch(/Never write note text through a shell command.*Write and Edit file tools/)
+  })
   it('builder cannot rewrite what the Checker reads', () => {
     const md = read('builder')
     expect(md).toContain('Never edit Goal, Acceptance or Tests in the slice note (including the `Re-red pending:` line); only the Planner writes them.')

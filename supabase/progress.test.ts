@@ -143,7 +143,7 @@ test("day streak follows the 4-day gap rule in the caller's time zone", async ()
     for (const d of daysAgo) await session(h, { sets: [bench], started: `now() - interval '${d} days'`, ended: `now() - interval '${d} days' + interval '1 minute'` })
     return (await rpc(h, 'progress', { tz: 'UTC' })).body as { streak?: number } | null
   }
-  expect((await streak('gap3', [10, 7, 0]))?.streak, '3-day gap keeps the run').toBe(11)
+  expect((await streak('gap3', [6, 3, 0]))?.streak, '3-day gap keeps the run').toBe(7)
   expect((await streak('gap4', [4, 0]))?.streak, '4-day gap starts a new run').toBe(1)
   expect((await streak('lapsed', [4]))?.streak, 'last training day 4 days ago').toBe(0)
 

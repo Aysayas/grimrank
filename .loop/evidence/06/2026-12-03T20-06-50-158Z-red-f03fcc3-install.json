@@ -1,0 +1,11 @@
+{
+  "label": "red-f03fcc3-install",
+  "command": "npm ci",
+  "cwd": "C:\\dev\\projects\\grimrank\\.loop\\tmp\\red-f03fcc3-a9582156",
+  "commit": "f03fcc331b5ccea110af0141638d8de8b92ad7fc",
+  "exitCode": 0,
+  "timedOut": false,
+  "startedAt": "2026-12-03T20:06:50.158Z",
+  "durationMs": 6871,
+  "outputTail": "\nadded 60 packages, and audited 61 packages in 6s\n\n21 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\n"
+}

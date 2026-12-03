@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { supabase } from '../supabase.ts'
 import { enqueue, flush, pending, readCache, writeCache, type SetRow } from '../outbox.ts'
 
-type Ex = { position: number; rest_seconds: number; exercise: { name: string } }
+type Ex = { position: number; rest_seconds: number; exercise: { id: string; name: string } }
 type Active = { id: string; session_exercise: Ex[] }
 type Loaded = { id: string; session_exercise: (Ex & { session_set: Omit<SetRow, 'session_id'>[] })[] }
 type Cache = { active: Active | null; sets: SetRow[] }
@@ -41,7 +41,7 @@ export function Workout() {
       if (cached) { setActive(cached.active); setSets(cached.sets) }
       await sync()
       const { data, error: err } = await supabase.from('workout_session')
-        .select('id, session_exercise(position, rest_seconds, exercise(name), session_set(id, position, set_number, weight_kg, reps))')
+        .select('id, session_exercise(position, rest_seconds, exercise(id, name), session_set(id, position, set_number, weight_kg, reps))')
         .is('ended_at', null).order('started_at', { ascending: false }).order('position', { referencedTable: 'session_exercise' })
         .limit(1).maybeSingle()
       if (stale) return
@@ -128,6 +128,7 @@ function Card({ ex, sets, onLog, onRest }: { ex: Ex; sets: SetRow[]; onLog: (wei
   return (
     <section className="card" data-testid="session-exercise">
       <h2>{ex.exercise.name}</h2>
+      <p><a href={`/exercises?id=${encodeURIComponent(ex.exercise.id)}`}>Form guide</a></p>
       <ol data-testid="sets">
         {sets.map((s) => <li key={s.id}>{`${s.set_number} · ${s.weight_kg === null ? 'BW' : `${s.weight_kg} kg`} × ${s.reps}`}</li>)}
       </ol>

@@ -33,6 +33,5 @@ test('scheduled ping throws on a bad reply and wrangler config has one daily cro
   const config = JSON.parse(text) as { name: string; main: string; triggers?: { crons?: string[] } }
   expect(config.name).toBe('grimrank')
   expect(config.main).toBe('worker/src/keep-alive.ts')
-  expect(config.triggers?.crons).toHaveLength(1)
-  expect(config.triggers!.crons![0]).toMatch(/^\d{1,2} \d{1,2} \* \* \*$/)
+  expect([...(config.triggers?.crons ?? [])].sort()).toEqual(['0 * * * *', '0 3 * * *'])
 })

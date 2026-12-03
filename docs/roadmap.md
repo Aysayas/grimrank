@@ -44,10 +44,10 @@ A public, social, game-style lifting app on the web: anyone signs up, logs worko
 - [x] Privacy baseline in place from day one (no trackers, privacy page draft)
 - Demo: a stranger can create an account, reset the password through the local mailbox, and land on the empty Status screen.
 ### Phase 2 — Logging and routines
-- [ ] Build reusable routines from exercise templates; start a workout in one tap (a routine, the last session, or empty)
-- [ ] Clean active-session screen: log sets fast, per-exercise rest timers (sound + visual cue); works offline
-- [ ] Exercise library with form guides (orc muscle highlight + how-to steps per exercise)
-- [ ] Session summary: total volume, duration, PRs and per-exercise details; training history
+- [x] Build reusable routines from exercise templates; start a workout in one tap (a routine, the last session, or empty)
+- [x] Clean active-session screen: log sets fast, per-exercise rest timers (sound + visual cue); works offline
+- [x] Exercise library with form guides (orc muscle highlight + how-to steps per exercise)
+- [x] Session summary: total volume, duration, PRs and per-exercise details; training history
 - Demo: log a full workout from a routine start to finish, offline in the middle, and see the summary and history.
 ### Phase 3 — Ranks, quests and motivation
 - [ ] Muscles rank up F→DX from real logs; quest picker, session-end reward, level-ups, streaks

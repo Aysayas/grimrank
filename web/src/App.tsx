@@ -1,0 +1,36 @@
+import { useEffect, useState } from 'react'
+import type { Session } from '@supabase/supabase-js'
+import { supabase } from './supabase.ts'
+import { navigate, usePath } from './router.ts'
+import { SignUp } from './screens/SignUp.tsx'
+import { SignIn } from './screens/SignIn.tsx'
+import { ForgotPassword } from './screens/ForgotPassword.tsx'
+import { ResetPassword } from './screens/ResetPassword.tsx'
+import { Status } from './screens/Status.tsx'
+
+export function App() {
+  const path = usePath()
+  const [session, setSession] = useState<Session | null | undefined>(undefined)
+
+  useEffect(() => {
+    const { data } = supabase.auth.onAuthStateChange((_event, s) => setSession(s))
+    return () => data.subscription.unsubscribe()
+  }, [])
+
+  const target = session === undefined ? null
+    : path === '/status' && !session ? '/sign-in'
+    : (path === '/' || path === '/sign-in' || path === '/sign-up') && session ? '/status'
+    : path === '/' ? '/sign-in'
+    : null
+  useEffect(() => { if (target) navigate(target) }, [target])
+
+  if (session === undefined || target) return null
+  switch (path) {
+    case '/sign-up': return <SignUp />
+    case '/sign-in': return <SignIn />
+    case '/forgot-password': return <ForgotPassword />
+    case '/reset-password': return <ResetPassword />
+    case '/status': return <Status />
+    default: return <main className="frame"><h1>Not found</h1><a href="/sign-in">Sign in</a></main>
+  }
+}

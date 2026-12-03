@@ -2,6 +2,8 @@
   "name": "grimrank",
   "main": "worker/src/keep-alive.ts",
   "compatibility_date": "2026-12-01",
+  // Serves the built web app; unknown paths get index.html so client routes like /status load.
+  "assets": { "directory": "./web/dist", "not_found_handling": "single-page-application" },
   // Daily keep-alive ping so the free Supabase project is not paused. Secrets: SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY.
   "triggers": { "crons": ["0 3 * * *"] }
 }

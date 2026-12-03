@@ -1,0 +1,11 @@
+{
+  "label": "e2e",
+  "command": "npm run e2e",
+  "cwd": "C:\\dev\\projects\\grimrank",
+  "commit": "e8071fe4d93b9036760a1833550b852d06eccc3f",
+  "exitCode": 0,
+  "timedOut": false,
+  "startedAt": "2026-12-03T20:10:54.546Z",
+  "durationMs": 23740,
+  "outputTail": "\n> e2e\n> playwright test\n\n\nRunning 5 tests using 1 worker\n\n  ok 1 [chromium] › e2e\\auth.spec.ts:41:1 › sign up lands on the empty status screen (1.2s)\n  ok 2 [chromium] › e2e\\auth.spec.ts:47:1 › sign out then sign in, wrong password shows an error (1.6s)\n  ok 3 [chromium] › e2e\\auth.spec.ts:60:1 › signed-out visitor is sent from status to sign in (424ms)\n  ok 4 [chromium] › e2e\\auth.spec.ts:65:1 › password reset through local mailpit sets a new password (2.2s)\n  ok 5 [chromium] › e2e\\auth.spec.ts:89:1 › status screen uses the system blue look (757ms)\n\n  5 passed (16.0s)\n"
+}

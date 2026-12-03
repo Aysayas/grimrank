@@ -1,0 +1,11 @@
+{
+  "label": "e2e-miss",
+  "command": "npm run demo:phase-1",
+  "cwd": "C:\\dev\\projects\\grimrank",
+  "commit": "c2ef6bfffb658abe812f1bff5aff94a37b600867",
+  "exitCode": 1,
+  "timedOut": false,
+  "startedAt": "2026-12-03T20:34:39.575Z",
+  "durationMs": 18494,
+  "outputTail": "\n> demo:phase-1\n> playwright test e2e/demo-phase-1.spec.ts\n\n\nRunning 1 test using 1 worker\n\n  x  1 [chromium] › e2e\\demo-phase-1.spec.ts:34:1 › phase 1 demo: a stranger signs up, resets the password through the local mailbox and lands on the empty status screen (1.4s)\n\n\n  1) [chromium] › e2e\\demo-phase-1.spec.ts:34:1 › phase 1 demo: a stranger signs up, resets the password through the local mailbox and lands on the empty status screen \n\n    Error: apiRequestContext.get: connect ECONNREFUSED 127.0.0.1:9\n    Call log:\n      - → GET http://127.0.0.1:9/api/v1/search?query=to%3Ademo-1796330095641-m6vfkd%40example.com\n        - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36\n        - accept: */*\n        - accept-encoding: gzip,deflate,br\n\n\n      21 |   let id = ''\n      22 |   await expect.poll(async () => {\n    > 23 |     const res = await request.get(`${MAILPIT}/api/v1/search?query=${encodeURIComponent(`to:${email}`)}`)\n         |                               ^\n      24 |     const body = (await res.json()) as { messages: { ID: string }[] }\n      25 |     id = body.messages[0]?.ID ?? ''\n      26 |     return id\n        at expect.poll.timeout (C:\\dev\\projects\\grimrank\\e2e\\demo-phase-1.spec.ts:23:31)\n        at resetLink (C:\\dev\\projects\\grimrank\\e2e\\demo-phase-1.spec.ts:22:3)\n        at C:\\dev\\projects\\grimrank\\e2e\\demo-phase-1.spec.ts:48:19\n\n    Error Context: test-results\\demo-phase-1-phase-1-demo--97f1d--on-the-empty-status-screen-chromium\\error-context.md\n\n  1 failed\n    [chromium] › e2e\\demo-phase-1.spec.ts:34:1 › phase 1 demo: a stranger signs up, resets the password through the local mailbox and lands on the empty status screen \n"
+}

@@ -7,6 +7,7 @@
     "typecheck": "tsc --noEmit",
     "dev": "vite --config web/vite.config.ts",
     "e2e": "playwright test",
+    "demo:phase-1": "playwright test e2e/demo-phase-1.spec.ts",
     "build": "vite build --config web/vite.config.ts"
   },
   "devDependencies": {

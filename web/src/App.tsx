@@ -14,8 +14,9 @@ import { Exercises } from './screens/Exercises.tsx'
 import { History } from './screens/History.tsx'
 import { Dashboard } from './screens/Dashboard.tsx'
 import { Body } from './screens/Body.tsx'
+import { Profile } from './screens/Profile.tsx'
 
-const SIGNED_IN_ONLY = ['/status', '/routines', '/workout', '/exercises', '/history', '/dashboard', '/body']
+const SIGNED_IN_ONLY = ['/status', '/routines', '/workout', '/exercises', '/history', '/dashboard', '/body', '/profile']
 
 export function App() {
   const path = usePath()
@@ -47,6 +48,7 @@ export function App() {
     case '/history': return <History />
     case '/dashboard': return <Dashboard />
     case '/body': return <Body />
+    case '/profile': return <Profile />
     default: return <main className="frame"><h1>Not found</h1><a href="/sign-in">Sign in</a></main>
   }
 }

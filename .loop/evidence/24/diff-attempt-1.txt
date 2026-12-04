@@ -1,0 +1,7 @@
+e2e/friends.spec.ts
+supabase/migrations/20261204000009_social.sql
+supabase/social.test.ts
+web/src/App.tsx
+web/src/index.css
+web/src/screens/Profile.tsx
+web/src/screens/Status.tsx

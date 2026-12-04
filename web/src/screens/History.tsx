@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { supabase } from '../supabase.ts'
 import { durationMinutes, prs, setLine, volume, type SummarySet } from '../summary.ts'
 import { muscleLabel, type Reward } from '../progress.ts'
+import { cardLines, drawCard } from '../share-card.ts'
 
 type SetRow = { set_number: number; weight_kg: number | null; reps: number }
 type Ex = { position: number; exercise: { id: string; name: string }; session_set: SetRow[] }
@@ -108,6 +109,10 @@ function Summary({ id }: { id: string }) {
             ? <ul>{records.map((p) => <li key={p.exercise}>{`${p.exercise} · ${p.weight_kg} kg`}</li>)}</ul>
             : <p>No PRs this time</p>}
         </section>
+        {session.ended_at && <ShareCard lines={cardLines({
+          title: title(session), date: day(session), minutes: minutes(session), volume: volume(allSets(session)),
+          sets: allSets(session).length, prs: records, reward: rew,
+        })} fileName={`grimrank-workout-${new Date(session.started_at).toLocaleDateString('en-CA')}.png`} />}
         {session.session_exercise.map((x) => (
           <section key={x.position} className="card" data-testid="summary-exercise">
             <h2>{x.exercise.name}</h2>
@@ -118,5 +123,39 @@ function Summary({ id }: { id: string }) {
       </>}
       <p><a href="/history">All workouts</a></p>
     </main>
+  )
+}
+
+// Drawn on the device from the summary on screen; nothing is uploaded.
+function ShareCard({ lines, fileName }: { lines: string[]; fileName: string }) {
+  const [card, setCard] = useState<{ url: string; file: File } | null>(null)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => () => { if (card) URL.revokeObjectURL(card.url) }, [card])
+
+  const make = async () => {
+    setBusy(true); setError(null)
+    try {
+      const blob = await drawCard(lines)
+      setCard({ url: URL.createObjectURL(blob), file: new File([blob], fileName, { type: 'image/png' }) })
+    } catch (e) { setError((e as Error).message) } finally { setBusy(false) }
+  }
+  const canShare = !!card && typeof navigator.canShare === 'function' && navigator.canShare({ files: [card.file] })
+  const share = () => card && navigator.share({ files: [card.file], title: 'Grimrank workout' }).catch(() => {})
+
+  return (
+    <section className="card share-card">
+      <h2>Share card</h2>
+      <button type="button" onClick={make} disabled={busy}>Make share card</button>
+      {error && <p className="error" role="alert">{error}</p>}
+      {card && <>
+        <img src={card.url} alt="Workout share card" data-testid="share-card" />
+        <p className="share-actions">
+          <a href={card.url} download={fileName}>Download card</a>
+          {canShare && <button type="button" onClick={share}>Share</button>}
+        </p>
+      </>}
+    </section>
   )
 }

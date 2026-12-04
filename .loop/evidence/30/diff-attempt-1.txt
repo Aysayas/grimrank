@@ -1,0 +1,5 @@
+e2e/share-card.spec.ts
+web/share-card.test.ts
+web/src/index.css
+web/src/screens/History.tsx
+web/src/share-card.ts

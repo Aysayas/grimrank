@@ -1,0 +1,11 @@
+{
+  "label": "red-1602678",
+  "command": "npx vitest run scripts/demo-phase-5.test.ts -t demo:phase-5 runs the phase 5 demo and passes against local",
+  "cwd": "C:\\dev\\projects\\grimrank\\.loop\\tmp\\red-1602678-96d15230",
+  "commit": "16026784961e0dd8a4dc006c2c0cf57115eafc69",
+  "exitCode": 1,
+  "timedOut": false,
+  "startedAt": "2026-12-04T05:42:21.386Z",
+  "durationMs": 5350,
+  "outputTail": "\n RUN  v4.1.12 C:/dev/projects/grimrank/.loop/tmp/red-1602678-96d15230\n\n ❯ |demos| scripts/demo-phase-5.test.ts (2 tests | 1 failed | 1 skipped) 995ms\n   × demo:phase-5 runs the phase 5 demo and passes against local 993ms\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  |demos| scripts/demo-phase-5.test.ts > demo:phase-5 runs the phase 5 demo and passes against local\nAssertionError: npm error Missing script: \"demo:phase-5\"\nnpm error\nnpm error Did you mean one of these?\nnpm error   npm run demo:phase-1 # run the \"demo:phase-1\" package script\nnpm error   npm run demo:phase-2 # run the \"demo:phase-2\" package script\nnpm error   npm run demo:phase-3 # run the \"demo:phase-3\" package script\nnpm error\nnpm error To see a list of scripts, run:\nnpm error   npm run\nnpm error A complete log of this run can be found in: C:\\Users\\Isaiah James\\AppData\\Local\\npm-cache\\_logs\\2026-12-04T05_42_26_264Z-debug-0.log\n: expected 1 to be +0 // Object.is equality\n\n- Expected\n+ Received\n\n- 0\n+ 1\n\n ❯ scripts/demo-phase-5.test.ts:22:24\n     20| test('demo:phase-5 runs the phase 5 demo and passes against local', ()…\n     21|   const { code, output } = runDemo()\n     22|   expect(code, output).toBe(0)\n       |                        ^\n     23|   expect(output).toContain(DEMO_TITLE)\n     24|   expect(output).toMatch(/\\b1 passed\\b/)\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\n\n Test Files  1 failed (1)\n      Tests  1 failed | 1 skipped (2)\n   Start at  13:42:25\n   Duration  1.59s (transform 55ms, setup 0ms, import 92ms, tests 995ms, environment 0ms)\n\n"
+}

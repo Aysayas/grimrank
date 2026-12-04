@@ -1,0 +1,9 @@
+e2e/body.spec.ts
+supabase/body.test.ts
+supabase/migrations/20261204000008_body.sql
+web/body.test.ts
+web/src/App.tsx
+web/src/body.ts
+web/src/index.css
+web/src/screens/Body.tsx
+web/src/screens/Status.tsx

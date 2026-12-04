@@ -1,0 +1,11 @@
+{
+  "label": "red-384b894",
+  "command": "npx vitest run scripts/demo-phase-3.test.ts",
+  "cwd": "C:\\dev\\projects\\grimrank\\.loop\\tmp\\red-384b894-a665cdb3",
+  "commit": "384b894954392eb5255c0d8f0eab7f2fb98e28ce",
+  "exitCode": 0,
+  "timedOut": false,
+  "startedAt": "2026-12-04T00:17:30.845Z",
+  "durationMs": 48814,
+  "outputTail": "\n RUN  v4.1.12 C:/dev/projects/grimrank/.loop/tmp/red-384b894-a665cdb3\n\n\n Test Files  1 passed (1)\n      Tests  2 passed (2)\n   Start at  08:17:34\n   Duration  45.40s (transform 54ms, setup 0ms, import 90ms, tests 44.86s, environment 0ms)\n\n"
+}

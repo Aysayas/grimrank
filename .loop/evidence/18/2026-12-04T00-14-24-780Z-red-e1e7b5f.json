@@ -1,0 +1,11 @@
+{
+  "label": "red-e1e7b5f",
+  "command": "npx vitest run supabase/checkins.test.ts -t motivation returns only this week's own check-in and is closed to anon",
+  "cwd": "C:\\dev\\projects\\grimrank\\.loop\\tmp\\red-e1e7b5f-4b71b516",
+  "commit": "e1e7b5f1fa54484f234f927d74f35deb4019e1fa",
+  "exitCode": 1,
+  "timedOut": false,
+  "startedAt": "2026-12-04T00:14:24.780Z",
+  "durationMs": 10767,
+  "outputTail": "\n RUN  v4.1.12 C:/dev/projects/grimrank/.loop/tmp/red-e1e7b5f-4b71b516\n\n ❯ |unit| supabase/checkins.test.ts (3 tests | 1 failed | 2 skipped) 890ms\n   × motivation returns only this week's own check-in and is closed to anon 887ms\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  |unit| supabase/checkins.test.ts > motivation returns only this week's own check-in and is closed to anon\nAssertionError: expected { checkin: { energy: 4, …(2) }, …(3) } to match object { days_since: +0, week_days: 1, …(1) }\n(1 matching property omitted from actual)\n\n- Expected\n+ Received\n\n@@ -2,8 +2,8 @@\n    \"checkin\": {\n      \"energy\": 4,\n      \"plan_days\": 5,\n      \"soreness\": 2,\n    },\n-   \"days_since\": 0,\n+   \"days_since\": 1,\n    \"week_days\": 1,\n  }\n\n ❯ supabase/checkins.test.ts:159:21\n    157|   const mine = await rpc(a.h, 'motivation', { tz: 'UTC' })\n    158|   expect(mine.status).toBe(200)\n    159|   expect(mine.body).toMatchObject({ days_since: 0, week_days: 1, check…\n       |                     ^\n    160|\n    161|   const lastWeekOnly = await signUp('motivation-lastweek')\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\n\n Test Files  1 failed (1)\n      Tests  1 failed | 2 skipped (3)\n   Start at  08:14:27\n   Duration  7.42s (transform 66ms, setup 0ms, import 6.08s, tests 890ms, environment 0ms)\n\n"
+}

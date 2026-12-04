@@ -1,0 +1,11 @@
+{
+  "label": "red-384b894",
+  "command": "npx vitest run supabase/checkins.test.ts",
+  "cwd": "C:\\dev\\projects\\grimrank\\.loop\\tmp\\red-384b894-9d623476",
+  "commit": "384b894954392eb5255c0d8f0eab7f2fb98e28ce",
+  "exitCode": 0,
+  "timedOut": false,
+  "startedAt": "2026-12-04T00:17:15.531Z",
+  "durationMs": 14111,
+  "outputTail": "\n RUN  v4.1.12 C:/dev/projects/grimrank/.loop/tmp/red-384b894-9d623476\n\n\n Test Files  1 passed (1)\n      Tests  3 passed (3)\n   Start at  08:17:18\n   Duration  10.88s (transform 80ms, setup 0ms, import 6.07s, tests 4.32s, environment 0ms)\n\n"
+}

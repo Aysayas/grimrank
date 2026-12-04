@@ -2,6 +2,7 @@ import { execSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { expect, test } from 'vitest'
+import { clearOfHour } from './test-clock'
 
 const repo = fileURLToPath(new URL('..', import.meta.url))
 
@@ -70,10 +71,13 @@ async function insertCheckin(h: Headers, row: object): Promise<number> {
   return (await fetch(`${rest}/weekly_checkin`, { method: 'POST', headers: h, body: JSON.stringify(row) })).status
 }
 
-// UTC calendar dates as YYYY-MM-DD.
+// UTC calendar dates as YYYY-MM-DD, from the database clock read at the start of each date-based test.
 const DAY = 86_400_000
+// Longer than any test below runs, so no whole UTC hour (date, week or zone edge) passes mid-test.
+const MARGIN = 90_000
+let dbNow = 0
 const isoDate = (ms: number) => new Date(ms).toISOString().slice(0, 10)
-const todayUtc = () => Date.parse(isoDate(Date.now()))
+const todayUtc = () => Date.parse(isoDate(dbNow))
 // Monday of the UTC week `weeksAgo` weeks back.
 const mondayUtc = (weeksAgo = 0) => {
   const t = todayUtc()
@@ -83,6 +87,7 @@ const mondayUtc = (weeksAgo = 0) => {
 type Motivation = { days_since: number | null; week_start: string; week_days: number; checkin: { energy: number; soreness: number; plan_days: number } | null }
 
 test('weekly check-ins are one per week and private to their owner', async () => {
+  dbNow = await clearOfHour(MARGIN)
   const a = await signUp('checkin-owner')
   const monday = mondayUtc()
   expect(await insertCheckin(a.h, { week_start: monday, energy: 3, soreness: 2, plan_days: 4 })).toBe(201)
@@ -115,9 +120,10 @@ test('weekly check-ins are one per week and private to their owner', async () =>
   expect((await fetch(`${rest}/weekly_checkin?select=week_start`, { headers: anon })).status, 'anon read refused').toBeGreaterThanOrEqual(400)
   expect(await insertCheckin(anon, { owner: a.id, week_start: mondayUtc(1), energy: 3, soreness: 2, plan_days: 4 }), 'anon insert refused').toBeGreaterThanOrEqual(400)
   expect(psql(`select count(*) from public.weekly_checkin where owner = '${a.id}'`)).toBe('1')
-}, 60_000)
+}, 60_000 + MARGIN)
 
 test("motivation counts days since training and this week's training days in the caller's time zone", async () => {
+  dbNow = await clearOfHour(MARGIN)
   const fresh = await signUp('motivation-fresh')
   const empty = await rpc(fresh.h, 'motivation', { tz: 'UTC' })
   expect(empty.status).toBe(200)
@@ -135,9 +141,9 @@ test("motivation counts days since training and this week's training days in the
   expect(m.status).toBe(200)
   expect(m.body).toEqual({ days_since: 2, week_start: monday, week_days: weekDays, checkin: null })
 
-  // Whole-hour zones picked now: one where local time is 00:xx (an hour ago was yesterday), one at 02:00-22:59.
+  // Whole-hour zones picked from the database clock: one where local time is 00:xx (an hour ago was yesterday), one at 02:00-22:59.
   const zones = Array.from({ length: 27 }, (_, i) => i - 14).map((n) => (n === 0 ? 'Etc/GMT' : `Etc/GMT${n > 0 ? '+' : '-'}${Math.abs(n)}`))
-  const hour = (tz: string) => Number(new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', hourCycle: 'h23' }).format(new Date()))
+  const hour = (tz: string) => Number(new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', hourCycle: 'h23' }).format(new Date(dbNow)))
   const midnight = zones.find((tz) => hour(tz) === 0)
   const daytime = zones.find((tz) => hour(tz) >= 2 && hour(tz) <= 22)
   expect(midnight && daytime, 'zones found').toBeTruthy()
@@ -146,9 +152,10 @@ test("motivation counts days since training and this week's training days in the
   await session(late.h, { exercise: bench, started: "now() - interval '1 hour'", ended: "now() - interval '50 minutes'" })
   expect(((await rpc(late.h, 'motivation', { tz: midnight })).body as Motivation | null)?.days_since, `${midnight}: yesterday`).toBe(1)
   expect(((await rpc(late.h, 'motivation', { tz: daytime })).body as Motivation | null)?.days_since, `${daytime}: today`).toBe(0)
-}, 120_000)
+}, 120_000 + MARGIN)
 
 test("motivation returns only this week's own check-in and is closed to anon", async () => {
+  dbNow = await clearOfHour(MARGIN)
   const a = await signUp('motivation-checkin')
   const bench = await exerciseId(a.h, 'Bench Press')
   await session(a.h, { exercise: bench, started: "(date_trunc('day', now() at time zone 'UTC') at time zone 'UTC')", ended: 'now()' })
@@ -171,4 +178,4 @@ test("motivation returns only this week's own check-in and is closed to anon", a
 
   expect((await rpc(anon, 'motivation', { tz: 'UTC' })).status, 'anon motivation refused').toBeGreaterThanOrEqual(400)
   expect(psql("select count(*) || ':' || bool_or(prosecdef)::text from pg_proc where pronamespace = 'public'::regnamespace and proname = 'motivation'")).toBe('1:false')
-}, 60_000)
+}, 60_000 + MARGIN)

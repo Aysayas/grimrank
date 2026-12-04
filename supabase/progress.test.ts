@@ -2,6 +2,7 @@ import { execSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { expect, test } from 'vitest'
+import { clearOfHour } from './test-clock'
 
 const repo = fileURLToPath(new URL('..', import.meta.url))
 const MUSCLES = [
@@ -136,7 +137,11 @@ test('session reward matches slice 14 for each finished session', async () => {
   expect(unfinished.body).toBeNull()
 }, 60_000)
 
+// Longer than the streak test runs, so neither UTC midnight nor Manila midnight (16:00 UTC) passes mid-test.
+const MARGIN = 90_000
+
 test("day streak follows the 4-day gap rule in the caller's time zone", async () => {
+  await clearOfHour(MARGIN)
   const streak = async (tag: string, daysAgo: number[]) => {
     const h = await signUp(`progress-streak-${tag}`)
     const bench = await exerciseId(h, 'Bench Press')
@@ -154,7 +159,7 @@ test("day streak follows the 4-day gap rule in the caller's time zone", async ()
   await session(h, { sets: [bench], started: late, ended: `${late} + interval '1 minute'` })
   expect(psql(`select to_char(${late} at time zone 'UTC', 'HH24:MI')`)).toBe('23:30')
   expect(((await rpc(h, 'progress', { tz: 'Asia/Manila' })).body as { streak?: number } | null)?.streak).toBe(1)
-}, 120_000)
+}, 120_000 + MARGIN)
 
 test('progress is read through rls and cannot be written by the user', async () => {
   const { s1 } = await pushUser()

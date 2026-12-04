@@ -1,0 +1,11 @@
+{
+  "label": "red-cfa9663",
+  "command": "npx vitest run supabase/checkins.test.ts",
+  "cwd": "C:\\dev\\projects\\grimrank\\.loop\\tmp\\red-cfa9663-d9f74c0f",
+  "commit": "cfa9663cca87221902bb4a1397515938f120f7e8",
+  "exitCode": 0,
+  "timedOut": false,
+  "startedAt": "2026-12-04T00:34:48.386Z",
+  "durationMs": 14146,
+  "outputTail": "\n RUN  v4.1.12 C:/dev/projects/grimrank/.loop/tmp/red-cfa9663-d9f74c0f\n\n\n Test Files  1 passed (1)\n      Tests  3 passed (3)\n   Start at  08:34:51\n   Duration  10.90s (transform 68ms, setup 0ms, import 5.92s, tests 4.51s, environment 0ms)\n\n"
+}

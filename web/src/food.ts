@@ -33,6 +33,8 @@ export function dishPer100g(ingredients: readonly DishIngredient[]): Nutrition |
 }
 
 // The Food screen's source label; a custom food whose id is in dishIds (it has a recipe) is a Dish.
-export function foodSourceLabel(_source: string, _ref: string | null, _dishIds: ReadonlySet<string>): string {
-  throw new Error('not implemented')
+const SOURCE_LABEL: Record<string, string> = { off: 'Open Food Facts', usda: 'USDA', ph: 'Filipino list (USDA)', custom: 'Custom' }
+
+export function foodSourceLabel(source: string, ref: string | null, dishIds: ReadonlySet<string>): string {
+  return source === 'custom' && ref !== null && dishIds.has(ref) ? 'Dish' : SOURCE_LABEL[source]
 }

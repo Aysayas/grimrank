@@ -1,5 +1,5 @@
 import { sendReminders, type ReminderEnv } from './reminders.ts'
-import type { FoodEnv } from './food.ts'
+import { handleFood, type FoodEnv } from './food.ts'
 
 export interface Env { SUPABASE_URL: string; SUPABASE_PUBLISHABLE_KEY: string }
 
@@ -16,8 +16,10 @@ export async function pingKeepAlive(env: Env): Promise<void> {
 }
 
 export default {
-  async fetch(_request: Request, _env: Env & FoodEnv): Promise<Response> {
-    throw new Error('not implemented')
+  // Only /api/* reaches the Worker (assets.run_worker_first); everything else is served from web/dist.
+  async fetch(request: Request, env: Env & FoodEnv): Promise<Response> {
+    if (new URL(request.url).pathname.startsWith('/api/food/')) return handleFood(request, env)
+    return Response.json({ error: 'not found' }, { status: 404 })
   },
   // Hourly cron sends reminders (its secrets only exist in the deployed worker); any other cron pings keep-alive.
   async scheduled(controller: { cron?: string }, env: Env & Partial<ReminderEnv>, _ctx: unknown): Promise<void> {

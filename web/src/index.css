@@ -169,3 +169,17 @@ h2 { margin: 0 0 8px; font-family: var(--font-head); letter-spacing: 0.06em; tex
 .guild-members { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 8px; }
 .guild-members li { display: flex; align-items: baseline; gap: 12px; padding: 0 0 8px; border-bottom: 1px solid var(--color-line); }
 .guild-name { flex: 1 1 auto; overflow-wrap: anywhere; }
+/* food: target and lookup rows, meal groups with totals, entry and result lists */
+.food-row { grid-template-columns: 1fr auto; align-items: end; gap: 10px; }
+.food-row:has(label + label) { grid-template-columns: 1fr 1fr; }
+.food-row:has(label + label) button { grid-column: 1 / -1; }
+.food-totals [data-testid="food-totals"] { margin: 0 0 8px; font-family: var(--font-head); font-size: 1.2rem; letter-spacing: 0.06em; text-shadow: 0 0 6px var(--color-glow); }
+.food-meal { margin: 0 0 12px; }
+.food-meal h3 { display: flex; justify-content: space-between; margin: 0 0 6px; font-family: var(--font-head); letter-spacing: 0.06em; text-transform: uppercase; border-bottom: 1px solid var(--color-line); }
+.food-meal h3 span { color: var(--color-muted); font-weight: 400; }
+.food-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.food-list > li { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.food-list .food-add { flex: 1; grid-template-columns: 1fr 1fr auto; align-items: end; gap: 8px; padding: 0 0 8px; border-bottom: 1px solid var(--color-line); }
+.food-add p { grid-column: 1 / -1; margin: 0; }
+.food-scan { width: 100%; margin: 8px 0; border: 1px solid var(--color-edge); }
+.food-credit { color: var(--color-muted); font-size: 0.85rem; }

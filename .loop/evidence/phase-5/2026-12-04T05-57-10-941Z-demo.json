@@ -1,0 +1,11 @@
+{
+  "label": "demo",
+  "command": "npm run demo:phase-5",
+  "cwd": "C:\\dev\\projects\\grimrank",
+  "commit": "ac93c71e06905553709b9e3f61052c397bdfcccd",
+  "exitCode": 0,
+  "timedOut": false,
+  "startedAt": "2026-12-04T05:57:10.941Z",
+  "durationMs": 32070,
+  "outputTail": "\n> demo:phase-5\n> playwright test e2e/demo-phase-5.spec.ts\n\n\nRunning 1 test using 1 worker\n\n  ok 1 [chromium] › e2e\\demo-phase-5.spec.ts:32:1 › phase 5 demo: log a day of meals (barcode, generic, custom) next to a workout, plus a weigh-in and measurements (6.4s)\n\n  1 passed (22.3s)\n"
+}

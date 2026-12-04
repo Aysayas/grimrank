@@ -28,6 +28,7 @@ A public, social, game-style lifting app on the web: anyone signs up, logs worko
 - **Store path later: wrap the React app with Capacitor** — one codebase for web, iOS and Android; haptics and notifications come from its plugins then. (my call, follows "store-ready")
 - **Exercise library = Ascend's seeded list + muscle mapping, copied.** (user, 2026-11-29)
 - **Filipino food list starts USDA-sourced only**, every value with a source; mixed dishes later. (user, 2026-11-29)
+- **Filipino list stays ingredients only**: no ready-made dishes (adobo, sinigang etc.). Instead the Food screen gets a **Create dish** button: the user builds their own dish from ingredients (any food in search, with grams), it is saved as their own food with kcal and protein per 100 g worked out from the ingredients, and can be logged like any other food. (user, 2026-12-04)
 - **Build loop for Phases 1–6** — design in `docs/superpowers/specs/2026-11-29-build-loop-design.md`. (user, 2026-11-29)
 - **Seeded demo world** — a one-click demo account with months of fake history, plus bot friends, a guild and a filled leaderboard, so the social side shows something without real users. (my call, follows "demo")
 - **Database: Supabase Postgres** — friends, feed, boards and guilds are relational queries; RLS guards each user's data; user already knows it. Free plan = 2 projects (Ascend + Grimrank), 500 MB. (user locked in, 2026-11-29)
@@ -58,8 +59,8 @@ A public, social, game-style lifting app on the web: anyone signs up, logs worko
 - [x] PC dashboard with the ranked body figure, body-part stats, volume and progress charts
 - Demo: the PC dashboard shows the orc glowing in each muscle's tier colour, with charts.
 ### Phase 5 — Body and food
-- [ ] Weigh-ins, body measurements, physique notes, progress photos (on-device only), with charts
-- [ ] Food log next to workouts: meals, calories and protein vs targets, barcode scan (Open Food Facts), generic foods (USDA), a starter Filipino food list, custom foods
+- [x] Weigh-ins, body measurements, physique notes, progress photos (on-device only), with charts
+- [x] Food log next to workouts: meals, calories and protein vs targets, barcode scan (Open Food Facts), generic foods (USDA), a starter Filipino food list, custom foods
 - Demo: log a day of meals (barcode, generic, custom) next to a workout, plus a weigh-in and measurements.
 ### Phase 6 — Social
 - [ ] Friends and public profiles (privacy settings per profile)

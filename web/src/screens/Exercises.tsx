@@ -1,15 +1,11 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../supabase.ts'
 import { FORM_STEPS } from '../form-steps.ts'
+import { ORC_MASKS } from '../orc.ts'
 
 type Muscle = { muscle: string; role: 'direct' | 'indirect' }
 type Guide = { name: string; movement_pattern: string; exercise_muscle: Muscle[] }
 
-// Which per-view masks exist in web/public/orc (copied from Ascend).
-const MASKS = {
-  front: ['abs', 'adductors', 'biceps', 'calves', 'chest', 'forearms', 'front_delts', 'glutes', 'quads', 'side_delts', 'tibialis', 'traps'],
-  back: ['abs', 'adductors', 'calves', 'forearms', 'glutes', 'hamstrings', 'lats', 'lower_back', 'rear_delts', 'side_delts', 'tibialis', 'traps', 'triceps', 'upper_back'],
-} as const
 const label = (m: string) => m.charAt(0).toUpperCase() + m.slice(1).replace(/_/g, ' ')
 
 export function Exercises() {
@@ -62,7 +58,7 @@ function GuideView({ id }: { id: string }) {
           {(['front', 'back'] as const).map((view) => (
             <div key={view} className="orc" data-testid={`orc-${view}`}>
               <img src={`/orc/${view}_base.webp`} alt="" />
-              {guide.exercise_muscle.filter((m) => (MASKS[view] as readonly string[]).includes(m.muscle)).map((m) => (
+              {guide.exercise_muscle.filter((m) => (ORC_MASKS[view] as readonly string[]).includes(m.muscle)).map((m) => (
                 <img key={m.muscle} className={`glow ${m.role}`} src={`/orc/${view}_${m.muscle}.webp`} alt="" data-muscle={m.muscle} data-role={m.role} />
               ))}
               <img src={`/orc/${view}_lines.webp`} alt="" />

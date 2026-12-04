@@ -24,6 +24,10 @@ export function dayTotals(entries: readonly FoodEntry[]): Nutrition & { byMeal: 
 
 export type DishIngredient = { name: string; source: string; ref: string | null; grams: number; kcal_100g: number; protein_100g: number }
 
-export function dishPer100g(_ingredients: readonly DishIngredient[]): Nutrition | null {
-  throw new Error('not implemented')
+// Gram-weighted average of the ingredients' per-100 g values (raw weights, no cooked-yield adjustment).
+export function dishPer100g(ingredients: readonly DishIngredient[]): Nutrition | null {
+  const grams = ingredients.reduce((s, i) => s + i.grams, 0)
+  if (!grams) return null
+  const avg = (key: 'kcal_100g' | 'protein_100g') => Math.round((ingredients.reduce((s, i) => s + i[key] * i.grams, 0) / grams) * 10) / 10
+  return { kcal: avg('kcal_100g'), protein: avg('protein_100g') }
 }

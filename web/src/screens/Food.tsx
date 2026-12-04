@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { supabase } from '../supabase.ts'
-import { MEALS, dayTotals, entryNutrition, type FoodEntry, type MealKey } from '../food.ts'
+import { MEALS, dayTotals, dishPer100g, entryNutrition, type DishIngredient, type FoodEntry, type MealKey } from '../food.ts'
 import { PH_FOODS } from '../ph-foods.ts'
 
 type Source = 'off' | 'usda' | 'ph' | 'custom'
@@ -24,7 +24,7 @@ const readCache = (): Record<string, Food> => {
   try { return JSON.parse(localStorage.getItem(CACHE_KEY) ?? '{}') as Record<string, Food> } catch { return {} }
 }
 
-function Result({ food, busy, onAdd }: { food: Food; busy: boolean; onAdd: (food: Food, grams: number, meal: MealKey) => void }) {
+function Result({ food, busy, onAdd, onAddToDish }: { food: Food; busy: boolean; onAdd: (food: Food, grams: number, meal: MealKey) => void; onAddToDish?: (food: Food, grams: number) => void }) {
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     const f = new FormData(e.currentTarget)
@@ -37,6 +37,10 @@ function Result({ food, busy, onAdd }: { food: Food; busy: boolean; onAdd: (food
         <label>Grams<input type="number" name="grams" defaultValue={100} min={0.1} max={5000} step="any" required /></label>
         <label>Meal<select name="meal">{MEALS.map((m) => <option key={m.key} value={m.key}>{m.label}</option>)}</select></label>
         <button type="submit" disabled={busy}>Add</button>
+        {onAddToDish && <button type="button" disabled={busy} onClick={(e) => {
+          const form = e.currentTarget.form!
+          if (form.reportValidity()) onAddToDish(food, Number(new FormData(form).get('grams')))
+        }}>Add to dish</button>}
       </form>
     </li>
   )
@@ -53,6 +57,8 @@ export function Food() {
   const [scanning, setScanning] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [dish, setDish] = useState<DishIngredient[] | null>(null) // null = builder closed
+  const [dishName, setDishName] = useState('')
   const barcodeRef = useRef<HTMLInputElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
 
@@ -102,6 +108,15 @@ export function Food() {
     const f = new FormData(form)
     const row = { name: String(f.get('name')).trim(), kcal_100g: Number(f.get('kcal_100g')), protein_100g: Number(f.get('protein_100g')) }
     run(() => supabase.from('custom_food').insert(row), async () => { form.reset(); await loadCustoms() })
+  }
+
+  function closeDish() { setDish(null); setDishName('') }
+
+  function saveDish() {
+    const per = dishPer100g(dish ?? [])
+    if (!per || !dishName.trim()) return
+    const row = { name: dishName.trim(), kcal_100g: per.kcal, protein_100g: per.protein, ingredients: dish }
+    run(() => supabase.from('custom_food').insert(row), async () => { closeDish(); await loadCustoms() })
   }
 
   function add(food: Food, grams: number, meal: MealKey) {
@@ -188,6 +203,7 @@ export function Food() {
   }
 
   const totals = dayTotals(entries)
+  const dishPer = dish && dishPer100g(dish)
 
   return (
     <main className="frame food" data-testid="food">
@@ -254,8 +270,25 @@ export function Food() {
         <video ref={videoRef} className="food-scan" hidden={!scanning} muted playsInline />
         {empty && <p>{empty}</p>}
         {results && results.length > 0 && <ul className="food-list">
-          {results.map((f) => <Result key={`${f.source}:${f.ref ?? f.name}`} food={f} busy={busy} onAdd={add} />)}
+          {results.map((f) => <Result key={`${f.source}:${f.ref ?? f.name}`} food={f} busy={busy} onAdd={add}
+            onAddToDish={dish ? (food, grams) => setDish([...dish, { name: food.name, source: food.source, ref: food.ref, grams, kcal_100g: food.kcal_100g, protein_100g: food.protein_100g }]) : undefined} />)}
         </ul>}
+        {!dish && <button type="button" onClick={() => setDish([])}>Create dish</button>}
+        {dish && <div className="dish-builder" data-testid="dish-builder">
+          <h3>New dish</h3>
+          <label>Dish name<input value={dishName} onChange={(e) => setDishName(e.target.value)} maxLength={120} /></label>
+          {dish.length ? <ul className="food-list">
+            {dish.map((i, n) => <li key={n} data-testid="dish-ingredient">
+              <span><strong>{i.name}</strong> · {`${i.grams} g`}</span>
+              <button type="button" onClick={() => setDish(dish.filter((_, k) => k !== n))}>Remove</button>
+            </li>)}
+          </ul> : <p>Add ingredients from search.</p>}
+          {dishPer && <p data-testid="dish-per-100g">{`${dishPer.kcal} kcal, ${dishPer.protein} g protein per 100 g`}</p>}
+          <div className="food-row">
+            <button type="button" disabled={busy || !dishName.trim() || !dish.length} onClick={saveDish}>Save dish</button>
+            <button type="button" onClick={closeDish}>Cancel dish</button>
+          </div>
+        </div>}
       </section>
 
       <form className="card" onSubmit={saveCustom}>

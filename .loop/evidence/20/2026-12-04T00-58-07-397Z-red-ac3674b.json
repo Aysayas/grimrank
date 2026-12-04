@@ -1,0 +1,11 @@
+{
+  "label": "red-ac3674b",
+  "command": "npx vitest run supabase/dashboard.test.ts -t dashboard is empty for a new lifter with eight zero weeks ending this week",
+  "cwd": "C:\\dev\\projects\\grimrank\\.loop\\tmp\\red-ac3674b-2a1c6e2b",
+  "commit": "ac3674b8017c8134de7acca3b5563cc8e666e3b5",
+  "exitCode": 1,
+  "timedOut": false,
+  "startedAt": "2026-12-04T00:58:07.397Z",
+  "durationMs": 11382,
+  "outputTail": "\n RUN  v4.1.12 C:/dev/projects/grimrank/.loop/tmp/red-ac3674b-2a1c6e2b\n\n ❯ |unit| supabase/dashboard.test.ts (3 tests | 1 failed | 2 skipped) 1075ms\n   × dashboard is empty for a new lifter with eight zero weeks ending this week 1073ms\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  |unit| supabase/dashboard.test.ts > dashboard is empty for a new lifter with eight zero weeks ending this week\nAssertionError: expected 404 to be 200 // Object.is equality\n\n- Expected\n+ Received\n\n- 200\n+ 404\n\n ❯ supabase/dashboard.test.ts:115:20\n    113|   const h = await signUp('dashboard-new')\n    114|   const d = await rpc(h, 'dashboard', { tz: 'UTC' })\n    115|   expect(d.status).toBe(200)\n       |                    ^\n    116|   const body = d.body as Dashboard\n    117|   expect(body.muscles.map((m) => m.muscle)).toEqual(MUSCLES)\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\n\n Test Files  1 failed (1)\n      Tests  1 failed | 2 skipped (3)\n   Start at  08:58:10\n   Duration  7.74s (transform 83ms, setup 0ms, import 6.19s, tests 1.08s, environment 0ms)\n\n"
+}

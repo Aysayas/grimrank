@@ -1,0 +1,11 @@
+e2e/dashboard.spec.ts
+supabase/dashboard.test.ts
+supabase/migrations/20261204000007_dashboard.sql
+web/src/App.tsx
+web/src/index.css
+web/src/orc.ts
+web/src/screens/Dashboard.tsx
+web/src/screens/Exercises.tsx
+web/src/screens/Status.tsx
+web/src/tiers.ts
+web/tiers.test.ts

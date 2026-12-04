@@ -21,3 +21,9 @@ export function dayTotals(entries: readonly FoodEntry[]): Nutrition & { byMeal: 
   const byMeal = Object.fromEntries(MEALS.map((m) => [m.key, rounded(sum(entries.filter((e) => e.meal === m.key)))])) as Record<MealKey, Nutrition>
   return { ...rounded(sum(entries)), byMeal }
 }
+
+export type DishIngredient = { name: string; source: string; ref: string | null; grams: number; kcal_100g: number; protein_100g: number }
+
+export function dishPer100g(_ingredients: readonly DishIngredient[]): Nutrition | null {
+  throw new Error('not implemented')
+}

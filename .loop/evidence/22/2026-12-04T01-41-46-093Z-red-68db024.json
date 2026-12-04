@@ -1,0 +1,11 @@
+{
+  "label": "red-68db024",
+  "command": "npx vitest run web/body.test.ts",
+  "cwd": "C:\\dev\\projects\\grimrank\\.loop\\tmp\\red-68db024-697f2262",
+  "commit": "68db024195e1feeaf7fa2a7a2d69b7d395106c20",
+  "exitCode": 1,
+  "timedOut": false,
+  "startedAt": "2026-12-04T01:41:46.093Z",
+  "durationMs": 4178,
+  "outputTail": "\n RUN  v4.1.12 C:/dev/projects/grimrank/.loop/tmp/red-68db024-697f2262\n\n ❯ |unit| web/body.test.ts (1 test | 1 failed) 17ms\n   × body series sorts by day, skips missing values and lists the measurements 15ms\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  |unit| web/body.test.ts > body series sorts by day, skips missing values and lists the measurements\nAssertionError: expected [] to deeply equal [ { key: '[redacted]', …(1) }, …(4) ]\n\n- Expected\n+ Received\n\n- [\n-   {\n-     \"key\": \"[redacted]\",\n-     \"label\": \"Waist\",\n-   },\n-   {\n-     \"key\": \"[redacted]\",\n-     \"label\": \"Chest\",\n-   },\n-   {\n-     \"key\": \"[redacted]\",\n-     \"label\": \"Hips\",\n-   },\n-   {\n-     \"key\": \"[redacted]\",\n-     \"label\": \"Arm\",\n-   },\n-   {\n-     \"key\": \"[redacted]\",\n-     \"label\": \"Thigh\",\n-   },\n- ]\n+ []\n\n ❯ web/body.test.ts:8:24\n      6|\n      7| test('body series sorts by day, skips missing values and lists the mea…\n      8|   expect(MEASUREMENTS).toEqual([\n       |                        ^\n      9|     { key: '[redacted]', label: 'Waist' },\n     10|     { key: '[redacted]', label: 'Chest' },\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\n\n Test Files  1 failed (1)\n      Tests  1 failed (1)\n   Start at  09:41:49\n   Duration  585ms (transform 69ms, setup 0ms, import 108ms, tests 17ms, environment 0ms)\n\n"
+}

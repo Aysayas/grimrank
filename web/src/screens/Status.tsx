@@ -198,6 +198,7 @@ export function Status() {
       <p><a href="/history">History</a></p>
       <p><a href="/dashboard">Dashboard</a></p>
       <p><a href="/body">Body</a></p>
+      <p><a href="/profile">Profile</a></p>
       <button type="button" onClick={() => supabase.auth.signOut()}>Sign out</button>
       <p><a href="/privacy">Privacy</a></p>
     </main>

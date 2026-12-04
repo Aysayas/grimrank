@@ -1,0 +1,11 @@
+{
+  "label": "test-loop-state-rerun",
+  "command": "npx vitest run loop/loop-state.test.ts",
+  "cwd": "C:\\dev\\projects\\grimrank",
+  "commit": "553e87a6567a4c69a11609ecf176087e18a9c4dc",
+  "exitCode": 0,
+  "timedOut": false,
+  "startedAt": "2026-12-04T00:25:07.194Z",
+  "durationMs": 16531,
+  "outputTail": "\n RUN  v4.1.12 C:/dev/projects/grimrank\n\n\n Test Files  1 passed (1)\n      Tests  11 passed (11)\n   Start at  08:25:10\n   Duration  13.18s (transform 60ms, setup 0ms, import 94ms, tests 12.63s, environment 0ms)\n\n"
+}

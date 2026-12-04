@@ -63,10 +63,10 @@ A public, social, game-style lifting app on the web: anyone signs up, logs worko
 - [x] Food log next to workouts: meals, calories and protein vs targets, barcode scan (Open Food Facts), generic foods (USDA), a starter Filipino food list, custom foods
 - Demo: log a day of meals (barcode, generic, custom) next to a workout, plus a weigh-in and measurements.
 ### Phase 6 — Social
-- [ ] Friends and public profiles (privacy settings per profile)
-- [ ] Leaderboards and activity feed
-- [ ] Guilds/parties with shared quests
-- [ ] Shareable workout summary cards (image in the System Blue look)
+- [x] Friends and public profiles (privacy settings per profile)
+- [x] Leaderboards and activity feed
+- [x] Guilds/parties with shared quests
+- [x] Shareable workout summary cards (image in the System Blue look)
 - Demo: two accounts are friends, in one guild, on a leaderboard, and see each other in the feed.
 ### Phase 7 — Design pass (user-supervised)
 - [ ] Screen inventory: every screen and state listed with a screenshot (phone + PC)

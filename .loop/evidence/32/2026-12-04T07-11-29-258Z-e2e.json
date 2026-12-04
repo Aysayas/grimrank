@@ -1,0 +1,11 @@
+{
+  "label": "e2e",
+  "command": "npm run demo:phase-6",
+  "cwd": "C:\\dev\\projects\\grimrank",
+  "commit": "20046960fe6d404730b0120cdc0a4d83b8d2add0",
+  "exitCode": 0,
+  "timedOut": false,
+  "startedAt": "2026-12-04T07:11:29.258Z",
+  "durationMs": 28552,
+  "outputTail": "\n> demo:phase-6\n> playwright test e2e/demo-phase-6.spec.ts\n\n\nRunning 1 test using 1 worker\n\n  ok 1 [chromium] › e2e\\demo-phase-6.spec.ts:94:1 › phase 6 demo: two accounts are friends, in one guild, on a leaderboard, and see each other in the feed (8.5s)\n\n  1 passed (20.5s)\n"
+}

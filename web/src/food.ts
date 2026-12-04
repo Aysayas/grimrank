@@ -31,3 +31,8 @@ export function dishPer100g(ingredients: readonly DishIngredient[]): Nutrition |
   const avg = (key: 'kcal_100g' | 'protein_100g') => Math.round((ingredients.reduce((s, i) => s + i[key] * i.grams, 0) / grams) * 10) / 10
   return { kcal: avg('kcal_100g'), protein: avg('protein_100g') }
 }
+
+// The Food screen's source label; a custom food whose id is in dishIds (it has a recipe) is a Dish.
+export function foodSourceLabel(_source: string, _ref: string | null, _dishIds: ReadonlySet<string>): string {
+  throw new Error('not implemented')
+}

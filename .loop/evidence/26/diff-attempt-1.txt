@@ -1,0 +1,7 @@
+e2e/guilds.spec.ts
+supabase/guilds.test.ts
+supabase/migrations/20261204000011_guilds.sql
+web/src/App.tsx
+web/src/index.css
+web/src/screens/Guild.tsx
+web/src/screens/Status.tsx

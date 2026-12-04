@@ -158,3 +158,14 @@ h2 { margin: 0 0 8px; font-family: var(--font-head); letter-spacing: 0.06em; tex
 .feed li { padding: 0 0 8px; border-bottom: 1px solid var(--color-line); }
 .feed p { margin: 0; }
 .feed-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 4px 0 0; }
+
+/* guild */
+.guild-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.guild-owner, .guild-members small { color: var(--color-muted); }
+.guild-quest p { margin: 0 0 8px; font-family: var(--font-head); text-transform: uppercase; }
+.guild-bar { height: 8px; border: 1px solid var(--color-line); }
+.guild-bar span { display: block; height: 100%; background: var(--color-edge); box-shadow: 0 0 8px var(--color-glow); }
+.guild-quest .guild-done { margin: 8px 0 0; color: var(--color-edge); }
+.guild-members { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 8px; }
+.guild-members li { display: flex; align-items: baseline; gap: 12px; padding: 0 0 8px; border-bottom: 1px solid var(--color-line); }
+.guild-name { flex: 1 1 auto; overflow-wrap: anywhere; }

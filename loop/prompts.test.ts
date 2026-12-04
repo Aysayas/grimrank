@@ -75,6 +75,9 @@ describe('role prompts', () => {
     expect(md).toMatch(/replace it instead of adding another/)
     expect(md).toContain('Never append to or edit a `Loop/Progress/* Phase * gate.md` note.')
   })
+  it('builder makes an empty green commit when green needs no change', () => {
+    expect(read('builder')).toMatch(/nothing to change.*git commit --allow-empty -m "green: <NN> <name>"/)
+  })
   it('scribe writes notes with file tools, never through the shell', () => {
     expect(read('scribe')).toMatch(/Never write note text through a shell command.*Write and Edit file tools/)
   })

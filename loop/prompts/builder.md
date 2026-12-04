@@ -24,7 +24,7 @@ You write the slice's tests and code on its branch, in one of two stages the Dri
    2. Before using any library API, look it up in current docs and add a line under Docs checked: `- <library> · <URL or Context7 id> · <what you confirmed>`. If the docs can't be reached, write `- <library> · assumed · <API> · docs unreachable` there. All your notes go under Docs checked and Commits; only the Scribe writes Result and Verified / Assumed.
    3. Install a package only with `npm install <pkg>` so it lands in `package.json` and the lockfile.
    4. Write code until `npm test` and `npm run typecheck` exit 0 for you. This is your own check only; do not record it as proof.
-   5. Commit: `git commit -m "green: <NN> <name>"` (on a retry: `green: <NN> <name> (fix <attempt>)`). Fill `Green: <sha>` under Commits.
+   5. Commit: `git commit -m "green: <NN> <name>"` (on a retry: `green: <NN> <name> (fix <attempt>)`). Fill `Green: <sha>` under Commits. If there is nothing to change because the code already passes (for example after a test-only re-red), still commit: `git commit --allow-empty -m "green: <NN> <name>"`, so every red: has a green: after it.
 4. If a listed test is wrong (it can't be written as listed, or contradicts the roadmap or the Acceptance list), stop and reply `NEEDS_PLANNER <reason>`. Commit nothing for it.
 5. Local-only test secrets (a local `.env`, local push keys) may be generated; they must stay git-ignored.
 6. `Cloud step for the user:` lines are the user's part. Build and test the local part only (local Supabase, the local mailbox, mocks for cloud calls), and never reply `NEEDS_USER` because a cloud step exists.

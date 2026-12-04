@@ -1,0 +1,11 @@
+{
+  "label": "test-social",
+  "command": "npx vitest run supabase/social.test.ts",
+  "cwd": "C:\\dev\\projects\\grimrank",
+  "commit": "5dfdbc8c76252cfeb71bc47c8562b10bbfac7716",
+  "exitCode": 0,
+  "timedOut": false,
+  "startedAt": "2026-12-04T03:33:59.071Z",
+  "durationMs": 14365,
+  "outputTail": "\n RUN  v4.1.12 C:/dev/projects/grimrank\n\n\n Test Files  1 passed (1)\n      Tests  3 passed (3)\n   Start at  11:34:02\n   Duration  11.03s (transform 69ms, setup 0ms, import 6.30s, tests 4.30s, environment 0ms)\n\n"
+}

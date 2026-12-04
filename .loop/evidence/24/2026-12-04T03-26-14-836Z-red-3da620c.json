@@ -1,0 +1,11 @@
+{
+  "label": "red-3da620c",
+  "command": "npx vitest run supabase/social.test.ts -t profiles have unique valid usernames and are private to their owner",
+  "cwd": "C:\\dev\\projects\\grimrank\\.loop\\tmp\\red-3da620c-05da8fe4",
+  "commit": "3da620cfd7b86ac0a880a838be72cbae1b5575a8",
+  "exitCode": 1,
+  "timedOut": false,
+  "startedAt": "2026-12-04T03:26:14.836Z",
+  "durationMs": 9854,
+  "outputTail": "\n RUN  v4.1.12 C:/dev/projects/grimrank/.loop/tmp/red-3da620c-05da8fe4\n\n ❯ |unit| supabase/social.test.ts (3 tests | 1 failed | 2 skipped) 243ms\n   × profiles have unique valid usernames and are private to their owner 241ms\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  |unit| supabase/social.test.ts > profiles have unique valid usernames and are private to their owner\nAssertionError: expected 404 to be 201 // Object.is equality\n\n- Expected\n+ Received\n\n- 201\n+ 404\n\n ❯ supabase/social.test.ts:82:114\n     80| test('profiles have unique valid usernames and are private to their ow…\n     81|   const a = await signUp('profile-owner')\n     82|   expect(await insertProfile(a.h, { username: a.username, display_name…\n       |                                                                                                                  ^\n     83|   const read = await fetch(`${rest}/profile?select=id,username,display…\n     84|   expect(read.status).toBe(200)\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\n\n Test Files  1 failed (1)\n      Tests  1 failed | 2 skipped (3)\n   Start at  11:26:18\n   Duration  6.45s (transform 65ms, setup 0ms, import 5.76s, tests 243ms, environment 0ms)\n\n"
+}

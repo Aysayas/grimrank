@@ -8,3 +8,5 @@ export function orcPrompt({ days_since, streak }: { days_since: number | null; s
   if (days_since === 3 && streak > 0) return { kind: 'streak-risk', text: `Train today or your ${streak}-day streak breaks.` }
   return { kind: 'missed', text: `${days_since} days since your last session. Back under the bar.` }
 }
+
+export const ORC_MASKS: { front: readonly string[]; back: readonly string[] } = { front: [], back: [] }

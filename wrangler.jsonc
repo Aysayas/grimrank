@@ -2,9 +2,9 @@
   "name": "grimrank",
   "main": "worker/src/keep-alive.ts",
   "compatibility_date": "2026-12-01",
-  // Serves the built web app; unknown paths get index.html so client routes like /status load.
-  "assets": { "directory": "./web/dist", "not_found_handling": "single-page-application" },
+  // Serves the built web app; unknown paths get index.html so client routes like /status load. /api/* runs the Worker first (food lookups).
+  "assets": { "directory": "./web/dist", "not_found_handling": "single-page-application", "run_worker_first": ["/api/*"] },
   // Daily keep-alive ping so the free Supabase project is not paused, and hourly workout reminders.
-  // Secrets: SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, SUPABASE_SECRET_KEY, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT.
+  // Secrets: SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, SUPABASE_SECRET_KEY, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT, USDA_API_KEY.
   "triggers": { "crons": ["0 3 * * *", "0 * * * *"] }
 }

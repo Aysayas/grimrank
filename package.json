@@ -9,7 +9,8 @@
     "e2e": "playwright test",
     "demo:phase-1": "playwright test e2e/demo-phase-1.spec.ts",
     "demo:phase-2": "playwright test e2e/demo-phase-2.spec.ts",
-    "build": "vite build --config web/vite.config.ts"
+    "build": "vite build --config web/vite.config.ts",
+    "demo:phase-3": "playwright test e2e/demo-phase-3.spec.ts"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",

@@ -1,0 +1,11 @@
+{
+  "label": "e2e",
+  "command": "npx vitest run scripts/demo-phase-3.test.ts",
+  "cwd": "C:\\dev\\projects\\grimrank",
+  "commit": "698f5cfdfd10fc0d7fb7c2a20d57bcd06976cca3",
+  "exitCode": 0,
+  "timedOut": false,
+  "startedAt": "2026-12-04T00:18:49.370Z",
+  "durationMs": 47916,
+  "outputTail": "\n RUN  v4.1.12 C:/dev/projects/grimrank\n\n\n Test Files  1 passed (1)\n      Tests  2 passed (2)\n   Start at  08:18:52\n   Duration  44.58s (transform 46ms, setup 0ms, import 82ms, tests 44.09s, environment 0ms)\n\n"
+}

@@ -1,0 +1,11 @@
+.loop/evidence/18/2026-12-04T00-00-37-170Z-red-b7200f7.json
+.loop/evidence/18/2026-12-04T00-00-52-582Z-red-b7200f7.json
+.loop/evidence/18/2026-12-04T00-01-07-137Z-test.json
+.loop/evidence/18/2026-12-04T00-03-32-415Z-typecheck.json
+.loop/evidence/18/2026-12-04T00-03-33-938Z-build.json
+.loop/evidence/18/2026-12-04T00-03-57-493Z-e2e.json
+.loop/evidence/18/diff-attempt-1.txt
+e2e/demo-phase-3.spec.ts
+package.json
+scripts/demo-phase-3.test.ts
+supabase/checkins.test.ts

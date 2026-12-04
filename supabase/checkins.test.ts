@@ -151,7 +151,7 @@ test("motivation counts days since training and this week's training days in the
 test("motivation returns only this week's own check-in and is closed to anon", async () => {
   const a = await signUp('motivation-checkin')
   const bench = await exerciseId(a.h, 'Bench Press')
-  await session(a.h, { exercise: bench, started: "now() - interval '20 minutes'", ended: "now() - interval '10 minutes'" })
+  await session(a.h, { exercise: bench, started: "(date_trunc('day', now() at time zone 'UTC') at time zone 'UTC')", ended: 'now()' })
   expect(await insertCheckin(a.h, { week_start: mondayUtc(1), energy: 1, soreness: 5, plan_days: 2 })).toBe(201)
   expect(await insertCheckin(a.h, { week_start: mondayUtc(), energy: 4, soreness: 2, plan_days: 5 })).toBe(201)
   const mine = await rpc(a.h, 'motivation', { tz: 'UTC' })

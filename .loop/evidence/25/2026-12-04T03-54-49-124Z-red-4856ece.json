@@ -1,0 +1,11 @@
+{
+  "label": "red-4856ece",
+  "command": "bash -c npx supabase db reset --local && npx vitest run supabase/leaderboard.test.ts",
+  "cwd": "C:\\dev\\projects\\grimrank\\.loop\\tmp\\red-4856ece-515d0f0f",
+  "commit": "4856ece23f6ed07a01d657c3139c9685015b33ea",
+  "exitCode": 1,
+  "timedOut": false,
+  "startedAt": "2026-12-04T03:54:49.124Z",
+  "durationMs": 68400,
+  "outputTail": "+ Received\n\n- 200\n+ 404\n\n ❯ supabase/leaderboard.test.ts:116:20\n    114|\n    115|   const r = await rpc(a.h, 'leaderboard', { p_scope: 'friends' })\n    116|   expect(r.status).toBe(200)\n       |                    ^\n    117|   const [first, second] = [a, b].sort((x, y) => (x.username < y.userna…\n    118|   const row = (u: User, rank: number, week_xp: number, level: number):…\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯\n\n FAIL  |unit| supabase/leaderboard.test.ts > everyone leaderboard shows only profiles the caller may see\nAssertionError: expected 404 to be 200 // Object.is equality\n\n- Expected\n+ Received\n\n- 200\n+ 404\n\n ❯ supabase/leaderboard.test.ts:141:20\n    139|\n    140|   const r = await rpc(a.h, 'leaderboard', { p_scope: 'everyone' })\n    141|   expect(r.status).toBe(200)\n       |                    ^\n    142|   const rows = r.body as Row[]\n    143|   const names = rows.map((x) => x.username)\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯\n\n FAIL  |unit| supabase/leaderboard.test.ts > activity feed lists finished workouts of the caller and visible friends\nAssertionError: expected 404 to be 200 // Object.is equality\n\n- Expected\n+ Received\n\n- 200\n+ 404\n\n ❯ supabase/leaderboard.test.ts:179:20\n    177|\n    178|   const r = await rpc(a.h, 'activity_feed')\n    179|   expect(r.status).toBe(200)\n       |                    ^\n    180|   const items = r.body as { username: string; display_name: string; en…\n    181|   expect(items.map(({ username, display_name, sets, volume_kg, xp }) =…\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯\n\n\n Test Files  1 failed (1)\n      Tests  3 failed (3)\n   Start at  11:55:40\n   Duration  16.48s (transform 77ms, setup 0ms, import 5.71s, tests 10.28s, environment 0ms)\n\n"
+}

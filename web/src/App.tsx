@@ -15,8 +15,10 @@ import { History } from './screens/History.tsx'
 import { Dashboard } from './screens/Dashboard.tsx'
 import { Body } from './screens/Body.tsx'
 import { Profile } from './screens/Profile.tsx'
+import { Leaderboard } from './screens/Leaderboard.tsx'
+import { Feed } from './screens/Feed.tsx'
 
-const SIGNED_IN_ONLY = ['/status', '/routines', '/workout', '/exercises', '/history', '/dashboard', '/body', '/profile']
+const SIGNED_IN_ONLY = ['/status', '/routines', '/workout', '/exercises', '/history', '/dashboard', '/body', '/profile', '/leaderboard', '/feed']
 
 export function App() {
   const path = usePath()
@@ -49,6 +51,8 @@ export function App() {
     case '/dashboard': return <Dashboard />
     case '/body': return <Body />
     case '/profile': return <Profile />
+    case '/leaderboard': return <Leaderboard />
+    case '/feed': return <Feed />
     default: return <main className="frame"><h1>Not found</h1><a href="/sign-in">Sign in</a></main>
   }
 }

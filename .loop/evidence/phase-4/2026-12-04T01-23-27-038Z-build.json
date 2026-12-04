@@ -1,0 +1,11 @@
+{
+  "label": "build",
+  "command": "npm run build",
+  "cwd": "C:\\dev\\projects\\grimrank",
+  "commit": "ccd9f4bce7a91f47d4c89d541ff5fac09c2177a5",
+  "exitCode": 0,
+  "timedOut": false,
+  "startedAt": "2026-12-04T01:23:27.038Z",
+  "durationMs": 1571,
+  "outputTail": "\n> build\n> vite build --config web/vite.config.ts\n\n\u001b[36mvite v8.4.1 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 79 modules transformed.\nrendering chunks...\ncomputing gzip size...\nweb/dist/index.html                   0.51 kB │ gzip:   0.31 kB\nweb/dist/assets/index-CYFFWSHK.css    3.57 kB │ gzip:   1.19 kB\nweb/dist/assets/index-DkBWRBl6.js   477.01 kB │ gzip: 135.62 kB\n\n\u001b[32m✓ built in 361ms\u001b[39m\n"
+}

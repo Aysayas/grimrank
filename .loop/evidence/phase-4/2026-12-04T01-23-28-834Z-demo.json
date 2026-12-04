@@ -1,0 +1,11 @@
+{
+  "label": "demo",
+  "command": "npm run demo:phase-4",
+  "cwd": "C:\\dev\\projects\\grimrank",
+  "commit": "ccd9f4bce7a91f47d4c89d541ff5fac09c2177a5",
+  "exitCode": 0,
+  "timedOut": false,
+  "startedAt": "2026-12-04T01:23:28.834Z",
+  "durationMs": 19231,
+  "outputTail": "\n> demo:phase-4\n> playwright test e2e/demo-phase-4.spec.ts\n\n\nRunning 1 test using 1 worker\n\n  ok 1 [chromium] › e2e\\demo-phase-4.spec.ts:24:1 › phase 4 demo: the PC dashboard shows the orc glowing in each muscle's tier colour, with charts (2.8s)\n\n  1 passed (12.2s)\n"
+}

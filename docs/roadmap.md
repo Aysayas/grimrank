@@ -55,7 +55,7 @@ A public, social, game-style lifting app on the web: anyone signs up, logs worko
 - [x] Workout reminders (push notifications on the installed web app)
 - Demo: finish a session and watch a muscle rank up, with the quest reward and level-up.
 ### Phase 4 — Dashboard and figure
-- [ ] PC dashboard with the ranked body figure, body-part stats, volume and progress charts
+- [x] PC dashboard with the ranked body figure, body-part stats, volume and progress charts
 - Demo: the PC dashboard shows the orc glowing in each muscle's tier colour, with charts.
 ### Phase 5 — Body and food
 - [ ] Weigh-ins, body measurements, physique notes, progress photos (on-device only), with charts

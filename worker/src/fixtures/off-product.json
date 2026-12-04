@@ -1,0 +1,18 @@
+{
+  "code": "3017620422003",
+  "product": {
+    "nutriments": {
+      "energy-kcal": 539,
+      "energy-kcal_100g": 539,
+      "energy-kcal_unit": "kcal",
+      "proteins": 6.3,
+      "proteins_100g": 6.3,
+      "proteins_unit": "g",
+      "fat_100g": 30.9,
+      "carbohydrates_100g": 57.5
+    },
+    "product_name": "Nutella"
+  },
+  "status": 1,
+  "status_verbose": "product found"
+}

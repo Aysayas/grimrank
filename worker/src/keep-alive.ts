@@ -1,4 +1,5 @@
 import { sendReminders, type ReminderEnv } from './reminders.ts'
+import type { FoodEnv } from './food.ts'
 
 export interface Env { SUPABASE_URL: string; SUPABASE_PUBLISHABLE_KEY: string }
 
@@ -15,6 +16,9 @@ export async function pingKeepAlive(env: Env): Promise<void> {
 }
 
 export default {
+  async fetch(_request: Request, _env: Env & FoodEnv): Promise<Response> {
+    throw new Error('not implemented')
+  },
   // Hourly cron sends reminders (its secrets only exist in the deployed worker); any other cron pings keep-alive.
   async scheduled(controller: { cron?: string }, env: Env & Partial<ReminderEnv>, _ctx: unknown): Promise<void> {
     if (controller.cron === '0 * * * *') await sendReminders(env as ReminderEnv)

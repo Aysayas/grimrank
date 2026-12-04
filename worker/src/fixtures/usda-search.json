@@ -1,0 +1,97 @@
+{
+  "totalHits": 132,
+  "currentPage": 1,
+  "totalPages": 66,
+  "foodSearchCriteria": {
+    "dataType": [
+      "SR Legacy"
+    ],
+    "query": "rice",
+    "generalSearchInput": "rice",
+    "pageNumber": 1,
+    "numberOfResultsPerPage": 50,
+    "pageSize": 2,
+    "requireAllWords": false,
+    "foodTypes": [
+      "SR Legacy"
+    ]
+  },
+  "foods": [
+    {
+      "fdcId": 173161,
+      "description": "Rice crackers",
+      "dataType": "SR Legacy",
+      "ndbNumber": 25071,
+      "publishedDate": "2019-04-01",
+      "foodCategory": "Snacks",
+      "foodNutrients": [
+        {
+          "nutrientId": 1003,
+          "nutrientName": "Protein",
+          "nutrientNumber": "203",
+          "unitName": "G",
+          "value": 10
+        },
+        {
+          "nutrientId": 1005,
+          "nutrientName": "Carbohydrate, by difference",
+          "nutrientNumber": "205",
+          "unitName": "G",
+          "value": 82.6
+        },
+        {
+          "nutrientId": 1008,
+          "nutrientName": "Energy",
+          "nutrientNumber": "208",
+          "unitName": "KCAL",
+          "value": 416
+        },
+        {
+          "nutrientId": 1004,
+          "nutrientName": "Total lipid (fat)",
+          "nutrientNumber": "204",
+          "unitName": "G",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "fdcId": 167967,
+      "description": "Snacks, rice cakes, brown rice, buckwheat",
+      "dataType": "SR Legacy",
+      "ndbNumber": 19052,
+      "publishedDate": "2019-04-01",
+      "foodCategory": "Snacks",
+      "foodNutrients": [
+        {
+          "nutrientId": 1003,
+          "nutrientName": "Protein",
+          "nutrientNumber": "203",
+          "unitName": "G",
+          "value": 9
+        },
+        {
+          "nutrientId": 1004,
+          "nutrientName": "Total lipid (fat)",
+          "nutrientNumber": "204",
+          "unitName": "G",
+          "value": 3.5
+        },
+        {
+          "nutrientId": 1005,
+          "nutrientName": "Carbohydrate, by difference",
+          "nutrientNumber": "205",
+          "unitName": "G",
+          "value": 80.1
+        },
+        {
+          "nutrientId": 1008,
+          "nutrientName": "Energy",
+          "nutrientNumber": "208",
+          "unitName": "KCAL",
+          "value": 380
+        }
+      ]
+    }
+  ]
+}

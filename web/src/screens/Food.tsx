@@ -1,15 +1,14 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { supabase } from '../supabase.ts'
-import { MEALS, dayTotals, dishPer100g, entryNutrition, type DishIngredient, type FoodEntry, type MealKey } from '../food.ts'
+import { MEALS, dayTotals, dishPer100g, entryNutrition, foodSourceLabel, type DishIngredient, type FoodEntry, type MealKey } from '../food.ts'
 import { PH_FOODS } from '../ph-foods.ts'
 
 type Source = 'off' | 'usda' | 'ph' | 'custom'
 type Food = { source: Source; ref: string | null; name: string; kcal_100g: number; protein_100g: number }
-type Entry = FoodEntry & { id: string; name: string; source: Source }
+type Entry = FoodEntry & { id: string; name: string; source: Source; source_ref: string | null }
 type Target = { kcal: number; protein_g: number }
-type CustomFood = { id: string; name: string; kcal_100g: number; protein_100g: number }
+type CustomFood = { id: string; name: string; kcal_100g: number; protein_100g: number; ingredients: unknown }
 
-const SOURCE_LABEL: Record<Source, string> = { off: 'Open Food Facts', usda: 'USDA', ph: 'Filipino list (USDA)', custom: 'Custom' }
 const CACHE_KEY = 'grimrank-food-cache'
 const CREDIT = 'Food data: Open Food Facts (ODbL), USDA FoodData Central.'
 const round1 = (n: number) => Math.round(n * 10) / 10
@@ -24,7 +23,7 @@ const readCache = (): Record<string, Food> => {
   try { return JSON.parse(localStorage.getItem(CACHE_KEY) ?? '{}') as Record<string, Food> } catch { return {} }
 }
 
-function Result({ food, busy, onAdd, onAddToDish }: { food: Food; busy: boolean; onAdd: (food: Food, grams: number, meal: MealKey) => void; onAddToDish?: (food: Food, grams: number) => void }) {
+function Result({ food, label, busy, onAdd, onAddToDish }: { food: Food; label: string; busy: boolean; onAdd: (food: Food, grams: number, meal: MealKey) => void; onAddToDish?: (food: Food, grams: number) => void }) {
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     const f = new FormData(e.currentTarget)
@@ -33,7 +32,7 @@ function Result({ food, busy, onAdd, onAddToDish }: { food: Food; busy: boolean;
   return (
     <li data-testid="food-result" data-source={food.source}>
       <form className="food-add" onSubmit={submit}>
-        <p><strong>{food.name}</strong> · {SOURCE_LABEL[food.source]} · {`${food.kcal_100g} kcal, ${food.protein_100g} g protein per 100 g`}</p>
+        <p><strong>{food.name}</strong> · {label} · {`${food.kcal_100g} kcal, ${food.protein_100g} g protein per 100 g`}</p>
         <label>Grams<input type="number" name="grams" defaultValue={100} min={0.1} max={5000} step="any" required /></label>
         <label>Meal<select name="meal">{MEALS.map((m) => <option key={m.key} value={m.key}>{m.label}</option>)}</select></label>
         <button type="submit" disabled={busy}>Add</button>
@@ -51,6 +50,7 @@ export function Food() {
   const [entries, setEntries] = useState<Entry[]>([])
   const [target, setTarget] = useState<Target | null>(null)
   const [customs, setCustoms] = useState<CustomFood[]>([])
+  const dishIds = new Set(customs.filter((c) => c.ingredients != null).map((c) => c.id))
   const [workouts, setWorkouts] = useState<string[]>([])
   const [results, setResults] = useState<Food[] | null>(null)
   const [empty, setEmpty] = useState<string | null>(null)
@@ -66,7 +66,7 @@ export function Food() {
     const [y, m, dd] = d.split('-').map(Number)
     const start = new Date(y, m - 1, dd), end = new Date(y, m - 1, dd + 1)
     const [e, w] = await Promise.all([
-      supabase.from('food_entry').select('id,meal,name,source,grams,kcal_100g,protein_100g').eq('day', d).order('created_at'),
+      supabase.from('food_entry').select('id,meal,name,source,source_ref,grams,kcal_100g,protein_100g').eq('day', d).order('created_at'),
       supabase.from('workout_session').select('id').gte('ended_at', start.toISOString()).lt('ended_at', end.toISOString()).order('ended_at'),
     ])
     setError(e.error?.message ?? w.error?.message ?? null)
@@ -75,7 +75,7 @@ export function Food() {
   }
 
   async function loadCustoms() {
-    const { data, error: err } = await supabase.from('custom_food').select('id,name,kcal_100g,protein_100g').order('name')
+    const { data, error: err } = await supabase.from('custom_food').select('id,name,kcal_100g,protein_100g,ingredients').order('name')
     if (err) setError(err.message)
     else setCustoms(data as CustomFood[])
   }
@@ -245,7 +245,7 @@ export function Food() {
                   const n = entryNutrition(e)
                   return (
                     <li key={e.id} data-testid="food-entry" data-source={e.source} data-kcal={Math.round(n.kcal)} data-protein={round1(n.protein)}>
-                      <span><strong>{e.name}</strong> · {`${e.grams} g`} · {SOURCE_LABEL[e.source]}</span>
+                      <span><strong>{e.name}</strong> · {`${e.grams} g`} · {foodSourceLabel(e.source, e.source_ref, dishIds)}</span>
                       <button type="button" disabled={busy} onClick={() => remove(e.id)}>Remove</button>
                     </li>
                   )
@@ -270,7 +270,7 @@ export function Food() {
         <video ref={videoRef} className="food-scan" hidden={!scanning} muted playsInline />
         {empty && <p>{empty}</p>}
         {results && results.length > 0 && <ul className="food-list">
-          {results.map((f) => <Result key={`${f.source}:${f.ref ?? f.name}`} food={f} busy={busy} onAdd={add}
+          {results.map((f) => <Result key={`${f.source}:${f.ref ?? f.name}`} food={f} label={foodSourceLabel(f.source, f.ref, dishIds)} busy={busy} onAdd={add}
             onAddToDish={dish ? (food, grams) => setDish([...dish, { name: food.name, source: food.source, ref: food.ref, grams, kcal_100g: food.kcal_100g, protein_100g: food.protein_100g }]) : undefined} />)}
         </ul>}
         {!dish && <button type="button" onClick={() => setDish([])}>Create dish</button>}

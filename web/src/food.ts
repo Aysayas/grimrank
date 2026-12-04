@@ -31,3 +31,10 @@ export function dishPer100g(ingredients: readonly DishIngredient[]): Nutrition |
   const avg = (key: 'kcal_100g' | 'protein_100g') => Math.round((ingredients.reduce((s, i) => s + i[key] * i.grams, 0) / grams) * 10) / 10
   return { kcal: avg('kcal_100g'), protein: avg('protein_100g') }
 }
+
+// The Food screen's source label; a custom food whose id is in dishIds (it has a recipe) is a Dish.
+const SOURCE_LABEL: Record<string, string> = { off: 'Open Food Facts', usda: 'USDA', ph: 'Filipino list (USDA)', custom: 'Custom' }
+
+export function foodSourceLabel(source: string, ref: string | null, dishIds: ReadonlySet<string>): string {
+  return source === 'custom' && ref !== null && dishIds.has(ref) ? 'Dish' : SOURCE_LABEL[source]
+}

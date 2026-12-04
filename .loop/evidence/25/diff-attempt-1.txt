@@ -1,0 +1,8 @@
+e2e/leaderboard.spec.ts
+supabase/leaderboard.test.ts
+supabase/migrations/20261204000010_leaderboard_feed.sql
+web/src/App.tsx
+web/src/index.css
+web/src/screens/Feed.tsx
+web/src/screens/Leaderboard.tsx
+web/src/screens/Status.tsx

@@ -17,6 +17,8 @@ const vapidPublicKey = Buffer.from(await webcrypto.subtle.exportKey('raw', vapid
 
 export default defineConfig({
   testDir: 'e2e',
+  // Parallel workers share one dev server and one local Supabase; on 2026-12-04 the suite failed twice in parallel and passed serially (159 s vs ~130 s).
+  workers: 1,
   reporter: 'list',
   use: { baseURL: 'http://127.0.0.1:55330' },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],

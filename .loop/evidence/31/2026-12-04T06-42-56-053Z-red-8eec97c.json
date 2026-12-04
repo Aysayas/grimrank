@@ -1,0 +1,11 @@
+{
+  "label": "red-8eec97c",
+  "command": "npx vitest run web/dish-label.test.ts",
+  "cwd": "C:\\dev\\projects\\grimrank\\.loop\\tmp\\red-8eec97c-0dfdde53",
+  "commit": "8eec97cb42449dfaec9c9c35d1da3234fc366303",
+  "exitCode": 1,
+  "timedOut": false,
+  "startedAt": "2026-12-04T06:42:56.053Z",
+  "durationMs": 5121,
+  "outputTail": "\n RUN  v4.1.12 C:/dev/projects/grimrank/.loop/tmp/red-8eec97c-0dfdde53\n\n ❯ |unit| web/dish-label.test.ts (1 test | 1 failed) 13ms\n   × food source label is Dish for a custom food with a recipe and Custom otherwise 10ms\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  |unit| web/dish-label.test.ts > food source label is Dish for a custom food with a recipe and Custom otherwise\nError: not implemented\n ❯ foodSourceLabel web/src/food.ts:37:9\n     35| // The Food screen's source label; a custom food whose id is in dishId…\n     36| export function foodSourceLabel(_source: string, _ref: string | null, …\n     37|   throw new Error('not implemented')\n       |         ^\n     38| }\n     39|\n ❯ web/dish-label.test.ts:6:10\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\n\n Test Files  1 failed (1)\n      Tests  1 failed (1)\n   Start at  14:43:00\n   Duration  661ms (transform 84ms, setup 0ms, import 132ms, tests 13ms, environment 0ms)\n\n"
+}

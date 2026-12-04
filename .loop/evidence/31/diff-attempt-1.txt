@@ -1,0 +1,4 @@
+e2e/dish-label.spec.ts
+web/dish-label.test.ts
+web/src/food.ts
+web/src/screens/Food.tsx

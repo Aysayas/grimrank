@@ -1,0 +1,11 @@
+{
+  "label": "e2e-dish",
+  "command": "npx playwright test e2e/dish.spec.ts",
+  "cwd": "C:\\dev\\projects\\grimrank",
+  "commit": "d180bb131849a0da0655376fefcc1df8a8a28533",
+  "exitCode": 0,
+  "timedOut": false,
+  "startedAt": "2026-12-04T05:24:14.199Z",
+  "durationMs": 36988,
+  "outputTail": "\nRunning 2 tests using 1 worker\n\n  ok 1 [chromium] › e2e\\dish.spec.ts:57:1 › lifter builds a dish from searched foods and sees its per 100 g values update (3.3s)\n  ok 2 [chromium] › e2e\\dish.spec.ts:84:1 › a saved dish is found in search and logged like any other food, and a cancelled dish is not saved (4.0s)\n\n  2 passed (22.4s)\n"
+}

@@ -1,0 +1,7 @@
+e2e/dish.spec.ts
+supabase/dish.test.ts
+supabase/migrations/20261204000013_dish.sql
+web/dish.test.ts
+web/src/food.ts
+web/src/index.css
+web/src/screens/Food.tsx

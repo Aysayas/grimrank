@@ -1,0 +1,11 @@
+{
+  "label": "red-4f4f1ea",
+  "command": "npx vitest run web/share-card.test.ts",
+  "cwd": "C:\\dev\\projects\\grimrank\\.loop\\tmp\\red-4f4f1ea-3baf6b11",
+  "commit": "4f4f1ead74afa7c46dec45ef04f4f10a3b67ab46",
+  "exitCode": 1,
+  "timedOut": false,
+  "startedAt": "2026-12-04T06:10:25.016Z",
+  "durationMs": 4546,
+  "outputTail": "-   \"3 SETS\",\n-   \"+120 XP\",\n-   \"LEVEL 3 · LEVEL UP\",\n-   \"Bench Press · 65 KG\",\n-   \"Front delts Bronze\",\n- ]\n+ []\n\n ❯ web/share-card.test.ts:11:7\n      9|     prs: [{ exercise: 'Bench Press', weight_kg: 65 }],\n     10|     reward: { xp: 120, quest: false, level: 3, level_up: true, rank_up…\n     11|   })).toEqual(['PUSH A', '12/4/2026', '45 MIN', '1160 KG', '3 SETS', '…\n       |       ^\n     12|\n     13|   // No level-up: just the level.\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯\n\n FAIL  |unit| web/share-card.test.ts > card lines cap long lists and long text\nAssertionError: expected [] to deeply equal [ …(15) ]\n\n- Expected\n+ Received\n\n- [\n-   \"AN EXTREMELY LONG ROUTINE NAME …\",\n-   \"12/4/2026\",\n-   \"45 MIN\",\n-   \"1160 KG\",\n-   \"3 SETS\",\n-   \"+200 XP\",\n-   \"LEVEL 4\",\n-   \"Single Arm Cable Lateral Raise …\",\n-   \"Bench Press · 51 KG\",\n-   \"Squat · 52 KG\",\n-   \"+2 MORE PRS\",\n-   \"Chest Silver\",\n-   \"Lats Silver\",\n-   \"Quads Silver\",\n-   \"+1 MORE RANK-UPS\",\n- ]\n+ []\n\n ❯ web/share-card.test.ts:33:17\n     31|     },\n     32|   })\n     33|   expect(lines).toEqual([\n       |                 ^\n     34|     `${longTitle.toUpperCase().slice(0, 31)}…`, '12/4/2026', '45 MIN',…\n     35|     `${`${longExercise} · 50 KG`.slice(0, 31)}…`, 'Bench Press · 51 KG…\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯\n\n\n Test Files  1 failed (1)\n      Tests  2 failed (2)\n   Start at  14:10:28\n   Duration  647ms (transform 76ms, setup 0ms, import 119ms, tests 19ms, environment 0ms)\n\n"
+}

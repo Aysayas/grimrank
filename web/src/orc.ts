@@ -9,4 +9,8 @@ export function orcPrompt({ days_since, streak }: { days_since: number | null; s
   return { kind: 'missed', text: `${days_since} days since your last session. Back under the bar.` }
 }
 
-export const ORC_MASKS: { front: readonly string[]; back: readonly string[] } = { front: [], back: [] }
+// Which per-view muscle masks exist in web/public/orc (copied from Ascend).
+export const ORC_MASKS = {
+  front: ['abs', 'adductors', 'biceps', 'calves', 'chest', 'forearms', 'front_delts', 'glutes', 'quads', 'side_delts', 'tibialis', 'traps'],
+  back: ['abs', 'adductors', 'calves', 'forearms', 'glutes', 'hamstrings', 'lats', 'lower_back', 'rear_delts', 'side_delts', 'tibialis', 'traps', 'triceps', 'upper_back'],
+} as const

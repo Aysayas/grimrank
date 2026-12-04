@@ -114,3 +114,18 @@ h2 { margin: 0 0 8px; font-family: var(--font-head); letter-spacing: 0.06em; tex
 .orc-figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .scale { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0 0 8px; }
 .scale > span { width: 100%; }
+
+/* dashboard: ranked figure (tier-coloured muscle masks), body-part stats, inline SVG charts */
+.dashboard { max-width: 1100px; }
+.dash-grid { display: grid; gap: 16px; }
+.ranked { align-self: start; }
+.tier-layer { position: absolute; inset: 0; mask-size: 100% 100%; mask-repeat: no-repeat; -webkit-mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; }
+.stats { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.chart { display: block; width: 100%; height: auto; margin: 8px 0 0; }
+.chart rect { fill: var(--color-glow); }
+.chart line { stroke: var(--color-line); }
+.chart polyline { fill: none; stroke: var(--color-edge); stroke-width: 2; }
+.chart circle { fill: var(--color-edge); }
+@media (min-width: 1024px) {
+  .dash-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}

@@ -50,9 +50,9 @@ A public, social, game-style lifting app on the web: anyone signs up, logs worko
 - [x] Session summary: total volume, duration, PRs and per-exercise details; training history
 - Demo: log a full workout from a routine start to finish, offline in the middle, and see the summary and history.
 ### Phase 3 — Ranks, quests and motivation
-- [ ] Muscles rank up F→DX from real logs; quest picker, session-end reward, level-ups, streaks
-- [ ] Motivation from the orc mascot: prompts and accountability check-ins (missed-day nudge, weekly check-in)
-- [ ] Workout reminders (push notifications on the installed web app)
+- [x] Muscles rank up F→DX from real logs; quest picker, session-end reward, level-ups, streaks
+- [x] Motivation from the orc mascot: prompts and accountability check-ins (missed-day nudge, weekly check-in)
+- [x] Workout reminders (push notifications on the installed web app)
 - Demo: finish a session and watch a muscle rank up, with the quest reward and level-up.
 ### Phase 4 — Dashboard and figure
 - [ ] PC dashboard with the ranked body figure, body-part stats, volume and progress charts

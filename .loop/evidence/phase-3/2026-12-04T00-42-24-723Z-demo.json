@@ -1,0 +1,11 @@
+{
+  "label": "demo",
+  "command": "npm run demo:phase-3",
+  "cwd": "C:\\dev\\projects\\grimrank",
+  "commit": "79835d3ec703c5eba638ca54ef3fef5af808ae48",
+  "exitCode": 0,
+  "timedOut": false,
+  "startedAt": "2026-12-04T00:42:24.723Z",
+  "durationMs": 18907,
+  "outputTail": "\n> demo:phase-3\n> playwright test e2e/demo-phase-3.spec.ts\n\n\nRunning 1 test using 1 worker\n\n  ok 1 [chromium] › e2e\\demo-phase-3.spec.ts:21:1 › phase 3 demo: a lifter finishes a quest and sees a muscle rank up, the quest reward and a level-up (2.5s)\n\n  1 passed (12.0s)\n"
+}

@@ -1,0 +1,17 @@
+e2e/food.spec.ts
+supabase/food.test.ts
+supabase/migrations/20261204000012_food.sql
+web/food.test.ts
+web/src/App.tsx
+web/src/food.ts
+web/src/index.css
+web/src/ph-foods.ts
+web/src/screens/Food.tsx
+web/src/screens/Status.tsx
+worker/src/fixtures/off-not-found.json
+worker/src/fixtures/off-product.json
+worker/src/fixtures/usda-search.json
+worker/src/food.test.ts
+worker/src/food.ts
+worker/src/keep-alive.ts
+wrangler.jsonc

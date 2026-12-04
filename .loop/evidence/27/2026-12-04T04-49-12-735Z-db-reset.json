@@ -1,0 +1,11 @@
+{
+  "label": "db-reset",
+  "command": "npx supabase db reset --local",
+  "cwd": "C:\\dev\\projects\\grimrank",
+  "commit": "9ab53d89d3c80a41d6b21033c9d72e791ba4acd5",
+  "exitCode": 0,
+  "timedOut": false,
+  "startedAt": "2026-12-04T04:49:12.735Z",
+  "durationMs": 41838,
+  "outputTail": "Warning: --local isn't needed (local is the default) and will be removed in v4\nTarget: local stack (127.0.0.1:55322)\nResetting local database...\nRecreating database...\nInitialising schema...\nSeeding globals from roles.sql...\nApplying migration 20261204000000_keep_alive.sql...\nApplying migration 20261204000001_exercises.sql...\nApplying migration 20261204000002_routines_sessions.sql...\nApplying migration 20261204000003_session_sets.sql...\nApplying migration 20261204000004_progress.sql...\nApplying migration 20261204000005_checkins.sql...\nApplying migration 20261204000006_reminders.sql...\nApplying migration 20261204000007_dashboard.sql...\nApplying migration 20261204000008_body.sql...\nApplying migration 20261204000009_social.sql...\nApplying migration 20261204000010_leaderboard_feed.sql...\nApplying migration 20261204000011_guilds.sql...\nApplying migration 20261204000012_food.sql...\nno files matched pattern: supabase/seed.sql\nRestarting containers...\nFinished supabase db reset on branch loop/slice-27-food-log.\n{\"version\":\"\",\"message\":\"Reset local database.\",\"target\":{\"kind\":\"local\",\"host\":\"127.0.0.1\",\"port\":55322}}\nA new version of Supabase CLI is available: v3.5.0 (currently installed v3.4.0)\nWe recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli\n"
+}

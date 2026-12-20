@@ -1,8 +1,11 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useState, type CSSProperties, type FormEvent } from 'react'
 import { supabase } from '../supabase.ts'
 import { navigate } from '../router.ts'
 import { muscleLabel, type Progress } from '../progress.ts'
-import { orcPrompt } from '../orc.ts'
+import { ORC_MASKS, orcPrompt } from '../orc.ts'
+import { tierColor } from '../tiers.ts'
+import { Meter, Sky, Tabs } from '../holo.tsx'
+import { GuardianFrame, GuardianMark, NearRankPreview, WeeklyPortrait, nearRank, useGuardianKind } from '../guardian.tsx'
 
 type Checkin = { energy: number; soreness: number; plan_days: number }
 type Motivation = { days_since: number | null; week_start: string; week_days: number; checkin: Checkin | null }
@@ -67,7 +70,7 @@ function Reminders() {
   }
 
   return (
-    <section className="card" data-testid="reminders">
+    <section className="reminders" data-testid="reminders">
       <h2>Workout reminders</h2>
       {error && <p className="error" role="alert">{error}</p>}
       {on !== null ? <>
@@ -86,14 +89,34 @@ function Reminders() {
   )
 }
 
+type Rank = Progress['ranks'][number]
+type View = 'front' | 'back'
+
+function OrcLayers({ view, ranks }: { view: View; ranks: Rank[] }) {
+  return <>
+    <img src={`/orc/${view}_base.webp`} alt="" />
+    {ranks.filter((r) => r.tier && (ORC_MASKS[view] as readonly string[]).includes(r.muscle)).map((r) => {
+      const color = tierColor(r.tier)!
+      const url = `url(/orc/${view}_${r.muscle}.webp)`
+      return <i key={r.muscle} style={{ backgroundColor: color, maskImage: url, WebkitMaskImage: url, filter: `drop-shadow(0 0 5px ${color})` }} />
+    })}
+    <img src={`/orc/${view}_lines.webp`} alt="" />
+  </>
+}
+
+const EXPLORE = [['/routines', 'Workouts'], ['/exercises', 'Exercises'], ['/body', 'Body'], ['/feed', 'Feed'],
+  ['/guild', 'Guild'], ['/leaderboard', 'Leaderboard']]
+
 export function Status() {
   const [progress, setProgress] = useState<Progress | null>(null)
   const [empty, setEmpty] = useState(false)
-  const [routines, setRoutines] = useState<{ id: string; name: string }[]>([])
+  const [routines, setRoutines] = useState<{ id: string; name: string; routine_exercise: { count: number }[] }[]>([])
   const [picked, setPicked] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [motivation, setMotivation] = useState<Motivation | null>(null)
+  const [name, setName] = useState<string | null>(null)
+  const [view, setView] = useState<View>('front')
 
   useEffect(() => {
     let stale = false
@@ -101,13 +124,15 @@ export function Status() {
     Promise.all([
       supabase.rpc('progress', { tz }),
       supabase.from('workout_session').select('id', { count: 'exact', head: true }).not('ended_at', 'is', null),
-      supabase.from('routine').select('id, name').order('created_at'),
+      supabase.from('routine').select('id, name, routine_exercise(count)').order('created_at'),
       supabase.rpc('motivation', { tz }),
-    ]).then(([p, f, r, m]) => {
+      supabase.from('profile').select('display_name').maybeSingle(),
+    ]).then(([p, f, r, m, pr]) => {
       if (stale) return
       setError(p.error?.message ?? f.error?.message ?? r.error?.message ?? m.error?.message ?? null)
       setProgress(p.data as Progress | null); setEmpty(f.count === 0)
       setMotivation(m.data as Motivation | null)
+      setName(pr.data?.display_name ?? null)
       const list = r.data ?? []
       setRoutines(list)
       const saved = localStorage.getItem(QUEST_KEY)
@@ -142,69 +167,115 @@ export function Status() {
   }
 
   const prompt = motivation && orcPrompt({ days_since: motivation.days_since, streak: progress?.streak ?? 0 })
+  const quest = routines.find((r) => r.id === picked)
+  const moves = quest?.routine_exercise[0]?.count ?? 0
+  const top = progress ? [...progress.ranks].sort((a, b) => b.credited - a.credited).slice(0, 3).filter((r) => r.credited > 0) : []
+  const loading = !progress && !error
+  const guardian = useGuardianKind(motivation?.days_since, progress?.ranks, !!motivation && (!!progress || !!error))
+  const near = guardian === 'near' && progress ? nearRank(progress.ranks) : null
 
   return (
-    <main className="frame" data-testid="status-panel">
-      <h1>STATUS</h1>
-      {error && <p className="error" role="alert">{error}</p>}
-      {prompt && <section className="card orc-card" data-testid="orc-prompt" data-kind={prompt.kind}>
-        <div className="orc-figure" role="img" aria-label="Orc">
-          <img src="/orc/front_base.webp" alt="" />
-          <img src="/orc/front_lines.webp" alt="" />
-        </div>
-        <p>{prompt.text}</p>
-      </section>}
-      {motivation && (motivation.checkin
-        ? <p data-testid="week-plan">{`This week ${motivation.week_days} / ${motivation.checkin.plan_days} days`}</p>
-        : <form className="card" data-testid="weekly-checkin" onSubmit={saveCheckin}>
-          <h2>Weekly check-in</h2>
-          {(['Energy', 'Soreness'] as const).map((g) => (
-            <div key={g} role="radiogroup" aria-label={g} className="scale">
-              <span>{g}</span>
-              {SCALE.map((v) => <label key={v} className="quest"><input type="radio" name={g.toLowerCase()} value={v} required />{v}</label>)}
+    <div className="holo status">
+      <Sky />
+      <header className="holo-top">
+        <h1>STATUS</h1>
+        <span>✧ Grimrank</span>
+      </header>
+      <main>
+        {error && <p className="error panel" role="alert">{error}</p>}
+        <div className="hero">
+          <div>
+            <section className="panel player" data-testid="status-panel" aria-busy={loading}>
+              <h2>Player overview</h2>
+              <p className="name">{name ?? 'Player'}</p>
+              {empty && <p data-testid="empty-state">Nothing logged yet. Your stats will show here.</p>}
+              {progress ? <>
+                <div className="row"><span>{`Level ${progress.level}`}</span><b>{`${progress.xp_into} / ${progress.xp_next} XP`}</b></div>
+                <div className="xp" role="progressbar" aria-label="XP to next level" aria-valuemin={0}
+                  aria-valuemax={progress.xp_next} aria-valuenow={progress.xp_into}>
+                  <div style={{ width: `${(100 * progress.xp_into) / progress.xp_next}%` }} />
+                </div>
+                <div className="row"><span>Day streak</span> <b>{progress.streak}</b></div>
+              </> : loading && <p className="muted">Reading your stats…</p>}
+              <a className="primary" href="/dashboard">View ranks</a>
+            </section>
+          </div>
+
+          <div className="figure">
+            <div className={`orc ${view}`} role="img" aria-label={`Orc, ${view} view, muscles coloured by rank`}
+              style={{ '--outline': `url(/orc/${view}_base.webp)` } as CSSProperties}>
+              <OrcLayers view={view} ranks={progress?.ranks ?? []} />
+              <div className="slice" aria-hidden="true"><OrcLayers view={view} ranks={progress?.ranks ?? []} /></div>
             </div>
-          ))}
-          <label>Days you plan to train<input type="number" name="plan_days" min={1} max={7} required /></label>
-          <button type="submit" disabled={busy}>Save check-in</button>
-        </form>)}
-      {empty && <p data-testid="empty-state">Nothing logged yet. Your stats will show here.</p>}
-      {progress && <>
-        <section className="card">
-          <h2>{`Level ${progress.level}`}</h2>
-          <p>{`${progress.xp_into} / ${progress.xp_next} XP`}</p>
-          <p>{`Day streak ${progress.streak}`}</p>
-        </section>
-        <section className="card">
-          <h2>Muscle ranks</h2>
-          <ul className="ranks">
-            {progress.ranks.map((r) => <li key={r.muscle} data-testid="muscle-rank">{`${muscleLabel(r.muscle)} ${r.tier ?? '—'}`}</li>)}
-          </ul>
-        </section>
-      </>}
-      <section className="card" data-testid="quest-picker">
-        <h2>Quests</h2>
-        {routines.length ? <>
-          {routines.map((r) => (
-            <label key={r.id} className="quest">
-              <input type="radio" name="quest" checked={picked === r.id} onChange={() => pick(r.id)} />{r.name}
-            </label>
-          ))}
-          <button type="button" disabled={busy || !picked} onClick={startQuest}>Start quest</button>
-        </> : <p><a href="/routines">Make a routine to get quests</a></p>}
-      </section>
-      <Reminders />
-      <p><a href="/routines">Workouts</a></p>
-      <p><a href="/exercises">Exercises</a></p>
-      <p><a href="/history">History</a></p>
-      <p><a href="/dashboard">Dashboard</a></p>
-      <p><a href="/body">Body</a></p>
-      <p><a href="/profile">Profile</a></p>
-      <p><a href="/leaderboard">Leaderboard</a></p>
-      <p><a href="/feed">Feed</a></p>
-      <p><a href="/guild">Guild</a></p>
-      <p><a href="/food">Food</a></p>
-      <button type="button" onClick={() => supabase.auth.signOut()}>Sign out</button>
-      <p><a href="/privacy">Privacy</a></p>
-    </main>
+            <button type="button" className="turn" onClick={() => setView(view === 'front' ? 'back' : 'front')}>
+              {`↻ Show ${view === 'front' ? 'back' : 'front'}`}
+            </button>
+            {prompt && <GuardianFrame open={guardian === 'return'}>
+              <p className="orc-say" data-testid="orc-prompt" data-kind={prompt.kind}><GuardianMark />{prompt.text}</p>
+            </GuardianFrame>}
+            {near && <NearRankPreview near={near} />}
+          </div>
+
+          <div>
+            <section className="panel" data-testid="quest-picker">
+              <h2>Today</h2>
+              {routines.length ? <>
+                <p className="label">Daily quest</p>
+                <p className="quest-name">{quest?.name}</p>
+                <p className="muted">{`${moves} exercise${moves === 1 ? '' : 's'}`}</p>
+                <button type="button" className="primary" disabled={busy || !picked} onClick={startQuest}>Start quest</button>
+                <fieldset className="quests">
+                  <legend>{routines.length > 1 ? 'Choose another quest' : 'Quest'}</legend>
+                  {routines.map((r) => (
+                    <label key={r.id} className="quest">
+                      <input type="radio" name="quest" checked={picked === r.id} onChange={() => pick(r.id)} />{r.name}
+                    </label>
+                  ))}
+                </fieldset>
+              </> : <p><a href="/routines">Make a routine to get quests</a></p>}
+            </section>
+            <section className="panel">
+              <h2>Muscle ranks</h2>
+              {top.length ? top.map((r) => <Meter key={r.muscle} rank={r} />)
+                : <p className="muted">Log sets to rank your muscles.</p>}
+              {progress && <details className="all">
+                <summary>All muscles</summary>
+                {progress.ranks.map((r) => <Meter key={r.muscle} rank={r} testid="muscle-rank" />)}
+              </details>}
+            </section>
+          </div>
+        </div>
+
+        <div className="wide">
+          <section className="panel">
+            <h2>This week</h2>
+            {motivation && <div className="g-weekly-wrap">{guardian === 'weekly' && <WeeklyPortrait />}{motivation.checkin
+              ? <p data-testid="week-plan">{`This week ${motivation.week_days} / ${motivation.checkin.plan_days} days`}</p>
+              : <form data-testid="weekly-checkin" onSubmit={saveCheckin}>
+                <h3>Weekly check-in</h3>
+                {(['Energy', 'Soreness'] as const).map((g) => (
+                  <div key={g} role="radiogroup" aria-label={g} className="scale">
+                    <span>{g}</span>
+                    {SCALE.map((v) => <label key={v} className="quest"><input type="radio" name={g.toLowerCase()} value={v} required />{v}</label>)}
+                  </div>
+                ))}
+                <label>Days you plan to train<input type="number" name="plan_days" min={1} max={7} required /></label>
+                <button type="submit" disabled={busy}>Save check-in</button>
+              </form>}</div>}
+            <Reminders />
+            <div className="links"><a href="/dashboard">Dashboard</a><a href="/history">History</a></div>
+          </section>
+          <section className="panel">
+            <h2>Explore</h2>
+            <div className="links">{EXPLORE.map(([href, label]) => <a key={href} href={href}>{label}</a>)}</div>
+            <div className="links">
+              <a href="/privacy">Privacy</a>
+              <button type="button" onClick={() => supabase.auth.signOut()}>Sign out</button>
+            </div>
+          </section>
+        </div>
+      </main>
+      <Tabs current="/status" />
+    </div>
   )
 }

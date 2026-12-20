@@ -1,5 +1,6 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useState, type CSSProperties, type FormEvent } from 'react'
 import { supabase } from '../supabase.ts'
+import { Page } from '../holo.tsx'
 
 type Member = { username: string; display_name: string | null; week_sets: number; is_owner: boolean }
 type GuildView = { name: string; owner_username: string; is_owner: boolean; target_sets: number; week_sets: number; members: Member[] }
@@ -51,30 +52,30 @@ export function Guild() {
   const done = guild ? guild.week_sets >= guild.target_sets : false
 
   return (
-    <main className="frame">
-      <h1>GUILD</h1>
-      {error && <p className="error" role="alert">{error}</p>}
-      {hasProfile === false && <><p>Make a profile to join a guild.</p><p><a href="/profile">Profile</a></p></>}
-      {hasProfile && guild === null && <form className="card" onSubmit={submitName}>
+    <Page title="GUILD" scene={3} tab="/feed" className="guild-page">
+      {error && <p className="error panel" role="alert">{error}</p>}
+      {hasProfile === false && <section className="panel"><p>Make a profile to join a guild.</p><a className="primary" href="/profile">Profile</a></section>}
+      {hasProfile && guild === null && <form className="panel" onSubmit={submitName}>
         <p>You are not in a guild.</p>
         <label htmlFor="g-name">Guild name</label>
         <input id="g-name" value={name} onChange={(e) => setName(e.target.value)} minLength={3} maxLength={30} required />
         <div className="guild-actions">
-          <button type="submit" value="create" disabled={busy}>Create guild</button>
+          <button type="submit" className="primary" value="create" disabled={busy}>Create guild</button>
           <button type="submit" value="join" disabled={busy}>Join guild</button>
         </div>
       </form>}
       {guild && <>
-        <section className="card">
-          <h2 data-testid="guild" data-name={guild.name}>{guild.name}</h2>
+        <section className="panel">
+          <p className="label">✧ Guild</p>
+          <div className="guild-head"><img className="crest" src="/guardian/guild.webp" alt="" /><h2 data-testid="guild" data-name={guild.name}>{guild.name}</h2></div>
           <p className="guild-owner">{`Owner ${guild.owner_username}`}</p>
           <div className="guild-quest" data-testid="guild-quest" data-done={guild.week_sets} data-target={guild.target_sets}>
             <p>{`Weekly quest: ${guild.week_sets} / ${guild.target_sets} sets`}</p>
-            <div className="guild-bar"><span style={{ width: `${Math.min(100, (100 * guild.week_sets) / guild.target_sets)}%` }} /></div>
+            <div className="guild-bar" style={{ '--fill': `${Math.min(100, (100 * guild.week_sets) / guild.target_sets)}%` } as CSSProperties}><span /></div>
             {done && <p className="guild-done">Quest complete</p>}
           </div>
         </section>
-        <section className="card">
+        <section className="panel">
           <h2>Members</h2>
           <ul className="guild-members">
             {guild.members.map((m) => (
@@ -87,7 +88,7 @@ export function Guild() {
           </ul>
           <button type="button" disabled={busy} onClick={() => call('leave_guild')}>Leave guild</button>
         </section>
-        <form className="card" onSubmit={report}>
+        <form className="panel quiet" onSubmit={report}>
           <h2>Report guild</h2>
           <label htmlFor="g-reason">Reason</label>
           <input id="g-reason" value={reason} onChange={(e) => setReason(e.target.value)} maxLength={500} required />
@@ -95,7 +96,6 @@ export function Guild() {
           {reported && <p>Report sent.</p>}
         </form>
       </>}
-      <p><a href="/status">Status</a></p>
-    </main>
+    </Page>
   )
 }

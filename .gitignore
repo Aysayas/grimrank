@@ -14,3 +14,4 @@ playwright-report/
 supabase/.branches/
 .dev.vars
 .dev.vars.*
+.review/

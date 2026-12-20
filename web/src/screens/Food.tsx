@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { supabase } from '../supabase.ts'
+import { Page } from '../holo.tsx'
 import { MEALS, dayTotals, dishPer100g, entryNutrition, foodSourceLabel, type DishIngredient, type FoodEntry, type MealKey } from '../food.ts'
 import { PH_FOODS } from '../ph-foods.ts'
 
@@ -206,17 +207,20 @@ export function Food() {
   const dishPer = dish && dishPer100g(dish)
 
   return (
-    <main className="frame food" data-testid="food">
-      <h1>FOOD</h1>
-      {error && <p className="error" role="alert">{error}</p>}
-      <label>Date<input type="date" value={day} onChange={(e) => e.target.value && setDay(e.target.value)} required /></label>
-
-      <section className="card food-totals">
+    <Page title="FOOD" scene={0} tab="/food" className="food" testid="food">
+      {error && <p className="error panel" role="alert">{error}</p>}
+      <section className="panel food-totals">
+        <p className="label">✧ Health</p>
+        <label>Date<input type="date" value={day} onChange={(e) => e.target.value && setDay(e.target.value)} required /></label>
         <p data-testid="food-totals">
           {target ? `${totals.kcal} / ${target.kcal} kcal · ${totals.protein} / ${target.protein_g} g protein`
             : `${totals.kcal} kcal · ${totals.protein} g protein`}
         </p>
-        {!target && <p>Set targets to compare.</p>}
+        {target && <div className="macro-bars" aria-hidden="true">
+          <div className="xp"><div style={{ width: `${Math.min(100, (100 * totals.kcal) / target.kcal)}%` }} /></div>
+          <div className="xp protein"><div style={{ width: `${Math.min(100, target.protein_g ? (100 * totals.protein) / target.protein_g : 0)}%` }} /></div>
+        </div>}
+        {!target && <p className="muted">Set targets to compare.</p>}
         <form className="food-row" onSubmit={saveTargets}>
           <label>Calorie target (kcal)<input type="number" name="kcal" min={500} max={10000} step={1} defaultValue={target?.kcal} key={`k${target?.kcal}`} required /></label>
           <label>Protein target (g)<input type="number" name="protein_g" min={0} max={500} step={1} defaultValue={target?.protein_g} key={`p${target?.protein_g}`} required /></label>
@@ -224,16 +228,16 @@ export function Food() {
         </form>
       </section>
 
-      <section className="card">
+      <section className="panel">
         <h2>Training</h2>
         {workouts.length ? <ul className="food-list">
           {workouts.map((id) => <li key={id} data-testid="food-day-workout"><a href={`/history?id=${id}`}>Workout logged</a></li>)}
-        </ul> : <p>No workout this day.</p>}
+        </ul> : <p className="muted">No workout this day.</p>}
       </section>
 
-      <section className="card">
+      <section className="panel">
         <h2>Meals</h2>
-        {!entries.length && <p>No food logged this day.</p>}
+        {!entries.length && <p className="muted">No food logged this day.</p>}
         {MEALS.map((m) => {
           const list = entries.filter((e) => e.meal === m.key)
           const t = totals.byMeal[m.key]
@@ -256,11 +260,11 @@ export function Food() {
         })}
       </section>
 
-      <section className="card">
+      <section className="panel">
         <h2>Add food</h2>
         <form className="food-row" onSubmit={search}>
           <label>Search foods<input type="search" name="q" maxLength={120} /></label>
-          <button type="submit" disabled={busy}>Search</button>
+          <button type="submit" className="primary" disabled={busy}>Search</button>
         </form>
         <form className="food-row" onSubmit={(e) => { e.preventDefault(); lookUp(barcodeRef.current?.value ?? '') }}>
           <label>Barcode<input ref={barcodeRef} name="barcode" inputMode="numeric" pattern="\d{8,14}" title="8 to 14 digits" /></label>
@@ -291,16 +295,15 @@ export function Food() {
         </div>}
       </section>
 
-      <form className="card" onSubmit={saveCustom}>
+      <form className="panel" onSubmit={saveCustom}>
         <h2>New custom food</h2>
         <label>Food name<input name="name" maxLength={120} required /></label>
         <label>kcal per 100 g<input type="number" name="kcal_100g" min={0} max={900} step="any" required /></label>
         <label>Protein per 100 g<input type="number" name="protein_100g" min={0} max={100} step="any" required /></label>
-        <button type="submit" disabled={busy}>Save custom food</button>
+        <button type="submit" className="primary" disabled={busy}>Save custom food</button>
       </form>
 
       <p className="food-credit">{CREDIT}</p>
-      <p><a href="/status">Status</a></p>
-    </main>
+    </Page>
   )
 }

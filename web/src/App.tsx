@@ -4,9 +4,11 @@ import { supabase } from './supabase.ts'
 import { navigate, usePath } from './router.ts'
 import { SignUp } from './screens/SignUp.tsx'
 import { SignIn } from './screens/SignIn.tsx'
+import { Landing } from './screens/Landing.tsx'
 import { ForgotPassword } from './screens/ForgotPassword.tsx'
 import { ResetPassword } from './screens/ResetPassword.tsx'
 import { Status } from './screens/Status.tsx'
+import { Page } from './holo.tsx'
 import { Privacy } from './screens/Privacy.tsx'
 import { Routines } from './screens/Routines.tsx'
 import { Workout } from './screens/Workout.tsx'
@@ -34,12 +36,12 @@ export function App() {
   const target = session === undefined ? null
     : SIGNED_IN_ONLY.includes(path) && !session ? '/sign-in'
     : (path === '/' || path === '/sign-in' || path === '/sign-up') && session ? '/status'
-    : path === '/' ? '/sign-in'
     : null
   useEffect(() => { if (target) navigate(target) }, [target])
 
   if (session === undefined || target) return null
   switch (path) {
+    case '/': return <Landing />
     case '/sign-up': return <SignUp />
     case '/sign-in': return <SignIn />
     case '/forgot-password': return <ForgotPassword />
@@ -57,6 +59,6 @@ export function App() {
     case '/feed': return <Feed />
     case '/guild': return <Guild />
     case '/food': return <Food />
-    default: return <main className="frame"><h1>Not found</h1><a href="/sign-in">Sign in</a></main>
+    default: return <Page title="Not found" scene={3}><section className="panel"><p>This page does not exist.</p><a className="primary" href="/sign-in">Sign in</a></section></Page>
   }
 }

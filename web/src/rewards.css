@@ -1,0 +1,20 @@
+/* Agent A owns this file: post-session rewards and the silent set acknowledgement. Scope every rule under .holo. */
+
+/* silent set acknowledgement */
+.holo .log-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.holo .set-logged { margin: 0; min-height: 1.5em; font: 600 14px "Segoe UI", sans-serif; color: #96DFFF; }
+.holo .set-logged:not(:empty)::before { content: "◆ "; font-size: 10px; }
+
+/* reward panel */
+.holo .reward { background: linear-gradient(#0a2a40cc, #05172ae6); border-color: #96dfff66; box-shadow: inset 0 0 28px #96dfff14, 0 0 18px #00132866; }
+.holo .reward .xp-gain { color: #96DFFF; text-shadow: 0 0 18px #96dfff55; }
+.holo .reward-rows li { gap: 10px; padding: 0 4px; }
+.holo .reward-rows .mark { width: 32px; height: 32px; margin-left: auto; object-fit: contain; }
+.holo .best li { gap: 10px; padding: 0 4px; color: #FFDA86; }
+.holo .best .mark { width: 28px; height: 28px; margin-left: auto; object-fit: contain; }
+
+/* the one highlighted result: final state is static, a single 720 ms pulse leads into it */
+.holo [data-pulse="true"] { border-radius: 4px; background: #ffda860f; box-shadow: inset 0 0 0 1px #ffda8666; animation: reward-pulse 720ms ease-out 1; }
+.holo .xp-gain[data-pulse="true"] { background: none; box-shadow: none; text-shadow: 0 0 26px #96dfffaa; }
+@keyframes reward-pulse { from { background-color: #ffda8640; box-shadow: inset 0 0 0 1px #ffda86cc, 0 0 16px #ffda8688; } }
+@media (prefers-reduced-motion: reduce) { .holo [data-pulse="true"] { animation: none; } }

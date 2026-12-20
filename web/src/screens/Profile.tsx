@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { supabase } from '../supabase.ts'
+import { Page } from '../holo.tsx'
 
 type Visibility = 'public' | 'friends' | 'private'
 const VISIBILITY: { value: Visibility; label: string }[] = [
@@ -37,11 +38,11 @@ function ProfileView({ username }: { username: string }) {
   }
 
   return (
-    <main className="frame profile">
-      <h1>PROFILE</h1>
-      {error && <p className="error" role="alert">{error}</p>}
-      {view === null && <p>Profile not found.</p>}
-      {view && <section className="card" data-testid="profile-view" data-username={view.username} data-visibility={view.visibility}>
+    <Page title="PROFILE" scene={1} tab="/profile" className="profile">
+      {error && <p className="error panel" role="alert">{error}</p>}
+      {view === null && <p className="panel">Profile not found.</p>}
+      {view && <section className="panel player-card" data-testid="profile-view" data-username={view.username} data-visibility={view.visibility}>
+        <p className="label">✧ Player</p>
         <h2>{view.username}</h2>
         {view.display_name !== null ? <>
           <p>{view.display_name}</p>
@@ -50,9 +51,8 @@ function ProfileView({ username }: { username: string }) {
         {view.friendship === 'none' && <button type="button" onClick={send}>Send request</button>}
         {view.friendship === 'outgoing' && <p>Request sent</p>}
       </section>}
-      <p><a href="/profile">My profile</a></p>
-      <p><a href="/status">Status</a></p>
-    </main>
+      <a className="primary" href="/profile">My profile</a>
+    </Page>
   )
 }
 
@@ -125,11 +125,12 @@ function MyProfile() {
   const accepted = friends.filter((f) => f.status === 'accepted')
 
   return (
-    <main className="frame profile">
-      <h1>PROFILE</h1>
-      {error && <p className="error" role="alert">{error}</p>}
-      {exists === false && <p>Make a profile so friends can find you.</p>}
-      {exists !== null && <form className="card" onSubmit={save}>
+    <Page title="PROFILE" scene={1} tab="/profile" className="profile">
+      {error && <p className="error panel" role="alert">{error}</p>}
+      {exists !== null && <form className="panel player-card" onSubmit={save}>
+        <p className="label">✧ Player</p>
+        <h2>Player card</h2>
+        {exists === false && <p>Make a profile so friends can find you.</p>}
         <label htmlFor="p-username">Username</label>
         <input id="p-username" value={username} onChange={(e) => setUsername(e.target.value.toLowerCase())} pattern="[a-z0-9_]{3,20}" required />
         <label htmlFor="p-name">Display name</label>
@@ -138,17 +139,18 @@ function MyProfile() {
         <select id="p-visibility" value={visibility} onChange={(e) => setVisibility(e.target.value as Visibility)}>
           {VISIBILITY.map((v) => <option key={v.value} value={v.value}>{v.label}</option>)}
         </select>
-        <button type="submit" disabled={busy}>Save profile</button>
+        <button type="submit" className="primary" disabled={busy}>Save profile</button>
       </form>}
       {exists && <>
-        <form className="card" onSubmit={send}>
+        <form className="panel" onSubmit={send}>
           <h2>Add friend</h2>
           <label htmlFor="p-add">Friend's username</label>
           <input id="p-add" value={add} onChange={(e) => setAdd(e.target.value)} required />
           <button type="submit" disabled={busy}>Send request</button>
         </form>
-        <section className="card">
+        <section className="panel">
           <h2>Friend requests</h2>
+          {!incoming.length && <p className="muted">No requests.</p>}
           <ul className="friend-list">
             {incoming.map((f) => (
               <li key={f.username} data-testid="friend-request" data-username={f.username}>
@@ -159,8 +161,9 @@ function MyProfile() {
             ))}
           </ul>
         </section>
-        <section className="card">
+        <section className="panel">
           <h2>Sent requests</h2>
+          {!sent.length && <p className="muted">None waiting.</p>}
           <ul className="friend-list">
             {sent.map((f) => (
               <li key={f.username} data-testid="sent-request" data-username={f.username}>
@@ -170,7 +173,7 @@ function MyProfile() {
             ))}
           </ul>
         </section>
-        <section className="card">
+        <section className="panel">
           <h2>Friends</h2>
           {accepted.length ? <ul className="friend-list">
             {accepted.map((f) => (
@@ -179,11 +182,17 @@ function MyProfile() {
                 <button type="button" disabled={busy} onClick={() => act(f, false)}>Remove</button>
               </li>
             ))}
-          </ul> : <p>No friends yet.</p>}
+          </ul> : <p className="muted">No friends yet.</p>}
         </section>
       </>}
-      <p><a href="/status">Status</a></p>
-    </main>
+      <section className="panel">
+        <h2>Account</h2>
+        <div className="links">
+          <a href="/privacy">Privacy</a>
+          <button type="button" onClick={() => supabase.auth.signOut()}>Sign out</button>
+        </div>
+      </section>
+    </Page>
   )
 }
 

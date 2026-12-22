@@ -170,6 +170,7 @@ export function Status() {
   const quest = routines.find((r) => r.id === picked)
   const moves = quest?.routine_exercise[0]?.count ?? 0
   const top = progress ? [...progress.ranks].sort((a, b) => b.credited - a.credited).slice(0, 3).filter((r) => r.credited > 0) : []
+  const best = top.find((r) => r.tier)
   const loading = !progress && !error
   const guardian = useGuardianKind(motivation?.days_since, progress?.ranks, !!motivation && (!!progress || !!error))
   const near = guardian === 'near' && progress ? nearRank(progress.ranks) : null
@@ -187,13 +188,17 @@ export function Status() {
           <div>
             <section className="panel player" data-testid="status-panel" aria-busy={loading}>
               <h2>Player overview</h2>
-              <p className="name">{name ?? 'Player'}</p>
+              <dl className="sys-id">
+                <div><dt>Name</dt><dd className="name">{name ?? 'Player'}</dd></div>
+                <div><dt>Job</dt><dd>Hunter</dd></div>
+                <div><dt>Title</dt><dd data-testid="player-title">{best ? `${best.tier}-rank ${muscleLabel(best.muscle)}` : 'None'}</dd></div>
+              </dl>
               {empty && <p data-testid="empty-state">Nothing logged yet. Your stats will show here.</p>}
               {progress ? <>
-                <div className="row"><span>{`Level ${progress.level}`}</span><b>{`${progress.xp_into} / ${progress.xp_next} XP`}</b></div>
-                <div className="xp" role="progressbar" aria-label="XP to next level" aria-valuemin={0}
-                  aria-valuemax={progress.xp_next} aria-valuenow={progress.xp_into}>
-                  <div style={{ width: `${(100 * progress.xp_into) / progress.xp_next}%` }} />
+                <div className="row lvl"><span>{`Level ${progress.level}`}</span><b>{`${progress.xp_into} / ${progress.xp_next} XP`}</b></div>
+                <div className="track xp-cells" role="progressbar" aria-label="XP to next level" aria-valuemin={0}
+                  aria-valuemax={progress.xp_next} aria-valuenow={progress.xp_into} style={{ '--tone': 'var(--ice)' } as CSSProperties}>
+                  <i style={{ '--fill': `${Math.floor((10 * progress.xp_into) / progress.xp_next) * 10}%` } as CSSProperties} />
                 </div>
                 <div className="row"><span>Day streak</span> <b>{progress.streak}</b></div>
               </> : loading && <p className="muted">Reading your stats…</p>}
@@ -222,7 +227,12 @@ export function Status() {
               {routines.length ? <>
                 <p className="label">Daily quest</p>
                 <p className="quest-name">{quest?.name}</p>
-                <p className="muted">{`${moves} exercise${moves === 1 ? '' : 's'}`}</p>
+                <ul className="goals" data-testid="quest-goals">
+                  <li><span>{`Clear every exercise (${moves})`}</span><b>{`[${motivation?.days_since === 0 ? 1 : 0}/1]`}</b></li>
+                  {motivation?.checkin && <li><span>Weekly plan</span><b>{`[${motivation.week_days}/${motivation.checkin.plan_days}]`}</b></li>}
+                </ul>
+                {prompt?.kind === 'streak-risk' && <p className="sys-warn">{`Warning: ${prompt.text}`}</p>}
+                <p className="quest-reward"><span>Reward</span>+50 XP bonus · 20 XP a set</p>
                 <button type="button" className="primary" disabled={busy || !picked} onClick={startQuest}>Start quest</button>
                 <fieldset className="quests">
                   <legend>{routines.length > 1 ? 'Choose another quest' : 'Quest'}</legend>

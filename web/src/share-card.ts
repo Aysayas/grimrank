@@ -26,12 +26,13 @@ export function cardLines(input: CardInput): string[] {
 }
 
 const SIZE = 1080
-const HEAD = 'Rajdhani, "Arial Narrow", system-ui, sans-serif'
+const HEAD = 'Georgia, "Times New Roman", serif'
+const BODY = '"Segoe UI", system-ui, sans-serif'
 
-// Same-origin orc art keeps the canvas exportable; a missing image just leaves it out.
-async function orc(): Promise<HTMLImageElement | null> {
+// Same-origin guardian art keeps the canvas exportable; a missing image just leaves it out.
+async function guardian(): Promise<HTMLImageElement | null> {
   const img = new Image()
-  img.src = '/orc/front_lines.webp'
+  img.src = '/guardian/guardian.webp'
   try { await img.decode(); return img } catch { return null }
 }
 
@@ -41,10 +42,13 @@ export async function drawCard(lines: string[]): Promise<Blob> {
   const ctx = canvas.getContext('2d')
   if (!ctx) throw new Error('Canvas is not available')
 
-  ctx.fillStyle = '#02050b'
+  const bg = ctx.createLinearGradient(0, 0, 0, SIZE)
+  bg.addColorStop(0, '#061121')
+  bg.addColorStop(1, '#02050b')
+  ctx.fillStyle = bg
   ctx.fillRect(0, 0, SIZE, SIZE)
 
-  const art = await orc()
+  const art = await guardian()
   if (art) {
     const h = 760, w = (art.naturalWidth / art.naturalHeight) * h
     ctx.globalAlpha = 0.5
@@ -52,23 +56,25 @@ export async function drawCard(lines: string[]): Promise<Blob> {
     ctx.globalAlpha = 1
   }
 
-  ctx.strokeStyle = '#5cc6f2'
-  ctx.lineWidth = 6
-  ctx.shadowColor = '#3fa9ff'
-  ctx.shadowBlur = 32
+  ctx.strokeStyle = '#96dfff'
+  ctx.lineWidth = 3
+  ctx.shadowColor = '#96dfff'
+  ctx.shadowBlur = 24
   ctx.strokeRect(40, 40, SIZE - 80, SIZE - 80)
+  ctx.lineWidth = 1
+  ctx.strokeRect(58, 58, SIZE - 116, SIZE - 116)
 
-  ctx.fillStyle = '#e8eefc'
+  ctx.fillStyle = '#96dfff'
   ctx.textBaseline = 'top'
-  ctx.shadowBlur = 16
-  ctx.font = `700 56px ${HEAD}`
-  ctx.fillText('GRIMRANK', 96, 88)
+  ctx.shadowBlur = 12
+  ctx.font = `400 40px ${HEAD}`
+  ctx.fillText('✧ GRIMRANK', 96, 92)
 
   ctx.shadowBlur = 8
   lines.forEach((line, i) => {
-    ctx.fillStyle = i === 1 ? '#7d8aa8' : '#e8eefc'
-    ctx.font = i === 0 ? `700 64px ${HEAD}` : `600 40px ${HEAD}`
-    ctx.fillText(line, 96, i === 0 ? 180 : 220 + i * 48)
+    ctx.fillStyle = i === 1 ? '#a9c6d6' : /^\+\d+ XP$/.test(line) ? '#ffda86' : '#f2faff'
+    ctx.font = i === 0 ? `700 64px ${HEAD}` : `600 40px ${BODY}`
+    ctx.fillText(line, 96, i === 0 ? 180 : 220 + i * 48, SIZE - 192)
   })
 
   return new Promise((resolve, reject) =>

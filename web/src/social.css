@@ -1,0 +1,7 @@
+/* Agent C: social emblems, crown, share-card styling. Scope under .holo. */
+.holo .crown { width: 22px; height: 22px; margin-right: 6px; vertical-align: -4px; object-fit: contain; }
+.holo .guild-head { display: flex; align-items: center; gap: 12px; }
+.holo .guild-head h2 { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.holo .crest { flex: none; width: 44px; height: 44px; object-fit: contain; }
+.holo .feed-meta { justify-content: space-between; font-variant-numeric: tabular-nums; }
+.holo .feed-meta span:last-child { color: var(--gold); }

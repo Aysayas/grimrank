@@ -12,3 +12,6 @@ playwright-report/
 .vite/
 *.log
 supabase/.branches/
+.dev.vars
+.dev.vars.*
+.review/

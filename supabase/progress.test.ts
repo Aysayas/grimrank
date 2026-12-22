@@ -122,6 +122,8 @@ test('progress sums xp, level and muscle ranks from finished sessions only', asy
   expect(body.ranks.map((r) => r.muscle)).toEqual(MUSCLES)
   const tier = Object.fromEntries(body.ranks.map((r) => [r.muscle, r.tier]))
   expect(tier).toMatchObject({ chest: 'E', front_delts: 'F', triceps: 'F', side_delts: null, lats: null })
+  const credited = Object.fromEntries((body.ranks as { muscle: string; credited: number }[]).map((r) => [r.muscle, r.credited]))
+  expect(credited).toMatchObject({ chest: 6, side_delts: 0.5, lats: 0 })
 }, 60_000)
 
 test('session reward matches slice 14 for each finished session', async () => {

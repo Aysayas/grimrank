@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../supabase.ts'
 import { navigate } from '../router.ts'
+import { Sky, Tabs } from '../holo.tsx'
 
 type Exercise = { id: string; name: string }
-type Routine = { id: string; name: string; routine_exercise: { position: number; exercise: { name: string } }[] }
+type Routine = { id: string; name: string; routine_exercise: { position: number; exercise: { id: string; name: string } }[] }
 
 export function Routines() {
   const [routines, setRoutines] = useState<Routine[]>([])
@@ -18,7 +19,7 @@ export function Routines() {
 
   async function load() {
     const [r, s] = await Promise.all([
-      supabase.from('routine').select('id, name, routine_exercise(position, exercise(name))')
+      supabase.from('routine').select('id, name, routine_exercise(position, exercise(id, name))')
         .order('created_at').order('position', { referencedTable: 'routine_exercise' }),
       supabase.from('workout_session').select('id').limit(1),
     ])
@@ -59,36 +60,55 @@ export function Routines() {
   }
 
   return (
-    <main className="frame">
-      <h1>ROUTINES</h1>
-      {error && <p className="error" role="alert">{error}</p>}
-      <div className="actions">
-        <button type="button" disabled={busy} onClick={() => start({})}>Start empty workout</button>
-        <button type="button" disabled={busy || !hasSession} onClick={() => start({ repeat_last: true })}>Repeat last workout</button>
-      </div>
-      {routines.map((r) => (
-        <section key={r.id} className="card" data-testid="routine">
-          <h2>{r.name}</h2>
-          <ol>{r.routine_exercise.map((x) => <li key={x.position}>{x.exercise.name}</li>)}</ol>
-          <button type="button" disabled={busy} onClick={() => start({ from_routine: r.id })}>Start</button>
+    <div className="holo train">
+      <Sky scene={2} />
+      <header className="holo-top"><h1>ROUTINES</h1><span>✧ Grimrank</span></header>
+      <main>
+        {error && <p className="error panel" role="alert">{error}</p>}
+        <section className="panel">
+          <p className="label">✧ Training</p>
+          <h2>Start training</h2>
+          <div className="links">
+            <button type="button" disabled={busy} onClick={() => start({})}>Start empty workout</button>
+            <button type="button" disabled={busy || !hasSession} onClick={() => start({ repeat_last: true })}>Repeat last workout</button>
+          </div>
         </section>
-      ))}
-      {creating ? (
-        <form onSubmit={save} className="card">
-          <label>Routine name<input value={name} onChange={(e) => setName(e.target.value)} required /></label>
-          <ol data-testid="new-routine-exercises">{draft.map((x, i) => <li key={i}>{x.name}</li>)}</ol>
-          <label>Search exercises<input type="search" value={query} onChange={(e) => setQuery(e.target.value)} /></label>
-          <ul className="results">
-            {results.map((x) => (
-              <li key={x.id}><button type="button" aria-label={`Add ${x.name}`} onClick={() => setDraft([...draft, x])}>+ {x.name}</button></li>
-            ))}
-          </ul>
-          <button type="submit" disabled={busy || !name.trim()}>Save routine</button>
-        </form>
-      ) : (
-        <button type="button" onClick={() => setCreating(true)}>New routine</button>
-      )}
-      <p><a href="/status">Status</a></p>
-    </main>
+        {routines.map((r) => (
+          <section key={r.id} className="panel routine" data-testid="routine">
+            <p className="label">Quest</p>
+            <h2>{r.name}</h2>
+            <p className="muted">{`${r.routine_exercise.length} exercise${r.routine_exercise.length === 1 ? '' : 's'}`}</p>
+            <ol className="moves">
+              {r.routine_exercise.map((x) => (
+                <li key={x.position}><a href={`/exercises?id=${encodeURIComponent(x.exercise.id)}`} aria-label={`${x.exercise.name} form guide`}>{x.exercise.name}</a></li>
+              ))}
+            </ol>
+            <button type="button" className="primary" disabled={busy} onClick={() => start({ from_routine: r.id })}>Start</button>
+          </section>
+        ))}
+        {creating ? (
+          <form onSubmit={save} className="panel builder">
+            <h2>New routine</h2>
+            <label>Routine name<input value={name} onChange={(e) => setName(e.target.value)} required /></label>
+            <ol className="moves" data-testid="new-routine-exercises">
+              {draft.map((x, i) => (
+                <li key={i}>{x.name}<button type="button" className="remove" aria-label={`Remove ${x.name}`}
+                  onClick={() => setDraft(draft.filter((_, j) => j !== i))} /></li>
+              ))}
+            </ol>
+            <label>Search exercises<input type="search" value={query} onChange={(e) => setQuery(e.target.value)} /></label>
+            <ul className="results">
+              {results.map((x) => (
+                <li key={x.id}><button type="button" aria-label={`Add ${x.name}`} onClick={() => setDraft([...draft, x])}>+ {x.name}</button></li>
+              ))}
+            </ul>
+            <button type="submit" className="primary" disabled={busy || !name.trim()}>Save routine</button>
+          </form>
+        ) : (
+          <button type="button" className="primary new" onClick={() => setCreating(true)}>New routine</button>
+        )}
+      </main>
+      <Tabs current="/routines" />
+    </div>
   )
 }

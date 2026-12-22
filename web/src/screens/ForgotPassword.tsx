@@ -1,10 +1,15 @@
 import { useState } from 'react'
 import { supabase } from '../supabase.ts'
-import { AuthForm } from './AuthForm.tsx'
+import { AuthForm, AuthShell } from './AuthForm.tsx'
 
 export function ForgotPassword() {
   const [sent, setSent] = useState(false)
-  if (sent) return <main className="frame"><h1>Check your email</h1><p>A reset link is on its way.</p><a href="/sign-in">Back to sign in</a></main>
+  if (sent) return (
+    <AuthShell title="Check your email">
+      <p>A reset link is on its way.</p>
+      <a className="primary" href="/sign-in">Back to sign in</a>
+    </AuthShell>
+  )
   return (
     <AuthForm
       title="Forgot password"
@@ -16,7 +21,7 @@ export function ForgotPassword() {
         return error?.message ?? null
       }}
     >
-      <p><a href="/sign-in">Back to sign in</a></p>
+      <a href="/sign-in">Back to sign in</a>
     </AuthForm>
   )
 }

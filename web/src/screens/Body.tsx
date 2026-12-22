@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { supabase } from '../supabase.ts'
+import { Page } from '../holo.tsx'
 import { MEASUREMENTS, bodySeries, type BodyEntry, type MeasurementKey } from '../body.ts'
 
 const W = 320, H = 140, PAD = 20
@@ -111,10 +112,11 @@ export function Body() {
   const label = MEASUREMENTS.find((m) => m.key === measure)!.label
 
   return (
-    <main className="frame body" data-testid="body">
-      <h1>BODY</h1>
-      {error && <p className="error" role="alert">{error}</p>}
-      <form className="card" onSubmit={save}>
+    <Page title="BODY" scene={1} tab="/status" className="body" testid="body">
+      {error && <p className="error panel" role="alert">{error}</p>}
+      <form className="panel" onSubmit={save}>
+        <p className="label">✧ Health</p>
+        <h2>Log today</h2>
         <label>Date<input type="date" value={day} onChange={(e) => setDay(e.target.value)} required /></label>
         <div className="body-fields">
           <label>Weight (kg)<input type="number" name="weight_kg" step="any" min={20} max={400} /></label>
@@ -123,16 +125,16 @@ export function Body() {
           ))}
         </div>
         <label>Physique notes<textarea name="note" maxLength={1000} rows={3} /></label>
-        <button type="submit" disabled={busy}>Save entry</button>
+        <button type="submit" className="primary" disabled={busy}>Save entry</button>
       </form>
 
-      <section className="card">
+      <section className="panel">
         <h2>Weight</h2>
         {weights.length ? <Chart points={weights} testId="weight-chart" attr="data-kg" unit="kg" label="Weight per day" />
-          : <p>Log a weigh-in to see your chart.</p>}
+          : <p className="muted">Log a weigh-in to see your chart.</p>}
       </section>
 
-      <section className="card">
+      <section className="panel">
         <h2>Measurements</h2>
         <label>Measurement
           <select value={measure} onChange={(e) => setMeasure(e.target.value as MeasurementKey)}>
@@ -140,11 +142,12 @@ export function Body() {
           </select>
         </label>
         {sizes.length ? <Chart points={sizes} testId="measure-chart" attr="data-cm" unit="cm" label={`${label} per day`} />
-          : <p>Log a measurement to see your chart.</p>}
+          : <p className="muted">Log a measurement to see your chart.</p>}
       </section>
 
-      <section className="card">
+      <section className="panel">
         <h2>Entries</h2>
+        {!entries.length && <p className="muted">No entries yet.</p>}
         <ul className="body-entries">
           {entries.map((e) => (
             <li key={e.day} data-testid="body-entry" data-day={e.day}>
@@ -159,7 +162,7 @@ export function Body() {
         </ul>
       </section>
 
-      <section className="card">
+      <section className="panel">
         <h2>Progress photos</h2>
         <label>Add progress photo<input type="file" accept="image/*" onChange={(e) => { addPhoto(e.target.files?.[0]); e.target.value = '' }} /></label>
         {photos.length ? <div className="photo-grid">
@@ -170,9 +173,8 @@ export function Body() {
               <button type="button" onClick={() => deletePhoto(p.id)}>Delete photo</button>
             </figure>
           ))}
-        </div> : <p>No progress photos yet. Photos stay on this device.</p>}
+        </div> : <p className="muted">No progress photos yet. Photos stay on this device.</p>}
       </section>
-      <p><a href="/status">Status</a></p>
-    </main>
+    </Page>
   )
 }

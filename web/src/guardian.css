@@ -1,0 +1,25 @@
+/* Guardian prompts and motion. Window 380ms, eyes 700ms after 180ms, shadow 850ms, dissolve 320ms, pulse 720ms; each plays once. */
+.holo .g-plain { display: contents; outline: none; }
+.holo .g-window { position: relative; margin: 10px auto 0; max-width: 380px; padding: 8px 10px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 10px; outline: none;
+  background: #04101ce6; border: 1px solid #ff727655; box-shadow: inset 0 0 24px #000a; animation: g-open 0.38s ease-out backwards; }
+.holo .g-window .orc-say { margin: 0; padding: 0; max-width: none; background: none; border: 0; text-align: left; }
+.holo .g-window .g-mark { display: inline-block; vertical-align: middle; margin: 0 8px 0 0; width: 16px; height: 20px; }
+.holo .g-gaze { width: 84px; height: 21px; filter: drop-shadow(0 0 6px #ff7276); clip-path: inset(0); animation: g-eyes 0.7s 0.56s ease-out backwards; }
+.holo .g-close { min-height: 48px; padding: 8px 12px; color: #ffd9da; background: #1c0a12cc; border-color: #ff727670; font: 15px "Segoe UI", sans-serif; letter-spacing: 0; text-transform: none; }
+.holo .g-closing { animation: g-dissolve 0.32s ease-in forwards; }
+.holo .g-closing .g-gaze { animation: none; }
+.holo .g-mark { display: block; margin: 0 auto 6px; width: 26px; height: 32px; object-fit: contain; filter: drop-shadow(0 0 4px #ff727680); }
+.holo .g-near { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 10px auto 0; max-width: 300px; padding: 8px 14px; background: #062238b0; border: 1px solid #96dfff40; }
+.holo .g-near img { width: 48px; height: 60px; object-fit: contain; filter: brightness(0) drop-shadow(0 0 6px #ff727688); opacity: 0.8; animation: g-shadow 0.85s ease-out backwards; }
+.holo .g-near p { margin: 0; color: #96dfff; text-align: left; }
+.holo .g-near b { display: inline-block; animation: g-pulse 0.72s 0.85s ease-out; }
+.holo .g-weekly { float: right; margin: 0 0 8px 12px; width: 108px; height: 86px; object-fit: contain; filter: drop-shadow(0 0 8px #ff727666); }
+.holo .g-weekly-wrap::after { content: ""; display: block; clear: both; }
+@keyframes g-open { from { opacity: 0; transform: translateY(6px); } }
+@keyframes g-eyes { from { clip-path: inset(48% 0 48% 0); opacity: 0.4; } }
+@keyframes g-shadow { from { opacity: 0; filter: brightness(0) blur(6px); } }
+@keyframes g-pulse { 50% { transform: scale(1.18); } }
+@keyframes g-dissolve { to { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) {
+  .holo .g-window, .holo .g-gaze, .holo .g-near img, .holo .g-near b { animation: none; }
+}

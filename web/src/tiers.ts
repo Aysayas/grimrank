@@ -13,3 +13,15 @@ const COLORS: Record<string, string> = {
 ;['S-', 'S', 'S+', 'SS-', 'SS', 'SS+', 'SSS-', 'SSS', 'SSS+'].forEach((k, i) => { COLORS[k] = lerp('#ffe14a', '#ff2626', i / 8) })
 
 export const tierColor = (tier: string | null): string | null => (tier === null ? null : COLORS[tier] ?? null)
+
+// public.tier_for's ladder: tier k (F = 0) starts at 1 + 5·k(k+1)/2 credited sets, capped at DX.
+export const LADDER = ['F', 'E', 'D', 'C', 'C+', 'B', 'B+', 'A', 'A+', 'S-', 'S', 'S+', 'SS-', 'SS', 'SS+', 'SSS-', 'SSS', 'SSS+',
+  'SR', 'SR+', 'SSR', 'SSR+', 'UR', 'UR+', 'LR', 'LR+', 'MR', 'MR+', 'X', 'XX', 'XXX', 'EX', 'DX'] as const
+export const tierStart = (k: number) => (k < 0 ? 0 : 1 + 5 * k * (k + 1) / 2)
+
+// Share of the way from the current tier to the next, 0..1; full at DX.
+export function tierFill(tier: string | null, credited: number): number {
+  const k = tier === null ? -1 : LADDER.indexOf(tier as (typeof LADDER)[number])
+  if (k === LADDER.length - 1) return 1
+  return Math.max(0, Math.min(1, (credited - tierStart(k)) / (tierStart(k + 1) - tierStart(k))))
+}
